@@ -16,6 +16,9 @@
 4. **ClickHouse / Doris 核心算子优化不是孤立的 SIMD 指令替换，而是“算法 + 内存结构 + 批量流水线 + SIMD + 预取”的系统工程**：
    - **HashAggregate（100 万行）**：高基数（30 万分组）下，`std::unordered_map` 因链表节点指针跳转耗时 **428 ms**；ClickHouse 风格（开放寻址 + 硬件 CRC32C + 批量预取 + SoA）降至 **78.3 ms（5.47x）**，Doris 风格（SwissTable 16 字节 SIMD 控制字节并行探测）降至 **70.5 ms（6.07x）**；低基数稠密键场景 ClickHouse `FixedHashTable` 直接数组寻址达 **3.33 ms（300.7M rows/s，4.96x）**。
    - **HashJoin（10 万 Build × 100 万 Probe）**：在 1% 低选择率（典型星型模型）下，Doris 风格（`first[]`/`next[]` 紧凑数组链 + 256-bit SIMD Blocked Bloom Runtime Filter + SIMD SelectionVector）从 `std::unordered_multimap` 的 **97.6 ms** 降至 **7.49 ms（133.5M rows/s，13.03x）**；而在 100% 选择率下，Bloom Filter 带来约 10% 额外开销，定量验证了生产引擎引入 **自适应 Runtime Filter 旁路机制** 的必要性。
+5. **业界主流文本解析与哈希库 SIMD 实测结论（新增 5.8 / 5.9 节）**：
+   - **文本解析**：`simdjson` v5.4.1（AVX2 + PCLMULQDQ）在纯 Stage 1 结构扫描（Minify）达 **8.36 GiB/s（17.0x vs fallback）**，On-Demand 模式解析求和达 **1.39 GiB/s（52.4x vs `nlohmann::json`）**；`simdutf` v9.5.1 在纯 ASCII / 多语种 UTF-8 校验分别达 **61.77 GiB/s（51.8x vs 标量 DFA）** 与 **8.60 GiB/s（13.6x，7.06x vs Arrow）**，Base64 编解码均达 **10.9 ~ 11.2 GiB/s（~10x）**；Arrow CSV `BlockParser` 利用 8B `SSE42Filter` 达 **381 ~ 535 MiB/s**，而 64B AVX2+PCLMULQDQ 结构位图扫描可达 **3.20 ~ 6.40 GiB/s（8.0x ~ 11.7x）**。
+   - **哈希库**：`XXH3_64bits` 在输入超过 `240B` SIMD 阈值后释放 AVX2 8-lane 累加器，64KB 吞吐飙升至 **25.32 GiB/s（3.40x vs Scalar、1.88x vs SSE2）**；带密钥抗碰撞哈希 `HighwayHash64` 在 AVX2 下达 **8.36 GiB/s（9.11x vs Portable、4.89x vs SipHash-2-4）**；Apache Arrow 内部批量列哈希 `Hashing32`（AVX2 双键×4-lane）在 16~64B 定长键获 **2.33x ~ 2.85x** 加速（最高 **378.5M keys/s**），变长字符串批哈希获 **1.56x ~ 2.04x** 加速，而 `Hashing64` 因 AVX2 缺少 64×64 乘法指令 `vpmullq` 仅走标量路径，在 16B 键上比 `Hashing32` AVX2 慢 **4.36x**。
 
 ---
 
@@ -178,8 +181,8 @@ Apache Doris 自 2.0 起全面切换为向量化 Pipeline 执行引擎（Block �
 
 ```text
 performance-research/
-├── CMakeLists.txt                   # CMake 3.18+，自动探测 Google Benchmark(支持FetchContent回退)、Arrow、xxHash
-├── cmake/SimdFlags.cmake            # 跨平台 ISA 检测：Linux/macOS x86_64 (AVX2/SSE4.2/FMA/BMI2) & ARM64 (NEON+CRC32)
+├── CMakeLists.txt                   # CMake 3.18+，自动探测/FetchContent 集成 Google Benchmark、Arrow、simdjson、simdutf、nlohmann_json、xxHash、HighwayHash
+├── cmake/SimdFlags.cmake            # 跨平台 ISA 检测：Linux/macOS x86_64 (AVX2/SSE4.2/FMA/BMI2/PCLMUL) & ARM64 (NEON+CRC32)
 ├── include/simd_bench/
 │   ├── simd_config.h                # 统一 ISA 宏、64B posix_memalign 对齐容器、Prefetch、禁止标量自动向量化屏障
 │   ├── compute_ops.h                # Sum / FMA Dot / MinMax / SAXPY / CmpGt / PrefixSum
@@ -187,18 +190,21 @@ performance-research/
 │   ├── string_ops.h                 # strlen / to_lower / is_ascii / count_char / substr_find / hex_encode
 │   ├── hash_ops.h                   # Murmur / HW CRC32C / AVX2 批量 Hash / Stripe Hash / 256-bit BlockedBloomFilter
 │   ├── filter_encoding_ops.h        # ClickHouse Filter / Doris SelectionVector / Parquet BitUnpack, ByteStreamSplit, Delta
+│   ├── text_ops.h                   # UTF-8 标量 DFA / Base64 标量基线 / RFC-4180 CSV 解析 / AVX2+PCLMULQDQ & NEON CSV 结构扫描
+│   ├── xxh3_variants.h              # XXH3 多 ISA 独立编译单元接口（XXH_SCALAR / XXH_SSE2 / XXH_AVX2 / XXH_NEON）
+│   ├── arrow_hashing32.h            # Apache Arrow Compute 导出符号 Hashing32 / Hashing64 ABI 绑定
 │   ├── hash_aggregate.h             # ClickHouse 风格 & Doris SwissTable 风格 HashAggregate + 条件聚合
 │   └── hash_join.h                  # Doris 风格 (first/next + SIMD Bloom) & SwissTable SIMD HashJoin
-├── src/                             # 对应 7 个核心实现模块（全套 Scalar + AVX2/SSE4.2 + ARM64 NEON 双端实现）
-├── benchmarks/                      # 8 个独立 Benchmark 可执行文件 + 统一 simd_bench_all
-├── tests/test_correctness.cpp       # 全算子位级一致性单测（含 0/1/7/15/31/33/4099 等边界长度）
+├── src/                             # 核心内核实现 + 多 ISA XXH3 编译单元（全套 Scalar + AVX2/SSE4.2 + ARM64 NEON 实现）
+├── benchmarks/                      # 10 个独立 Benchmark 可执行文件（含 bench_text_parsing / bench_hash_libs）+ 统一 simd_bench_all
+├── tests/test_correctness.cpp       # 全算子与全外部库位级一致性单测（含 Scalar vs SIMD 对拍）
 └── scripts/run_benchmarks.sh        # Linux/macOS 一键构建、单测、全量基准测试脚本
 ```
 
 **跨平台与公平测试关键细节**：
-- **防止编译器“偷跑”自动向量化标量基线**：所有 `*_scalar` 参考函数标记了 `SIMD_NO_AUTOVEC_FN`（GCC `optimize("no-tree-vectorize")`）并在循环内植入零指令内联汇编屏障 `asm volatile("")`，确保在 GCC 与 Clang/AppleClang 下标量基线均保持真实标量指令，客观反映 SIMD 加速比。
-- **macOS 兼容细节**：使用 `posix_memalign` 替代 `aligned_alloc` 规避 macOS 严格尺寸对齐限制；CMake 自动追加 `/opt/homebrew` 与 `/usr/local` 至 `CMAKE_PREFIX_PATH`；所有 AVX2 代码均提供完整的 ARM64 NEON 与 ARMv8 CRC32 对等实现。
-- **正确性验证**：已在 **GCC 13.3.0** 与 **Clang 18.1.3** 下均实现 **零警告编译**，并通过 `ctest` 全量正确性测试（涵盖全部 7 大类原语及 HashAggregate / HashJoin 与 `std::unordered_map` 的逐行校验）。
+- **防止编译器“偷跑”自动向量化标量基线**：所有 `*_scalar` 参考函数标记了 `SIMD_NO_AUTOVEC_FN`（GCC `optimize("no-tree-vectorize")`）并在循环内植入零指令内联汇编屏障 `asm volatile("")`，`xxh3_scalar.cpp` 与 `hh_portable.cc` 单独附加 `-fno-tree-vectorize`，确保在 GCC 与 Clang/AppleClang 下标量基线均保持真实标量指令，客观反映 SIMD 加速比。
+- **macOS 兼容细节**：使用 `posix_memalign` 替代 `aligned_alloc` 规避 macOS 严格尺寸对齐限制；CMake 自动追加 `/opt/homebrew` 与 `/usr/local` 至 `CMAKE_PREFIX_PATH`；所有 AVX2 代码均提供完整的 ARM64 NEON 与 ARMv8 CRC32 对等实现；外部库优先复用系统/Homebrew 安装包，缺失时通过 `FetchContent` 自动拉取锁定版本。
+- **正确性验证**：已在 **GCC 13.3.0（原生 AVX2）**、**Clang 18.1.3（原生 AVX2）** 与 **GCC 纯标量回退（`-DENABLE_NATIVE_SIMD=OFF`）** 三种配置下均实现 **零警告编译**，并通过 `ctest` 全量正确性测试（涵盖全部 7 大类原语、HashAggregate / HashJoin、UTF-8/Base64/CSV/JSON 跨库校验，以及 XXH3 / HighwayHash / Arrow `Hashing32` 的多 ISA 逐比特对拍）。
 
 ### 4.2 ClickHouse / Doris 典型算子实现流水线
 
@@ -230,10 +236,10 @@ flowchart LR
 ## 5. 全场景 Benchmark 实测数据与深度性能分析
 
 ### 5.0 实测硬件与软件环境
-- **CPU**：Intel Xeon CPU @ 2.30 GHz（4 Cores，Haswell 架构），支持 `SSE4.2 / AVX / AVX2 / FMA / BMI1 / BMI2 / POPCNT`
+- **CPU**：Intel Xeon CPU @ 2.30 GHz（4 Cores，Haswell 架构），支持 `SSE4.2 / AVX / AVX2 / FMA / BMI1 / BMI2 / POPCNT / PCLMULQDQ`
 - **缓存层级**：L1d 32 KiB / core，L2 256 KiB / core，L3 45 MiB 共享
-- **操作系统与编译器**：Ubuntu 24.04 LTS（Linux x86_64），GCC 13.3.0 (`-O3 -msse4.2 -mpopcnt -mavx2 -mfma -mbmi2`)，同时通过 Clang 18.1.3 编译测试
-- **依赖库版本**：Google Benchmark 1.8.3，**Apache Arrow C++ 26.0.1**（含 ArrowCompute & ArrowAcero），xxHash 0.8.2
+- **操作系统与编译器**：Ubuntu 24.04 LTS（Linux x86_64），GCC 13.3.0 (`-O3 -msse4.2 -mpopcnt -mpclmul -mavx2 -mfma -mbmi2`)，同时通过 Clang 18.1.3 与纯标量回退编译测试
+- **依赖库版本**：Google Benchmark 1.8.3，**Apache Arrow C++ 26.0.1**（含 ArrowCompute、ArrowAcero、Arrow CSV 与 `Hashing32/64`），**simdjson v5.4.1**，**simdutf v9.5.1**，**nlohmann_json 3.11.3**，**xxHash 0.8.2**（header-only 多 ISA 独立编译），**google/highwayhash**（`f8381f3`）
 
 ---
 
@@ -398,6 +404,130 @@ flowchart LR
 > 1. **低选择率（1% ~ 20%）**：SIMD Blocked Bloom Filter + Doris SelectionVector 联合发力，把 80%~99% 的无效探针拦截在 L2/L3 友好的 128KB 位图内，彻底跳过主 HashTable 的随机访存，使 Doris 风格 Join 吞吐飙升至 **133.5M rows/s（13.03x）**。
 > 2. **无 Bloom 时的 1% 选择率**：SwissTable SIMD（`11.5 ms`）大幅领先 Doris `first[]/next[]`（`18.1 ms`），因为 SwissTable 的 16 字节控制数组体积更小且一次 `_mm_cmpeq_epi8` 即可判定缺失，无需触碰 `build_keys[]`。
 > 3. **100% 全命中场景**：开启 Bloom Filter 反而比关闭慢 ~10%（`32.0 ms` vs `29.1 ms`），因为所有行都穿透 Bloom Filter 并额外支付了 Bloom 构造与探测成本。这与 Apache Doris、Arrow Acero 引入 **运行时命中率监控与自适应禁用 Bloom Filter** 的架构演进完全吻合。
+
+---
+
+### 5.8 文本解析库 SIMD 实测：JSON / CSV / UTF-8 / Base64（`bench_text_parsing`）
+
+文本解析类算子的核心 SIMD 范式是 **结构字符位图 + `vpshufb` 查表 + `PCLMULQDQ` 无进位乘法前缀异或**，对应业界三大代表库：`simdjson`（JSON）、`simdutf`（UTF-8 校验/转码与 Base64）、**Apache Arrow CSV**（`BlockParser` / `TableReader`）。
+
+| 子类 | 代表库 | 核心 SIMD 机制 |
+| :--- | :--- | :--- |
+| **JSON** | `simdjson` v5.4.1 | 两阶段流水线：Stage 1 用 AVX2 64B 批量生成引号/转义/结构字符位图 + `PCLMULQDQ` 单指令前缀异或定位字符串内部；Stage 2 按需（On-Demand）或 Tape（DOM）解析数值与字段 |
+| **CSV** | Arrow CSV 26.0.1 & AVX2+PCLMULQDQ | Arrow `csv/lexing_internal.h` 使用 `SSE42Filter`（`_mm_cmpistrc` 8B 跳读；若块含 NUL 字节则按 GH-50481 回退 `BloomFilter4B`）；对比自研 64B AVX2+`PCLMULQDQ` 引号屏蔽结构扫描 |
+| **UTF-8 校验** | `simdutf` v9.5.1 & Arrow `ValidateUTF8` | `simdutf` 结合 AVX2 32B 纯 ASCII 快速通道 + Keiser–Lemire 三表 `vpshufb` nibble 分类查表；Arrow `utf8.cc` 使用编译期 SSE4.2/`xsimd` |
+| **Base64** | `simdutf` v9.5.1 | 编码：AVX2 `vpshufb` 重排 24B→32B 6-bit 索引并查表映射字符；解码：`vpshufb` 范围校验非法字符 + `vpmaddubsw`/`vpmaddwd` 位打包 |
+
+#### (1) JSON 解析与压缩（事件对象数组，含嵌套数组、浮点与转义引号 `\"`）
+
+| 规模 | `nlohmann::json` (标量 DOM) | `simdjson` DOM (`fallback`) | `simdjson` DOM (`haswell` AVX2) | `simdjson` On-Demand (`fallback`) | `simdjson` On-Demand (`haswell` AVX2) | `simdjson` Minify (`fallback` → `haswell`) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **64 KB** | 1.83 ms (34.3 MiB/s) | 199 us (314.4 MiB/s) | **87.9 us (712.7 MiB/s, 2.27x)** | 108 us (578.9 MiB/s) | **45.0 us (1.36 GiB/s, 40.6x vs nlohmann)** | 503.6 MiB/s → **8.36 GiB/s (17.0x)** |
+| **2 MB** | 73.93 ms (27.1 MiB/s) | 6.74 ms (296.6 MiB/s) | **3.00 ms (667.4 MiB/s, 2.25x)** | 3.57 ms (560.8 MiB/s) | **1.41 ms (1.39 GiB/s, 52.4x vs nlohmann)** | 485.6 MiB/s → **7.21 GiB/s (15.2x)** |
+
+> **分析**：
+> - 纯 Stage 1 字节流扫描（`Minify`）中，`haswell`（AVX2 + PCLMULQDQ）比同库的标量 `fallback` 快 **15.2x ~ 17.0x**（达 **8.36 GiB/s**）；
+> - 在完整 DOM 解析中，Stage 2 标量数字/字符串物化占大头，同库 SIMD 加速比收敛至 **2.25x**；
+> - **On-Demand 模式** 仅对查询所需的 `id` / `qty` 字段执行 Stage 2 解析，跳过其余字段，吞吐跃升至 **1.39 GiB/s**，相对通用标量库 `nlohmann::json` 提升 **52.4x**（这正是 ClickHouse / Doris / StarRocks 用 `simdjson` On-Demand 抽取 JSON 列的原因）。
+
+#### (2) CSV 解析与结构扫描（256 KB & 2 MB，数值密集 8 列 vs 引号长文本 6 列）
+
+| 场景 / 规模 | 标量 RFC-4180 解析 | Arrow `BlockParser` (`SSE42Filter`) | Arrow `BlockParser` (含 NUL → `BloomFilter4B`) | Arrow `TableReader` (单线程含类型转换) | 标量结构扫描 → **AVX2+PCLMULQDQ 结构扫描** |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **Numeric 256 KB** | 373.3 MiB/s | 394.0 MiB/s | 403.8 MiB/s | 154.5 MiB/s | 410.1 MiB/s → **3.20 GiB/s (7.98x)** |
+| **Quoted 256 KB** | 825.8 MiB/s | 479.4 MiB/s | 469.6 MiB/s | 249.6 MiB/s | 562.5 MiB/s → **6.40 GiB/s (11.65x)** |
+| **Numeric 2 MB** | 376.8 MiB/s | 381.1 MiB/s | — | 167.8 MiB/s | 410.3 MiB/s → **2.73 GiB/s (6.81x)** |
+| **Quoted 2 MB** | 817.0 MiB/s | 535.1 MiB/s | — | 302.0 MiB/s | 558.8 MiB/s → **4.94 GiB/s (9.05x)** |
+
+> **分析**：
+> - **Arrow CSV `SSE42Filter` 的边界与 NUL 回退（GH-50481）**：Arrow CSV 使用 `_mm_cmpistrc` 每次跳过 8 字节普通字符；在 `Quoted` 长字段场景下命中特殊字符频率更低，`BlockParser` 从 381 MiB/s 提升至 **535 MiB/s**。当数据块注入 1 个 `\0` 字节时，Arrow 26 的 `CanUseOnBlock()` 检测并安全回退到 `BloomFilter4B`，在短字段（平均 ~8B）场景下两者吞吐接近（`394` vs `404 MiB/s`），而在长字段（`Quoted`）下回退略有下降（`479` → `470 MiB/s`）。此外，设置 `ARROW_USER_SIMD_LEVEL=NONE` 后 Arrow CSV 吞吐几乎不变（`535.3 MiB/s`），印证 `SSE42Filter` 属于 **编译期 SSE4.2 基线** 而非运行期 AVX2 分派。
+> - **为什么 `TableReader` 仅 168 ~ 302 MiB/s**：端到端 CSV 导入中，词法切分（`BlockParser`）仅占约 40%，其余 55%~60% 消耗在字符串转 `int64/float64` 与列式 Buffer 构建上。
+> - **宽位图结构扫描潜力**：参照 `simdjson` 思路用 AVX2 64B 批量比较 + `PCLMULQDQ` 屏蔽引号内逗号/换行，纯分隔符索引生成可达 **3.20 ~ 6.40 GiB/s（8.0x ~ 11.7x）**，是下一代向量化 CSV 解析器（如 DuckDB/Polars/simdcsv）的典型方向。
+
+#### (3) UTF-8 校验与转码（`simdutf` v9.5.1 vs Arrow `ValidateUTF8` vs 标量 DFA）
+
+| 负载 / 规模 | 标量 DFA | `simdutf` (`fallback`) | Arrow `ValidateUTF8` | **`simdutf` (`haswell` AVX2)** | AVX2 vs 标量 DFA / vs Arrow |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **纯 ASCII · 4 KB** | 1.19 GiB/s | 15.86 GiB/s | 9.25 GiB/s | **56.08 GiB/s** | **47.1x** / 6.07x |
+| **纯 ASCII · 64 KB** | 1.19 GiB/s | 16.38 GiB/s | 9.43 GiB/s | **61.77 GiB/s** | **51.8x** / **6.55x** |
+| **纯 ASCII · 1 MB** | 1.17 GiB/s | 15.58 GiB/s | 9.17 GiB/s | **44.70 GiB/s** | **38.1x** / 4.88x |
+| **多语种混合 · 4 KB** | 646 MiB/s | 652 MiB/s | 1.21 GiB/s | **8.30 GiB/s** | **13.2x** / 6.83x |
+| **多语种混合 · 64 KB** | 645 MiB/s | 652 MiB/s | 1.22 GiB/s | **8.60 GiB/s** | **13.6x** / **7.06x** |
+| **多语种混合 · 1 MB** | 639 MiB/s | 658 MiB/s | 1.21 GiB/s | **8.40 GiB/s** | **13.5x** / 6.95x |
+| **UTF-8→UTF-16 · 64 KB (ASCII)** | — | 1.96 GiB/s | — | **13.51 GiB/s** | **6.88x** (vs fallback) |
+| **UTF-8→UTF-16 · 64 KB (多语种)** | — | 451 MiB/s | — | **742 MiB/s** | **1.64x** (vs fallback) |
+
+> **分析**：纯 ASCII 场景下，`simdutf` 的标量 `fallback` 已用 64-bit SWAR 掩码跳过 8B ASCII（16.4 GiB/s），而 AVX2 路径用 32B 向量按位 OR 批量检查最高位直达 **61.77 GiB/s（51.8x）**；而在含中文/俄文/Emoji 的多语种负载中，SWAR 快路径彻底失效（`fallback` 退回 652 MiB/s），但 `simdutf` 的 Keiser–Lemire `vpshufb` 三表查表算法仍维持 **8.60 GiB/s（13.6x）**，领先 Arrow `ValidateUTF8`（1.22 GiB/s）达 **7.06x**。
+
+#### (4) Base64 编解码（`simdutf` v9.5.1 vs 标量查表）
+
+| 操作 / 规模 | 标量查表实现 | `simdutf` (`fallback`) | **`simdutf` (`haswell` AVX2)** | AVX2 vs 标量 / vs fallback |
+| :--- | ---: | ---: | ---: | ---: |
+| **Encode · 4 KB** | 1.06 GiB/s | 2.02 GiB/s | **10.66 GiB/s** | **10.1x** / 5.28x |
+| **Encode · 64 KB** | 1.07 GiB/s | 2.06 GiB/s | **10.89 GiB/s** | **10.2x** / 5.29x |
+| **Encode · 1 MB** | 1.05 GiB/s | 2.01 GiB/s | **9.24 GiB/s** | **8.79x** / 4.60x |
+| **Decode · 4 KB** | 1.12 GiB/s | 2.29 GiB/s | **11.21 GiB/s** | **10.0x** / 4.90x |
+| **Decode · 64 KB** | 1.14 GiB/s | 2.31 GiB/s | **11.07 GiB/s** | **9.69x** / 4.80x |
+| **Decode · 1 MB** | 1.19 GiB/s | 2.19 GiB/s | **9.95 GiB/s** | **8.39x** / 4.55x |
+
+---
+
+### 5.9 哈希库 SIMD 实测：`XXH3`、`HighwayHash`、`Arrow Hashing32/64`（`bench_hash_libs`）
+
+哈希类 SIMD 优化存在两大完全不同的并行维度：
+1. **单键长输入多 Lane 累加（Horizontal / Stripe Parallelism）**：
+   - **XXH3（`xxHash`）**：对 `≤ 240B` 输入走标量短/中键快速路径；一旦 `> 240B`，启用 8 个 64-bit 累加器（512-bit Stripe），用 SSE2（4×128-bit）、AVX2（2×256-bit `vpmuludq`）或 NEON 并行吸收数据块，实测同一份 `xxhash.h` 通过独立编译单元强制指定 `XXH_VECTOR={XXH_SCALAR, XXH_SSE2, XXH_AVX2}` 实现完全公平的同版本对拍。
+   - **HighwayHash**：Google 设计的 SIMD 友好带密钥强伪随机函数（256-bit Key，抗 Hash-Flooding DoS 攻击），内部状态为 4×64-bit 向量（AVX2 一条 YMM 寄存器），通过 `vpmuludq` + `ZipperMerge`（`vpshufb` 跨字节混合）实现单循环 32 字节并行吸收，对比同仓库标量密钥基线 **SipHash-2-4**。
+   - **CRC32C 硬件指令对照**：SSE4.2 `_mm_crc32_u64` 属于 **标量专用硬件指令**（非 SIMD 向量指令），需配合 3~4 路独立指令级并行（ILP）才能打满流水线。
+2. **列存批量键纵向并行（Vertical Batch Key Hashing）**：
+   - **Apache Arrow `Hashing32`（`key_hash_internal_avx2.cc`）**：面向 HashJoin / HashAggregate 列批输入；`key_len ∈ {1,2,4,8}` 走标量 `HashInt` 快路径；其余定长/变长键在 AVX2 中将 **2 条 Key 的各 4 个 32-bit xxHash32 累加器** 打包进 1 个 YMM 寄存器（2×4 = 8 lanes `vpmulld` + 变量循环移位 `vpsllvd`/`vpsrlvd`），最后 `AvalancheAll_avx2` 再以 **8-lane 纵向并行** 完成雪崩混合。
+   - **Apache Arrow `Hashing64`**：因 **AVX2 缺少 64×64→64 乘法指令**（`vpmullq` 直到 AVX-512DQ 才引入），Arrow 仅实现标量路径，本次直接链接 `libarrow_compute.so` 导出符号进行实测验证。
+
+#### (1) 单块输入吞吐随长度变化（`16B ~ 1MB`，揭示 SIMD 生效阈值）
+
+| 算法 / ISA 变体 | 16 B | 64 B | 256 B | 1 KB | 4 KB | 64 KB | 1 MB | 64KB 相对基线 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `CRC32C_HW` (SSE4.2 标量硬件指令) | 2.42 GiB/s | 8.89 GiB/s | 15.42 GiB/s | 17.82 GiB/s | 17.77 GiB/s | 18.99 GiB/s | 18.25 GiB/s | — |
+| `XXH32` (标量) | 1.76 GiB/s | 3.58 GiB/s | 4.66 GiB/s | 4.74 GiB/s | 4.57 GiB/s | 4.56 GiB/s | 4.68 GiB/s | 1.00x |
+| `XXH64` (标量) | 1.67 GiB/s | 3.66 GiB/s | 7.11 GiB/s | 8.95 GiB/s | 9.31 GiB/s | 9.60 GiB/s | 9.39 GiB/s | 2.11x |
+| `XXH3_64` (`XXH_SCALAR`) | 2.96 GiB/s | 5.88 GiB/s | 5.44 GiB/s | 7.17 GiB/s | 7.34 GiB/s | 7.45 GiB/s | 7.36 GiB/s | 1.00x (XXH3基线) |
+| `XXH3_64` (`XXH_SSE2`) | 2.95 GiB/s | 5.71 GiB/s | 8.88 GiB/s | 12.29 GiB/s | 13.15 GiB/s | 13.45 GiB/s | 13.23 GiB/s | **1.81x** |
+| **`XXH3_64` (`XXH_AVX2`)** | 2.91 GiB/s | 6.34 GiB/s | **12.49 GiB/s** | **21.20 GiB/s** | **25.24 GiB/s** | **25.32 GiB/s** | **23.24 GiB/s** | **3.40x** (1.88x vs SSE2) |
+| **`XXH3_128` (`SCALAR` → `AVX2`)** | — | — | 4.84 → 8.12 GiB/s | — | 7.19 → 24.11 GiB/s | 7.41 → **25.22 GiB/s** | 7.36 → **23.77 GiB/s** | **3.40x** |
+| `Arrow ComputeStringHash` (vendored XXH3) | **12.81 GiB/s** (1.16ns) | 6.64 GiB/s | 11.19 GiB/s | 19.07 GiB/s | 23.47 GiB/s | 23.64 GiB/s | 22.55 GiB/s | 短键 ≤16B 最优 |
+| `SipHash-2-4` (标量带密钥基线) | 567 MiB/s | 1.13 GiB/s | 1.51 GiB/s | 1.65 GiB/s | 1.69 GiB/s | 1.71 GiB/s | 1.68 GiB/s | 1.00x (密钥基线) |
+| `HighwayHash64` (`Portable` 标量) | 76.0 MiB/s | 273 MiB/s | 582 MiB/s | 800 MiB/s | 892 MiB/s | 939 MiB/s | 923 MiB/s | 0.54x |
+| `HighwayHash64` (`SSE4.1`) | 640 MiB/s | 2.11 GiB/s | 4.04 GiB/s | 5.37 GiB/s | 5.66 GiB/s | 5.93 GiB/s | 5.86 GiB/s | **6.47x** vs Portable |
+| **`HighwayHash64` (`AVX2`)** | 815 MiB/s | **2.96 GiB/s** | **5.78 GiB/s** | **7.50 GiB/s** | **8.25 GiB/s** | **8.36 GiB/s** | **8.04 GiB/s** | **9.11x** vs Port / **4.89x** vs SipHash |
+| `HighwayHash64` (`InstructionSets::Run`) | — | 2.73 GiB/s | — | — | 8.31 GiB/s | **8.53 GiB/s** | — | 运行时分派开销仅 ~1.7 ns |
+| **`HighwayHash256` (`Port` → `AVX2`)** | — | — | 416M → 3.19G | — | 837M → 7.90G | 883M → **8.61 GiB/s** | 893M → **8.53 GiB/s** | **9.98x** |
+
+#### (2) 列存批量定长键哈希（`65,536` Keys，直连 `libarrow_compute.so` `Hashing32/64`）
+
+| 键长 | Arrow `Hashing32` (`flags=0` 标量) | **Arrow `Hashing32` (`AVX2`)** | `Hashing32` AVX2 加速比 | Arrow `Hashing64` (仅标量) | `XXH3_64` (`SCALAR` / `AVX2`) | `HighwayHash64` (`Port` → `AVX2`) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **8 B** | **1.52 G/s** (11.34 GiB/s) | **1.47 G/s** (10.94 GiB/s) | 0.97x (`HashInt` 标量快路径) | 937.8 M/s (6.99 GiB/s) | 347.5 M/s / 252.9 M/s | 4.78M → 53.4 M/s (**11.2x**) |
+| **16 B** | 143.4 M/s (2.14 GiB/s) | **378.5 M/s (5.64 GiB/s)** | **2.64x** (**4.36x** vs `Hashing64`) | 86.9 M/s (1.30 GiB/s) | 311.6 M/s / 280.2 M/s | 4.91M → 52.3 M/s (**10.6x**) |
+| **24 B** | 89.0 M/s (1.99 GiB/s) | **253.8 M/s (5.67 GiB/s)** | **2.85x** | 86.6 M/s (1.94 GiB/s) | 289.3 M/s / 156.9 M/s | 4.88M → 51.6 M/s (**10.6x**) |
+| **32 B** | 88.8 M/s (2.65 GiB/s) | **248.9 M/s (7.42 GiB/s)** | **2.80x** (**2.88x** vs `Hashing64`) | 86.6 M/s (2.58 GiB/s) | **333.8 M/s** / 158.4 M/s | 5.21M → 61.4 M/s (**11.8x**) |
+| **64 B** | 62.3 M/s (3.71 GiB/s) | **145.2 M/s (8.66 GiB/s)** | **2.33x** | 62.1 M/s (3.70 GiB/s) | **160.7 M/s** / 108.4 M/s | 4.37M → 48.7 M/s (**11.1x**) |
+| **512 B** | 7.98 M/s (3.80 GiB/s) | **10.15 M/s (4.84 GiB/s)** | **1.27x** | 11.03 M/s (5.26 GiB/s) | 11.01M → **17.30 M/s (8.25 GiB/s, 1.57x)** | 1.45M → 10.49 M/s (5.00 GiB/s, **7.24x**) |
+
+#### (3) 列存批量变长字符串键哈希（`65,536` Keys，Arrow `offsets[] + data[]` 布局）
+
+| 字符串长度分布 | Arrow `Hashing32` (`flags=0`) | **Arrow `Hashing32` (`AVX2`)** | AVX2 加速比 | Arrow `Hashing64` (标量) | Arrow `ComputeStringHash` | `XXH3_64` (`SCALAR` / `AVX2`) | `HighwayHash64` (`Port` → `AVX2`) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **8~32 B (均 20B)** | 46.4 M/s (885 MiB/s) | **94.5 M/s (1.76 GiB/s)** | **2.04x** | 36.2 M/s (690 MiB/s) | 91.3 M/s (1.70 GiB/s) | **107.8 M/s** / 99.9 M/s | 4.68M → 42.3 M/s (**9.04x**) |
+| **32~96 B (均 64B)** | 31.4 M/s (1.87 GiB/s) | **59.1 M/s (3.52 GiB/s)** | **1.88x** | 27.4 M/s (1.63 GiB/s) | 59.3 M/s (3.53 GiB/s) | 62.6 M/s / **63.2 M/s (3.77 GiB/s)** | 3.50M → 31.9 M/s (**9.10x**) |
+| **64~256 B (均 160B)** | 18.1 M/s (2.69 GiB/s) | **28.2 M/s (4.20 GiB/s)** | **1.56x** | 18.9 M/s (2.81 GiB/s) | 27.8 M/s (4.13 GiB/s) | 28.5 M/s / **30.0 M/s (4.47 GiB/s)** | 2.51M → 22.5 M/s (**8.96x**) |
+
+> **关键工程洞察**：
+> 1. **长度区间的清晰分水岭**：
+>    - **≤ 8B 整型键**：专用整型乘法/CRC32C 标量路径绝对领先（Arrow `Hashing32` 自动路由 `HashInt` 达 **1.52G keys/s**，Arrow `ComputeStringHash` 16B 内联特化仅 **1.16 ns**）；
+>    - **16B ~ 64B 复合键/UUID/短串**：`XXH3` 尚未达到 `> 240B` 的 SIMD Stripe 门槛（且实测发现 GCC 13 在启用 `-mavx2` 编译 `XXH_INLINE_ALL` 时，因长输入 AVX2 代码体积增大触及内联预算上限，反使 24~64B 批量循环未内联而略慢于 `XXH_SCALAR`）；而 **Arrow `Hashing32`** 通过双键 × 4-lane AVX2 打包在此区间稳定获 **2.33x ~ 2.85x** 加速，16B 达 **378.5M keys/s**；
+>    - **> 240B 长字段 / 文件块校验**：`XXH3` AVX2 8-lane 累加器全面发力，单块吞吐达 **25.32 GiB/s**（512B 批量亦达 **8.25 GiB/s**），且 128-bit 输出（`XXH3_128` 25.22 GiB/s）几乎零额外开销。
+> 2. **为什么 Arrow 只向量化了 `Hashing32` 而非 `Hashing64`**：在 16B/32B 定长批哈希中，仅有标量实现的 `Hashing64`（86.9M/s）落后 `Hashing32` AVX2（378.5M/s）达 **2.88x ~ 4.36x**，核心硬件制约即 AVX2 缺少 64×64 位乘法指令 `vpmullq`；直到 512B 超长键，`Hashing64` 凭借每条纹 32B 步长（两倍于 32-bit 条纹）才在标量路径反超 `Hashing32` AVX2（5.26 vs 4.84 GiB/s）。
+> 3. **安全性与速度的折衷选型**：内部可信数据的列式 HashJoin / 校验和首选 **Arrow `Hashing32`（短/中批键）** 或 **XXH3 AVX2（长块/非加密指纹）**；面对外部不可信输入需防范 Hash-Flooding 攻击时，**HighwayHash AVX2**（**8.36 GiB/s**，几乎与标量 XXH64 相当，**4.89x** 快于 SipHash-2-4）是最佳带密钥 SIMD 方案。
 
 ---
 

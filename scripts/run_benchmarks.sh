@@ -13,8 +13,8 @@ cmake --build "${BUILD_DIR}" -j "${JOBS}"
 echo "=== Running Correctness Tests ==="
 ctest --test-dir "${BUILD_DIR}" --output-on-failure
 
-echo "=== Running Core & Operator Benchmarks ==="
-for bin in bench_compute bench_memory bench_string bench_hash bench_filter_encoding bench_hash_aggregate bench_hash_join; do
+echo "=== Running Core, Text Parsing, Hash Libraries & Operator Benchmarks ==="
+for bin in bench_compute bench_memory bench_string bench_hash bench_filter_encoding bench_text_parsing bench_hash_libs bench_hash_aggregate bench_hash_join; do
     echo ""
     echo ">>> Running ${bin} <<<"
     "./${BUILD_DIR}/${bin}" --benchmark_min_time=0.2s

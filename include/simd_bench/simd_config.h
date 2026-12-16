@@ -45,6 +45,12 @@
 #  define SIMD_HAS_SSE42 0
 #endif
 
+#if defined(__PCLMUL__)
+#  define SIMD_HAS_PCLMUL 1
+#else
+#  define SIMD_HAS_PCLMUL 0
+#endif
+
 #if defined(__ARM_NEON) || defined(__aarch64__)
 #  define SIMD_HAS_NEON 1
 #else
@@ -107,6 +113,9 @@ inline std::string detected_isa_summary() {
 #  endif
 #  if defined(__BMI2__)
     s += "BMI2 ";
+#  endif
+#  if SIMD_HAS_PCLMUL
+    s += "PCLMUL ";
 #  endif
     if (!s.empty() && s.back() == ' ') s.pop_back();
     s += "]";

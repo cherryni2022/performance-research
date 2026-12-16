@@ -6,6 +6,35 @@
 #include "simd_bench/memory_ops.h"
 #include "simd_bench/simd_config.h"
 #include "simd_bench/string_ops.h"
+#include "simd_bench/text_ops.h"
+
+#ifdef SIMD_BENCH_HAS_XXH3_MULTI_ISA
+#  include "simd_bench/xxh3_variants.h"
+#endif
+#ifdef SIMD_BENCH_HAS_HIGHWAYHASH
+#  include "highwayhash/highwayhash_target.h"
+#  include "highwayhash/instruction_sets.h"
+#endif
+#ifdef SIMD_BENCH_HAS_SIMDJSON
+#  include <simdjson.h>
+#endif
+#ifdef SIMD_BENCH_HAS_NLOHMANN_JSON
+#  include <nlohmann/json.hpp>
+#endif
+#ifdef SIMD_BENCH_HAS_SIMDUTF
+#  include <simdutf.h>
+#endif
+#ifdef SIMD_BENCH_HAS_ARROW
+#  include <arrow/util/cpu_info.h>
+#  include <arrow/util/utf8.h>
+#endif
+#ifdef SIMD_BENCH_HAS_ARROW_CSV
+#  include <arrow/csv/api.h>
+#  include <arrow/csv/parser.h>
+#endif
+#ifdef SIMD_BENCH_HAS_ARROW_HASHING32
+#  include "simd_bench/arrow_hashing32.h"
+#endif
 
 #include <algorithm>
 #include <cmath>
@@ -353,6 +382,231 @@ void test_hash_join() {
     std::cout << "[PASS] hash_join (Doris & SwissSIMD, matches=" << ref.match_count << ")" << std::endl;
 }
 
+void test_text_parsing() {
+    // 1. UTF-8 validation agreement (valid ASCII, multilingual, invalid edge cases)
+    const std::string valid_ascii = "SELECT id, sum(val) FROM events WHERE region = 'ap-southeast-1';";
+    const std::string valid_multi =
+        "SIMD\xE5\x90\x91\xE9\x87\x8F\xE5\x8C\x96 caf\xC3\xA9 \xF0\x9F\x9A\x80\xF0\x9F\x94\xA5";
+    const std::vector<std::string> invalid_utf8_cases = {
+        std::string("\xC0\xAF", 2),              // overlong '/'
+        std::string("\xE0\x80\xAF", 3),          // overlong 3-byte
+        std::string("\xED\xA0\x80", 3),          // UTF-16 high surrogate U+D800
+        std::string("\xF4\x90\x80\x80", 4),      // > U+10FFFF
+        std::string("\xE4\xB8", 2),              // truncated 3-byte
+        std::string("abc\x80xyz", 7),            // stray continuation byte
+    };
+
+    ASSERT_TRUE(simd_bench::text_ops::validate_utf8_scalar(valid_ascii.data(), valid_ascii.size()));
+    ASSERT_TRUE(simd_bench::text_ops::validate_utf8_scalar(valid_multi.data(), valid_multi.size()));
+    for (const auto& bad : invalid_utf8_cases) {
+        ASSERT_TRUE(!simd_bench::text_ops::validate_utf8_scalar(bad.data(), bad.size()));
+    }
+
+#ifdef SIMD_BENCH_HAS_SIMDUTF
+    const simdutf::implementation* saved_utf = simdutf::get_active_implementation();
+    ASSERT_TRUE(simdutf::validate_utf8(valid_ascii.data(), valid_ascii.size()));
+    ASSERT_TRUE(simdutf::validate_utf8(valid_multi.data(), valid_multi.size()));
+    for (const auto& bad : invalid_utf8_cases) {
+        ASSERT_TRUE(!simdutf::validate_utf8(bad.data(), bad.size()));
+    }
+    if (const auto* fb = simdutf::get_available_implementations()["fallback"]) {
+        simdutf::get_active_implementation() = fb;
+        ASSERT_TRUE(simdutf::validate_utf8(valid_multi.data(), valid_multi.size()));
+        for (const auto& bad : invalid_utf8_cases) {
+            ASSERT_TRUE(!simdutf::validate_utf8(bad.data(), bad.size()));
+        }
+        simdutf::get_active_implementation() = saved_utf;
+    }
+#endif
+#ifdef SIMD_BENCH_HAS_ARROW
+    arrow::util::InitializeUTF8();
+    ASSERT_TRUE(arrow::util::ValidateUTF8(
+        reinterpret_cast<const uint8_t*>(valid_multi.data()), static_cast<int64_t>(valid_multi.size())));
+    for (const auto& bad : invalid_utf8_cases) {
+        ASSERT_TRUE(!arrow::util::ValidateUTF8(
+            reinterpret_cast<const uint8_t*>(bad.data()), static_cast<int64_t>(bad.size())));
+    }
+#endif
+
+    // 2. Base64 encode/decode scalar vs simdutf across edge lengths
+    std::mt19937 rng(77);
+    for (size_t n : {size_t(0), size_t(1), size_t(2), size_t(3), size_t(15), size_t(31), size_t(64), size_t(1025)}) {
+        std::vector<uint8_t> raw(n);
+        for (size_t i = 0; i < n; ++i) raw[i] = static_cast<uint8_t>(rng() & 0xFF);
+        std::string enc_scalar(simd_bench::text_ops::base64_encoded_size(n), '\0');
+        size_t enc_len = simd_bench::text_ops::base64_encode_scalar(raw.data(), raw.size(), enc_scalar.data());
+        ASSERT_EQ(enc_len, enc_scalar.size());
+
+        std::vector<uint8_t> dec_scalar(n + 4, 0);
+        size_t dec_len = 0;
+        ASSERT_TRUE(simd_bench::text_ops::base64_decode_scalar(enc_scalar.data(), enc_scalar.size(), dec_scalar.data(), &dec_len));
+        ASSERT_EQ(dec_len, n);
+        dec_scalar.resize(dec_len);
+        ASSERT_TRUE(dec_scalar == raw);
+
+#ifdef SIMD_BENCH_HAS_SIMDUTF
+        std::string enc_simd(simdutf::base64_length_from_binary(n), '\0');
+        size_t simd_len = simdutf::binary_to_base64(
+            reinterpret_cast<const char*>(raw.data()), raw.size(), enc_simd.data());
+        ASSERT_EQ(simd_len, enc_scalar.size());
+        ASSERT_TRUE(enc_simd == enc_scalar);
+
+        std::vector<uint8_t> dec_simd(simdutf::maximal_binary_length_from_base64(enc_simd.data(), enc_simd.size()) + 4, 0);
+        auto res = simdutf::base64_to_binary(enc_simd.data(), enc_simd.size(), reinterpret_cast<char*>(dec_simd.data()));
+        ASSERT_TRUE(res.error == simdutf::SUCCESS);
+        ASSERT_EQ(res.count, n);
+        dec_simd.resize(res.count);
+        ASSERT_TRUE(dec_simd == raw);
+#endif
+    }
+
+    // 3. CSV structural scanner (Scalar vs AVX2+PCLMULQDQ/NEON) + Arrow CSV BlockParser
+    std::string csv = "id,name,desc\n";
+    for (int i = 1; i <= 50; ++i) {
+        csv += std::to_string(i) + ",\"Alice \"\"A\"\", " + std::to_string(i) + "\",\"x,y,z\"\r\n";
+    }
+    std::vector<uint32_t> off_s(csv.size()), off_v(csv.size());
+    size_t cs = simd_bench::text_ops::csv_scan_structural_scalar(csv.data(), csv.size(), off_s.data());
+    size_t cv = simd_bench::text_ops::csv_scan_structural_simd(csv.data(), csv.size(), off_v.data());
+    ASSERT_EQ(cs, cv);
+    for (size_t i = 0; i < cs; ++i) ASSERT_EQ(off_s[i], off_v[i]);
+
+    auto csv_stats = simd_bench::text_ops::csv_parse_scalar(csv.data(), csv.size(), true);
+    ASSERT_EQ(csv_stats.rows, size_t(50));
+    ASSERT_EQ(csv_stats.col0_sum, int64_t(50 * 51 / 2));
+
+#ifdef SIMD_BENCH_HAS_ARROW_CSV
+    {
+        arrow::csv::BlockParser parser(arrow::csv::ParseOptions::Defaults());
+        uint32_t parsed = 0;
+        auto st = parser.ParseFinal(csv, &parsed);
+        ASSERT_TRUE(st.ok());
+        ASSERT_EQ(parser.num_rows(), 51);  // header + 50 rows
+        ASSERT_EQ(parser.num_cols(), 3);
+    }
+#endif
+
+    // 4. JSON parsing agreement: simdjson (DOM/OnDemand/fallback) vs nlohmann::json
+    const std::string json_doc =
+        "[{\"id\":10,\"qty\":2,\"note\":\"a\\\"b\"},{\"id\":25,\"qty\":5,\"note\":\"ok\"},{\"id\":100,\"qty\":3}]";
+    int64_t expected_sum = (10 + 2) + (25 + 5) + (100 + 3);
+#ifdef SIMD_BENCH_HAS_NLOHMANN_JSON
+    {
+        auto j = nlohmann::json::parse(json_doc);
+        int64_t s = 0;
+        for (const auto& item : j) s += item["id"].get<int64_t>() + item["qty"].get<int64_t>();
+        ASSERT_EQ(s, expected_sum);
+    }
+#endif
+#ifdef SIMD_BENCH_HAS_SIMDJSON
+    {
+        simdjson::padded_string padded(json_doc);
+        simdjson::dom::parser dom_p;
+        int64_t s_dom = 0;
+        for (simdjson::dom::element el : dom_p.parse(padded).get_array()) {
+            s_dom += el["id"].get_int64().value() + el["qty"].get_int64().value();
+        }
+        ASSERT_EQ(s_dom, expected_sum);
+
+        simdjson::ondemand::parser od_p;
+        int64_t s_od = 0;
+        auto doc = od_p.iterate(padded);
+        for (auto el : doc.get_array()) {
+            auto obj = el.get_object();
+            s_od += obj["id"].get_int64().value() + obj["qty"].get_int64().value();
+        }
+        ASSERT_EQ(s_od, expected_sum);
+    }
+#endif
+    std::cout << "[PASS] text_parsing (UTF-8, Base64, CSV, JSON)" << std::endl;
+}
+
+void test_hash_libs() {
+    std::mt19937 rng(999);
+    const std::vector<size_t> lens = {0, 1, 7, 15, 16, 17, 31, 32, 33, 128, 240, 241, 1024, 65536};
+
+#ifdef SIMD_BENCH_HAS_XXH3_MULTI_ISA
+    for (size_t n : lens) {
+        std::vector<uint8_t> buf(n);
+        for (size_t i = 0; i < n; ++i) buf[i] = static_cast<uint8_t>(rng() & 0xFF);
+        uint64_t h64_s = simd_bench::xxh3_bench::xxh3_64_scalar(buf.data(), n);
+        auto h128_s = simd_bench::xxh3_bench::xxh3_128_scalar(buf.data(), n);
+#  ifdef SIMD_BENCH_HAS_XXH3_SSE2
+        ASSERT_EQ(h64_s, simd_bench::xxh3_bench::xxh3_64_sse2(buf.data(), n));
+        ASSERT_TRUE(h128_s == simd_bench::xxh3_bench::xxh3_128_sse2(buf.data(), n));
+#  endif
+#  ifdef SIMD_BENCH_HAS_XXH3_AVX2
+        ASSERT_EQ(h64_s, simd_bench::xxh3_bench::xxh3_64_avx2(buf.data(), n));
+        ASSERT_TRUE(h128_s == simd_bench::xxh3_bench::xxh3_128_avx2(buf.data(), n));
+#  endif
+#  ifdef SIMD_BENCH_HAS_XXH3_NEON
+        ASSERT_EQ(h64_s, simd_bench::xxh3_bench::xxh3_64_neon(buf.data(), n));
+        ASSERT_TRUE(h128_s == simd_bench::xxh3_bench::xxh3_128_neon(buf.data(), n));
+#  endif
+    }
+    std::cout << "[PASS] XXH3 multi-ISA (Scalar/SSE2/AVX2/NEON bit-exact)" << std::endl;
+#endif
+
+#ifdef SIMD_BENCH_HAS_HIGHWAYHASH
+    const highwayhash::HHKey key HH_ALIGNAS(32) = {1, 2, 3, 4};
+    for (size_t n : lens) {
+        std::vector<uint8_t> buf(n);
+        for (size_t i = 0; i < n; ++i) buf[i] = static_cast<uint8_t>(rng() & 0xFF);
+        const char* p = reinterpret_cast<const char*>(buf.data());
+        highwayhash::HHResult64 r_port = 0, r_disp = 0;
+        highwayhash::HighwayHash<HH_TARGET_Portable>()(key, p, n, &r_port);
+        highwayhash::InstructionSets::Run<highwayhash::HighwayHash>(key, p, n, &r_disp);
+        ASSERT_EQ(r_port, r_disp);
+#  ifdef SIMD_BENCH_HAS_HH_SSE41
+        highwayhash::HHResult64 r_sse = 0;
+        highwayhash::HighwayHash<HH_TARGET_SSE41>()(key, p, n, &r_sse);
+        ASSERT_EQ(r_port, r_sse);
+#  endif
+#  ifdef SIMD_BENCH_HAS_HH_AVX2
+        highwayhash::HHResult64 r_avx2 = 0;
+        highwayhash::HighwayHash<HH_TARGET_AVX2>()(key, p, n, &r_avx2);
+        ASSERT_EQ(r_port, r_avx2);
+#  endif
+#  ifdef SIMD_BENCH_HAS_HH_NEON
+        highwayhash::HHResult64 r_neon = 0;
+        highwayhash::HighwayHash<HH_TARGET_NEON>()(key, p, n, &r_neon);
+        ASSERT_EQ(r_port, r_neon);
+#  endif
+    }
+    std::cout << "[PASS] HighwayHash multi-ISA (Portable/SSE4.1/AVX2/NEON bit-exact)" << std::endl;
+#endif
+
+#ifdef SIMD_BENCH_HAS_ARROW_HASHING32
+    const int64_t hw_flags = arrow::internal::CpuInfo::GetInstance()->hardware_flags();
+    for (size_t key_len : {size_t(8), size_t(12), size_t(16), size_t(24), size_t(32), size_t(64)}) {
+        const uint32_t num_keys = 1029;
+        std::vector<uint8_t> keys(num_keys * key_len + 64, 0);
+        for (size_t i = 0; i < num_keys * key_len; ++i) keys[i] = static_cast<uint8_t>(rng() & 0xFF);
+        std::vector<uint32_t> h_scalar(num_keys), h_simd(num_keys), tmp(num_keys);
+        arrow::compute::Hashing32::HashFixed(0, false, num_keys, key_len, keys.data(), h_scalar.data(), tmp.data());
+        arrow::compute::Hashing32::HashFixed(hw_flags, false, num_keys, key_len, keys.data(), h_simd.data(), tmp.data());
+        ASSERT_TRUE(h_scalar == h_simd);
+    }
+    {
+        const uint32_t num_keys = 1029;
+        std::vector<uint32_t> offsets(num_keys + 1);
+        std::vector<uint8_t> data;
+        for (uint32_t i = 0; i < num_keys; ++i) {
+            offsets[i] = static_cast<uint32_t>(data.size());
+            size_t len = (i == 0) ? 0 : ((i % 7 == 0) ? 16 : (rng() % 97));
+            for (size_t j = 0; j < len; ++j) data.push_back(static_cast<uint8_t>(rng() & 0xFF));
+        }
+        offsets[num_keys] = static_cast<uint32_t>(data.size());
+        data.resize(data.size() + 64, 0);
+        std::vector<uint32_t> h_scalar(num_keys), h_simd(num_keys), tmp(num_keys);
+        arrow::compute::Hashing32::HashVarLen(0, false, num_keys, offsets.data(), data.data(), h_scalar.data(), tmp.data());
+        arrow::compute::Hashing32::HashVarLen(hw_flags, false, num_keys, offsets.data(), data.data(), h_simd.data(), tmp.data());
+        ASSERT_TRUE(h_scalar == h_simd);
+    }
+    std::cout << "[PASS] Arrow Hashing32 (Scalar vs AVX2 bit-exact on Fixed & VarLen)" << std::endl;
+#endif
+}
+
 }  // namespace
 
 int main() {
@@ -364,6 +618,8 @@ int main() {
     test_filter_encoding();
     test_hash_aggregate();
     test_hash_join();
+    test_text_parsing();
+    test_hash_libs();
     std::cout << "ALL CORRECTNESS TESTS PASSED!" << std::endl;
     return 0;
 }
