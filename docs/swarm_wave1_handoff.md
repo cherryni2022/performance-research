@@ -1,5 +1,8 @@
 # Swarm Wave 1 交接状态文档（Full-Category SIMD Benchmark 扩展）
 
+> [!NOTE]
+> **最新状态更新（Wave 2 已完成）**：下文记录的 Wave 1 审计与单测阻塞项已在分支 `wip/simd-wave1` 上完成闭环修复、GCC 13.3 / Clang 18.1 / `-DENABLE_NATIVE_SIMD=OFF` 三配置验证，并完成独占 CPU **5 轮重复压测**（17 个 JSON / **1,264 个** `(file, case)` 用例 × 5 reps，CPU CV% 中位数 `1.17%`）。完整多轮实测数据与微架构归因报告请查阅 **[`docs/benchmark_report_5reps.md`](./benchmark_report_5reps.md)**；主调研报告摘要同步更新见 **[`performance_simd.md`](../performance_simd.md)**。以下保留 Wave 1 原始交接快照供历史溯源。
+
 > **交接日期**：2026-12-17  
 > **仓库路径**：`/home/antigravity/cherryni2022/performance-research`（分支 `main`，当前 `HEAD`：`41ee1cc`）  
 > **中断原因**：Swarm Worker（`codec-string-author`、`sort-vector-author`）触发 `resource_exhausted`（Individual quota reached），配额刷新时间：**12/17/2026, 5:16:46 PM**（用户原话记录；请启动前按当前时区核对是否已刷新）。  

@@ -209,6 +209,16 @@ inline const char* simsimd_backend_label() {
     return "simsimd_dispatch";
 #  endif
 }
+
+inline const char* simsimd_i8_backend_label() {
+#  if defined(SIMSIMD_TARGET_HASWELL) && SIMSIMD_TARGET_HASWELL
+    return "simsimd_haswell";
+#  elif defined(SIMSIMD_TARGET_NEON_I8) && SIMSIMD_TARGET_NEON_I8
+    return "simsimd_neon_i8";
+#  else
+    return "simsimd_dispatch";
+#  endif
+}
 #endif
 
 // ============================================================================
@@ -525,7 +535,7 @@ void BM_VecDotI8_SimSIMD(benchmark::State& state) {
     for (auto _ : state) {
 #  if defined(SIMSIMD_TARGET_HASWELL) && SIMSIMD_TARGET_HASWELL
         simsimd_dot_i8_haswell(pa, pb, dim, &res);
-#  elif defined(SIMSIMD_TARGET_NEON) && SIMSIMD_TARGET_NEON
+#  elif defined(SIMSIMD_TARGET_NEON_I8) && SIMSIMD_TARGET_NEON_I8
         simsimd_dot_i8_neon(pa, pb, dim, &res);
 #  else
         simsimd_dot_i8(pa, pb, dim, &res);
@@ -534,7 +544,7 @@ void BM_VecDotI8_SimSIMD(benchmark::State& state) {
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(dim));
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(2 * dim * sizeof(int8_t)));
-    state.SetLabel(simsimd_backend_label());
+    state.SetLabel(simsimd_i8_backend_label());
 }
 
 void BM_VecL2SqI8_SimSIMD_Serial(benchmark::State& state) {
@@ -563,7 +573,7 @@ void BM_VecL2SqI8_SimSIMD(benchmark::State& state) {
     for (auto _ : state) {
 #  if defined(SIMSIMD_TARGET_HASWELL) && SIMSIMD_TARGET_HASWELL
         simsimd_l2sq_i8_haswell(pa, pb, dim, &res);
-#  elif defined(SIMSIMD_TARGET_NEON) && SIMSIMD_TARGET_NEON
+#  elif defined(SIMSIMD_TARGET_NEON_I8) && SIMSIMD_TARGET_NEON_I8
         simsimd_l2sq_i8_neon(pa, pb, dim, &res);
 #  else
         simsimd_l2sq_i8(pa, pb, dim, &res);
@@ -572,7 +582,7 @@ void BM_VecL2SqI8_SimSIMD(benchmark::State& state) {
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(dim));
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(2 * dim * sizeof(int8_t)));
-    state.SetLabel(simsimd_backend_label());
+    state.SetLabel(simsimd_i8_backend_label());
 }
 #endif  // SIMD_BENCH_HAS_SIMSIMD
 

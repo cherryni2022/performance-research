@@ -12,13 +12,15 @@
 
 1. **SIMD 加速具有鲜明的屋顶线（Roofline）分层特征**：在 L1/L2 缓存驻留的计算密集或分支密集型场景下，AVX2 可带来 **10x ~ 53x** 的加速（如 FMA 点积 **20.3x**、CSV 分隔符扫描 **53.5x**、ASCII 校验 **38.3x**、Parquet 4-bit Bit-Unpack **19.2x**、50% 选择率下无分支条件聚合 **24.0x** 与 SelectionVector **19.5x**）；而进入 DRAM 带宽受限区间（如 1M Int64 Sum）后，加速比收敛至 **1.55x ~ 2.9x**，此时优化重心必须转向 **Cache 局部性、软件预取（Prefetch）与列式紧凑内存布局**。
 2. **消除分支预测惩罚（Branch Misprediction）往往比单纯加宽计算位宽收益更大**：在 50% 随机选择率下，标量 `Filter` 与 `ConditionalSum` 遭遇约 15~20 cycles/次的分支预测失败惩罚，吞吐骤降至 ~175M rows/s；切换为无分支 SIMD（`movemask` + 查表 `vpermd` 或掩码累加）后吞吐跃升至 **2.42G ~ 4.24G rows/s**（**13.8x ~ 24.0x**）。
-3. **Apache Arrow C++ 采用“编译期基线 `xsimd` + 运行期动态分发 AVX2/AVX-512”混合策略**：在 Arrow 26.0.1 实测中，通过 `ARROW_USER_SIMD_LEVEL=NONE` 对比 `AVX2`，运行时分发的 `SumInt64(64K)` 获得 **2.40x** 加速（16.14 → 38.72 GiB/s），`DictionaryEncode(100K)` 与 `Acero HashAggregate(100K)` 分别提升 **21%** 与 **14%**；而 `ValidateUTF8`、`Add` 等函数因在 x86_64 发行版中已通过编译期 SSE4.2/`xsimd` 静态向量化，不受 `ARROW_USER_SIMD_LEVEL` 影响。
+3. **Apache Arrow C++ 26.0.1 采用“编译期基线 `xsimd` + 运行期动态分发 AVX2/AVX-512”混合策略（5 轮实测修正）**：在最新独占 CPU 5 轮对照（`ARROW_USER_SIMD_LEVEL=NONE` vs 默认 SIMD，详见 [`docs/benchmark_report_5reps.md`](./docs/benchmark_report_5reps.md)）中，`bench_arrow` 的 `BM_Arrow_SumInt64/65536` 获 **2.21×** 加速（中位 `30.21 → 13.68 µs`），`bench_agg_filter_bitmap` 的 `BM_AggNull_SumI64_Arrow/65536/0` 获 **2.24×** 加速（中位 `29.77 → 13.31 µs`；均值 `29.68 → 13.47 µs` 为 **2.20×**），`ValidateUTF8(4K/256K)` 获 **1.44×~1.52×** 加速，`Acero::HashAggregate` 获 **1.45×~1.52×** 加速，`Acero::HashJoin(5%, no BF)` 获 **1.33×** 加速；而引入 10%/50% 随机 NULL 后，`MinMaxI64` / `AvgI64` 反而出现 **0.48× / 0.66×–0.67×** 动态分发倒挂，`DictionaryEncodeInt64(100K)` 剔除 rep-1 尖峰后中位数实际为 **1.00×**。
 4. **ClickHouse / Doris 核心算子优化不是孤立的 SIMD 指令替换，而是“算法 + 内存结构 + 批量流水线 + SIMD + 预取”的系统工程**：
-   - **HashAggregate（100 万行）**：高基数（30 万分组）下，`std::unordered_map` 因链表节点指针跳转耗时 **428 ms**；ClickHouse 风格（开放寻址 + 硬件 CRC32C + 批量预取 + SoA）降至 **78.3 ms（5.47x）**，Doris 风格（SwissTable 16 字节 SIMD 控制字节并行探测）降至 **70.5 ms（6.07x）**；低基数稠密键场景 ClickHouse `FixedHashTable` 直接数组寻址达 **3.33 ms（300.7M rows/s，4.96x）**。
-   - **HashJoin（10 万 Build × 100 万 Probe）**：在 1% 低选择率（典型星型模型）下，Doris 风格（`first[]`/`next[]` 紧凑数组链 + 256-bit SIMD Blocked Bloom Runtime Filter + SIMD SelectionVector）从 `std::unordered_multimap` 的 **97.6 ms** 降至 **7.49 ms（133.5M rows/s，13.03x）**；而在 100% 选择率下，Bloom Filter 带来约 10% 额外开销，定量验证了生产引擎引入 **自适应 Runtime Filter 旁路机制** 的必要性。
-5. **业界主流文本解析与哈希库 SIMD 实测结论（新增 5.8 / 5.9 节）**：
-   - **文本解析**：`simdjson` v5.4.1（AVX2 + PCLMULQDQ）在纯 Stage 1 结构扫描（Minify）达 **8.36 GiB/s（17.0x vs fallback）**，On-Demand 模式解析求和达 **1.39 GiB/s（52.4x vs `nlohmann::json`）**；`simdutf` v9.5.1 在纯 ASCII / 多语种 UTF-8 校验分别达 **61.77 GiB/s（51.8x vs 标量 DFA）** 与 **8.60 GiB/s（13.6x，7.06x vs Arrow）**，Base64 编解码均达 **10.9 ~ 11.2 GiB/s（~10x）**；Arrow CSV `BlockParser` 利用 8B `SSE42Filter` 达 **381 ~ 535 MiB/s**，而 64B AVX2+PCLMULQDQ 结构位图扫描可达 **3.20 ~ 6.40 GiB/s（8.0x ~ 11.7x）**。
-   - **哈希库**：`XXH3_64bits` 在输入超过 `240B` SIMD 阈值后释放 AVX2 8-lane 累加器，64KB 吞吐飙升至 **25.32 GiB/s（3.40x vs Scalar、1.88x vs SSE2）**；带密钥抗碰撞哈希 `HighwayHash64` 在 AVX2 下达 **8.36 GiB/s（9.11x vs Portable、4.89x vs SipHash-2-4）**；Apache Arrow 内部批量列哈希 `Hashing32`（AVX2 双键×4-lane）在 16~64B 定长键获 **2.33x ~ 2.85x** 加速（最高 **378.5M keys/s**），变长字符串批哈希获 **1.56x ~ 2.04x** 加速，而 `Hashing64` 因 AVX2 缺少 64×64 乘法指令 `vpmullq` 仅走标量路径，在 16B 键上比 `Hashing32` AVX2 慢 **4.36x**。
+   - **HashAggregate（100 万行）**：高基数（30 万分组）下，`std::unordered_map` 因链表节点指针跳转耗时 **428 ms**（5 轮中位刷新 `391.8 ms`）；ClickHouse 风格（开放寻址 + 硬件 CRC32C + 批量预取 + SoA）降至 **78.3 ms（5.47x）**（5 轮中位 `69.26 ms`），Doris 风格（SwissTable 16 字节 SIMD 控制字节并行探测）降至 **70.5 ms（6.07x）**（5 轮中位 `64.66 ms` / **6.06×**）；低基数稠密键场景 ClickHouse `FixedHashTable` 直接数组寻址达 **3.33 ms（300.7M rows/s，4.96x）**（5 轮中位 `2.599 ms` / **6.00×**）。
+   - **HashJoin（10 万 Build × 100 万 Probe）**：在 1% 低选择率（典型星型模型）下，Doris 风格（`first[]`/`next[]` 紧凑数组链 + 256-bit SIMD Blocked Bloom Runtime Filter + SIMD SelectionVector）从 `std::unordered_multimap` 的 **97.6 ms** 降至 **7.49 ms（133.5M rows/s，13.03x）**（5 轮中位 `5.992 ms` vs `80.52 ms` / **13.44×**）；而在 100% 选择率下，Bloom Filter 带来约 10%~16% 额外开销，定量验证了生产引擎引入 **自适应 Runtime Filter 旁路机制** 的必要性。
+5. **业界主流文本解析与哈希库 SIMD 实测结论（见 5.8 / 5.9 节）**：
+   - **文本解析**：`simdjson` v5.4.1（AVX2 + PCLMULQDQ）在纯 Stage 1 结构扫描（Minify）达 **8.36 GiB/s（17.0x vs fallback）**（5 轮中位 `8.83 GiB/s` / **17.48×**），On-Demand 模式解析求和达 **1.39 GiB/s（52.4x vs `nlohmann::json`）**（5 轮中位 `1.38 GiB/s` / **53.91×**）；`simdutf` v9.5.1 在纯 ASCII / 多语种 UTF-8 校验分别达 **61.77 GiB/s（51.8x vs 标量 DFA）** 与 **8.60 GiB/s（13.6x，7.06x vs Arrow）**，Base64 编解码均达 **10.9 ~ 11.2 GiB/s（~10x）**；Arrow CSV `BlockParser` 利用 8B `SSE42Filter` 达 **381 ~ 535 MiB/s**，而 64B AVX2+PCLMULQDQ 结构位图扫描可达 **3.20 ~ 6.40 GiB/s（8.0x ~ 11.7x）**。
+   - **哈希库**：`XXH3_64bits` 在输入超过 `240B` SIMD 阈值后释放 AVX2 8-lane 累加器，64KB 吞吐飙升至 **25.32 GiB/s（3.40x vs Scalar、1.88x vs SSE2）**（5 轮中位 `25.11 GiB/s` / **3.80×**）；带密钥抗碰撞哈希 `HighwayHash64` 在 AVX2 下达 **8.36 GiB/s（9.11x vs Portable、4.89x vs SipHash-2-4）**；Apache Arrow 内部批量列哈希 `Hashing32`（AVX2 双键×4-lane）在 16~64B 定长键获 **2.33x ~ 2.85x** 加速（最高 **378.5M keys/s**），变长字符串批哈希获 **1.56x ~ 2.04x** 加速，而 `Hashing64` 因 AVX2 缺少 64×64 乘法指令 `vpmullq` 仅走标量路径，在 16B 键上比 `Hashing32` AVX2 慢 **4.36x**。
+6. **8 大新增扩展分类 5 轮多轮统计实测结论（新增 5.10 节，完整报告见 [`docs/benchmark_report_5reps.md`](./docs/benchmark_report_5reps.md)）**：
+   - 17 个 JSON / **1,264 个用例 × 5 reps**（CPU CV% 中位数 **`1.17%`**，**94.1% ≤ 5%**）全面量化并揭示了多条反直觉微架构规律：**Doris 64-bit Bitmap 聚合**（`Count` 1M 达 `241.5 G/s`）、**Haswell `vpgather` 性能倒挂**（`Take/Gather` 慢 `2.32×–3.39×`、`DictDecode I64` 慢 `4.39×`）、**PR #46289 双字符子串 SIMD**（快 1-char `4.68×–7.32×`）与 **Volnitsky**（16B 达 `14.06 GiB/s`）、**SIMD 锚点预过滤 + RE2**（`2.55 GiB/s`，快 RE2 `3.84×`）、**`absl::flat_hash_map` 全面胜出**（高负载低命中快 `std::unordered_map` `3.86×`）、**Bloom Filter 预取 L2/L3 交叉点**（4MB 下 `VeloxDoris` 达 `7.87×`）、**Google Highway `VQSort`**（快 `std::sort` 最高 `26.23×`）、**`CRoaring and_cardinality`**（50% 稠密 **`2.21 µs / 396.75×`**）以及 **4 路 AVX2+FMA 向量核领先单累加器 `SimSIMD v6.5.16`**（`1.48×–2.77×`，1536D `DotF32` 达 **`122.02 GiB/s`**）。
 
 ---
 
@@ -181,8 +183,8 @@ Apache Doris 自 2.0 起全面切换为向量化 Pipeline 执行引擎（Block �
 
 ```text
 performance-research/
-├── CMakeLists.txt                   # CMake 3.18+，自动探测/FetchContent 集成 Google Benchmark、Arrow、simdjson、simdutf、nlohmann_json、xxHash、HighwayHash
-├── cmake/SimdFlags.cmake            # 跨平台 ISA 检测：Linux/macOS x86_64 (AVX2/SSE4.2/FMA/BMI2/PCLMUL) & ARM64 (NEON+CRC32)
+├── CMakeLists.txt                   # CMake 3.18+，自动探测/FetchContent 集成 Google Benchmark、Arrow/Parquet、simdjson、simdutf、nlohmann_json、xxHash、HighwayHash、LZ4、Snappy、RE2、absl、SimSIMD、CRoaring、Highway
+├── cmake/SimdFlags.cmake            # 跨平台 ISA 检测：Linux/macOS x86_64 (AVX2/SSE4.2/FMA/F16C/BMI2/PCLMUL) & ARM64 (NEON+CRC32)
 ├── include/simd_bench/
 │   ├── simd_config.h                # 统一 ISA 宏、64B posix_memalign 对齐容器、Prefetch、禁止标量自动向量化屏障
 │   ├── compute_ops.h                # Sum / FMA Dot / MinMax / SAXPY / CmpGt / PrefixSum
@@ -194,17 +196,24 @@ performance-research/
 │   ├── xxh3_variants.h              # XXH3 多 ISA 独立编译单元接口（XXH_SCALAR / XXH_SSE2 / XXH_AVX2 / XXH_NEON）
 │   ├── arrow_hashing32.h            # Apache Arrow Compute 导出符号 Hashing32 / Hashing64 ABI 绑定
 │   ├── hash_aggregate.h             # ClickHouse 风格 & Doris SwissTable 风格 HashAggregate + 条件聚合
-│   └── hash_join.h                  # Doris 风格 (first/next + SIMD Bloom) & SwissTable SIMD HashJoin
-├── src/                             # 核心内核实现 + 多 ISA XXH3 编译单元（全套 Scalar + AVX2/SSE4.2 + ARM64 NEON 实现）
-├── benchmarks/                      # 10 个独立 Benchmark 可执行文件（含 bench_text_parsing / bench_hash_libs）+ 统一 simd_bench_all
+│   ├── hash_join.h                  # Doris 风格 (first/next + SIMD Bloom) & SwissTable SIMD HashJoin
+│   ├── agg_filter_bitmap_ops.h      # Cat 1-3：含 NULL 聚合、Filter/Take/SelectionVector、Bitmap 运算与 bit→index
+│   ├── codec_string_ops.h           # Cat 4-5：BitPack/BSS/Delta/Dict/RLE、定长/变长 Eq/Cmp、2-char/Volnitsky、split/LIKE/regex 预过滤
+│   ├── hashtable_bloom_ops.h        # Cat 6：16B/32B Swiss & 14-slot F14 Tag Match、全哈希表探测、Parquet SBBF & Velox/Doris 预取 Bloom
+│   └── sort_vector_ops.h            # Cat 7-8：AVX2 Quicksort/VQSort、Bitonic 归并、集合求交、FP32/INT8 向量距离与 1-to-N 批扫
+├── src/                             # 全套核心内核 + 多 ISA XXH3 编译单元（Scalar + AVX2/SSE4.2 + ARM64 NEON 实现）
+├── benchmarks/                      # 13 个独立 Benchmark 可执行文件（含 4 个 Wave 1/2 专项套件与 bench_arrow）+ 统一 simd_bench_all
 ├── tests/test_correctness.cpp       # 全算子与全外部库位级一致性单测（含 Scalar vs SIMD 对拍）
-└── scripts/run_benchmarks.sh        # Linux/macOS 一键构建、单测、全量基准测试脚本
+├── docs/benchmark_report_5reps.md   # 全类别 5 轮重复压测与微架构归因完整报告（17 JSON / 1,264 用例 × 5 reps）
+└── scripts/
+    ├── run_benchmarks.sh            # Linux/macOS 一键构建、单测、多轮 JSON 采集脚本（支持 --repetitions / --out-dir / --filter）
+    └── analyze_benchmarks.py        # 纯标准库多轮 JSON 统计摘要生成器（CV%、离群尖峰、Arrow NONE vs SIMD）
 ```
 
 **跨平台与公平测试关键细节**：
 - **防止编译器“偷跑”自动向量化标量基线**：所有 `*_scalar` 参考函数标记了 `SIMD_NO_AUTOVEC_FN`（GCC `optimize("no-tree-vectorize")`）并在循环内植入零指令内联汇编屏障 `asm volatile("")`，`xxh3_scalar.cpp` 与 `hh_portable.cc` 单独附加 `-fno-tree-vectorize`，确保在 GCC 与 Clang/AppleClang 下标量基线均保持真实标量指令，客观反映 SIMD 加速比。
 - **macOS 兼容细节**：使用 `posix_memalign` 替代 `aligned_alloc` 规避 macOS 严格尺寸对齐限制；CMake 自动追加 `/opt/homebrew` 与 `/usr/local` 至 `CMAKE_PREFIX_PATH`；所有 AVX2 代码均提供完整的 ARM64 NEON 与 ARMv8 CRC32 对等实现；外部库优先复用系统/Homebrew 安装包，缺失时通过 `FetchContent` 自动拉取锁定版本。
-- **正确性验证**：已在 **GCC 13.3.0（原生 AVX2）**、**Clang 18.1.3（原生 AVX2）** 与 **GCC 纯标量回退（`-DENABLE_NATIVE_SIMD=OFF`）** 三种配置下均实现 **零警告编译**，并通过 `ctest` 全量正确性测试（涵盖全部 7 大类原语、HashAggregate / HashJoin、UTF-8/Base64/CSV/JSON 跨库校验，以及 XXH3 / HighwayHash / Arrow `Hashing32` 的多 ISA 逐比特对拍）。
+- **正确性验证**：已在 **GCC 13.3.0（原生 AVX2）**、**Clang 18.1.3（原生 AVX2）** 与 **GCC 纯标量回退（`-DENABLE_NATIVE_SIMD=OFF`）** 三种配置下均完成编译与 `ctest` 全量正确性验证（涵盖全部 8 大新增分类与既有 7 类原语、HashAggregate / HashJoin、UTF-8/Base64/CSV/JSON 跨库校验，以及 XXH3 / HighwayHash / Arrow `Hashing32` / Parquet / LZ4 / Snappy / RE2 / Abseil / SimSIMD / CRoaring / Highway `VQSort` 对拍）。
 
 ### 4.2 ClickHouse / Doris 典型算子实现流水线
 
@@ -236,10 +245,11 @@ flowchart LR
 ## 5. 全场景 Benchmark 实测数据与深度性能分析
 
 ### 5.0 实测硬件与软件环境
-- **CPU**：Intel Xeon CPU @ 2.30 GHz（4 Cores，Haswell 架构），支持 `SSE4.2 / AVX / AVX2 / FMA / BMI1 / BMI2 / POPCNT / PCLMULQDQ`
-- **缓存层级**：L1d 32 KiB / core，L2 256 KiB / core，L3 45 MiB 共享
-- **操作系统与编译器**：Ubuntu 24.04 LTS（Linux x86_64），GCC 13.3.0 (`-O3 -msse4.2 -mpopcnt -mpclmul -mavx2 -mfma -mbmi2`)，同时通过 Clang 18.1.3 与纯标量回退编译测试
-- **依赖库版本**：Google Benchmark 1.8.3，**Apache Arrow C++ 26.0.1**（含 ArrowCompute、ArrowAcero、Arrow CSV 与 `Hashing32/64`），**simdjson v5.4.1**，**simdutf v9.5.1**，**nlohmann_json 3.11.3**，**xxHash 0.8.2**（header-only 多 ISA 独立编译），**google/highwayhash**（`f8381f3`）
+- **CPU**：Intel Xeon CPU @ 2.30 GHz（4 逻辑核，Haswell 架构，无 AVX-512），支持 `SSE4.2 / AVX / AVX2 / FMA / F16C / BMI1 / BMI2 / POPCNT / PCLMULQDQ / ERMS`
+- **缓存层级**：L1d `32 KiB`（`num_sharing=2`），L1i `32 KiB`（`num_sharing=2`），L2 `256 KiB`（`num_sharing=2`），L3 `45 MiB` 共享（`num_sharing=4`）
+- **操作系统与编译器**：Ubuntu 24.04 LTS（Linux x86_64），GCC 13.3.0（Release `-O3 -msse4.2 -mpopcnt -mpclmul -mavx2 -mfma -mf16c -mbmi2`），同时通过 Clang 18.1.3 与纯标量回退（`-DENABLE_NATIVE_SIMD=OFF`）验证
+- **依赖库版本**：Google Benchmark 1.8.3（系统包附带 DEBUG 标记提示，本套件目标均以 Release `-O3` 编译），**Apache Arrow / Parquet C++ 26.0.1**（含 ArrowCompute、ArrowAcero、Arrow CSV 与 `Hashing32/64`），**simdjson v5.4.1**，**simdutf v9.5.1**，**nlohmann_json 3.11.3**，**xxHash 0.8.2**（命中系统 `/usr/include/xxhash.h` 多 ISA 独立编译；无系统包时 `FetchContent` 回退 `v0.8.4`；5.4 节对比的系统 `libxxhash` 亦为 0.8.2），**google/highwayhash**（`f8381f3`），**liblz4 1.9.4**，**libsnappy 1.1.10**，**libre2 20230301**，**libabsl 20220623.1**，**SimSIMD v6.5.16**，**CRoaring v5.6.1**，**Google Highway 1.4.0**
+- **数据口径说明**：5.1–5.9 节保留首轮单次专题探索表格；**最新独占 CPU 5 轮重复压测（17 JSON / 1,264 用例 × 5 reps，CPU CV% 中位数 `1.17%`，以 Median 为主指标并修正 Arrow 分发口径）与 8 大新增扩展分类的完整归因分析详见新增 5.10 节及 [`docs/benchmark_report_5reps.md`](./docs/benchmark_report_5reps.md)**。
 
 ---
 
@@ -528,6 +538,25 @@ flowchart LR
 >    - **> 240B 长字段 / 文件块校验**：`XXH3` AVX2 8-lane 累加器全面发力，单块吞吐达 **25.32 GiB/s**（512B 批量亦达 **8.25 GiB/s**），且 128-bit 输出（`XXH3_128` 25.22 GiB/s）几乎零额外开销。
 > 2. **为什么 Arrow 只向量化了 `Hashing32` 而非 `Hashing64`**：在 16B/32B 定长批哈希中，仅有标量实现的 `Hashing64`（86.9M/s）落后 `Hashing32` AVX2（378.5M/s）达 **2.88x ~ 4.36x**，核心硬件制约即 AVX2 缺少 64×64 位乘法指令 `vpmullq`；直到 512B 超长键，`Hashing64` 凭借每条纹 32B 步长（两倍于 32-bit 条纹）才在标量路径反超 `Hashing32` AVX2（5.26 vs 4.84 GiB/s）。
 > 3. **安全性与速度的折衷选型**：内部可信数据的列式 HashJoin / 校验和首选 **Arrow `Hashing32`（短/中批键）** 或 **XXH3 AVX2（长块/非加密指纹）**；面对外部不可信输入需防范 Hash-Flooding 攻击时，**HighwayHash AVX2**（**8.36 GiB/s**，几乎与标量 XXH64 相当，**4.89x** 快于 SipHash-2-4）是最佳带密钥 SIMD 方案。
+
+---
+
+### 5.10 八大新增扩展分类 5 轮多轮压测总览（详见 [`docs/benchmark_report_5reps.md`](./docs/benchmark_report_5reps.md)）
+
+为消除单轮波动并补齐 OLAP 引擎与向量检索核心原语，套件在 Wave 1/2 新增了 **4 个基准二进制**（`bench_agg_filter_bitmap`、`bench_codec_string`、`bench_hashtable_bloom`、`bench_sort_vector`），连同既有 9 个二进制与 Arrow 运行期分发对照组，共采集 **17 个 JSON / 1,264 个唯一 `(file, case)` 用例 × 5 repetitions**（独占 CPU 535 s，CPU CV% 中位数 **`1.17%`**，**94.1% ≤ 5%**）。下表汇总 8 大分类的核心结论（全部为 **Median** 指标与中位数加速比）：
+
+| 扩展分类 | 核心对比维度 | 5 轮 Median 关键实测结论 | 核心微架构 / 算法归因 |
+| :--- | :--- | :--- | :--- |
+| **1. 简单聚合（含 NULL）** | `sum`/`min_max`/`count`/`avg`（0/10/50% NULL） | `SumI64 65K/0%`：DorisBitmap **8.18 µs (59.72 GiB/s, 6.33×)**；Arrow `NONE→SIMD` **2.24×**（mean 2.20×）；但 10%/50% NULL 下 Arrow `MinMaxI64` 跌至 **0.48× / 0.62×**，`Count 1M/10%` Doris **4.34 µs (241.5 G/s)** | 64-bit 位图快路径内存仅为 1B null-map 的 1/8；Arrow 仅在连续无空 span 触发 `SumImplAvx2`，短段随机 NULL 导致 run-visitor 反复进出 AVX2 核产生负收益 |
+| **2. 过滤与重排** | `Filter`、`Take/Gather`、`SelectionVector` | `Filter 1M/50%`：Fused Doris LUT **316.8 µs (3.31 G/s, 18.14×)**，快 Arrow **13.98×**；`Take I64 65K seq`：Scalar **57.56 µs** vs AVX2 Gather **195.3 µs (0.29×)**；`SelVec`：`1%` **`tzcnt` 142.1 µs (10.30×)**，`50%` **Doris LUT 203.9 µs (27.93×)** | 无分支置换表彻底消除 50% 分支预测悬崖；Haswell 上 `vpgatherdd/q` 微指令串行开销高昂，DRAM 随机访存下 Arrow `Take` 反超标量 **1.23×–1.34×** |
+| **3. 位图操作** | `AND/OR`、`popcount`、`bit↔byte`、`bit→index` | `AND 8KB L1` **95.69 GiB/s (3.36×)** → `1MB` 收敛 **22.11 GiB/s (1.12×)**；Muła `vpshufb` `popcount` 快 HW `popcnt64` **1.83×–2.42×**；`BytesToBits` 最高 **146.92×**；`BitsToIndexes 524K/50%` `SimdLut` **102.5 µs (32.09×)** | 1 MB 位图操作触及内存带宽墙；L1 常驻 2 KiB 查表 `SimdLut` 关键路径短于 BMI2 `_pdep/_pext` 串行链（快 **1.12×–1.13×**） |
+| **4. 编解码与压缩** | BitPack、`BSS`、Delta、Dict、RLE、`LZ4/Snappy` | `BitPack4` **42.41 GiB/s (6.72×)**；`BSS Decode F32 64K` **25.59 GiB/s (12.25×，快 Parquet 2.58×)**；`Delta Enc/Dec I32 64K` **5.52× / 2.12×**；`DictDecode I64/256` AVX2 Gather **0.23×** 倒挂；`DictEncode SwissSIMD` 快 Arrow **2.58×–4.60×**；`RLE Dec` `run=4` **1.43×** → `run=256` **2.89×**；`LZ4Frame` 较 `LZ4Raw` 慢 2%~9% | Delta 解码受 carry 依赖限制；`DictDecode` 同样踩中 Haswell `vpgatherqq` 陷阱；短游程频繁中断向量存储；`LZ4Frame` 含帧头与 XXH32 校验 |
+| **5. 字符串扩展** | `Eq/Cmp`、`substr`、`split`、`LIKE`、`regex` | `Fixed16Eq` `memcmp` **98.64 µs** 略胜 SIMD（`105.6 µs`），但 `Fixed16Cmp` SIMD **4.69×** 快于 `memcmp`；`Substr` **PR #46289 2-char SIMD** 快 1-char **4.68×–7.32×**（`64K/8B` **13.81 GiB/s**，快 Arrow **49.38×**；`1M/8B` **46.05×**），`64K/16B` **Volnitsky 14.06 GiB/s**（快 Arrow **55.76×**；`1M/16B` **54.58×**）；`Regex` 预过滤+RE2 **132.3 µs (2.55 GiB/s，快 RE2 3.84× / std::regex 56.88×)** | 双字符过滤将随机假阳性率降至 `~p²`；Volnitsky 在长 needle 下每跳 `nlen-1` 字节；5% 命中率日志中 SIMD 锚点预过滤屏蔽 ~92% 无关行 |
+| **6. 哈希表与 Bloom** | Tag 匹配、5 种哈希表、批量 Bloom | `32B Dual-Group` 匹配 **14.09×**；`262K/85% load/10% hit`：**`absl::flat_hash_map` 1.341 ms**（快 `std` **3.86×**、CH **2.98×**、自研 Swiss **1.17×**）；Bloom 探测 `64KB(L2)` 纯 **SBBF SIMD 322.2 µs (6.89×)** 最优，`4MB(L3)` **Velox/Doris 预取 424.8 µs (7.87×)** 反超 **1.35×** | 高负载低命中凸显 H2 控制字节过滤优势（CH 线性探测在 `4K/85/10` 聚集退化）；L2 驻留时预取增加指令开销，L3 规模下 16 步预取有效掩盖访存延迟 |
+| **7. 排序与集合求交** | `Quicksort`、`Merge`、`Set Intersection` | `VQSort I32` `512K random` **3.727 ms (11.78× vs `std::sort` / 3.65× vs 自研 SIMD)**，`65K many_dups` **76.22 µs (26.23×)**；`Bitonic Merge` **5.55×–5.84×**；`CRoaring and_cardinality 65K 50%` **2.21 µs (396.75×)**；`1K∩256K` `Galloping` 快 `Lemire SIMD` **4.01×**，`CRoaring &` **17.43 µs** 最优 | `VQSort` 无分支分区与等值剔除消除重复键退化；Roaring Bitmap 容器将稠密求交化为位运算；偏斜集合须走指数跳跃而非全表向量扫描 |
+| **8. 向量检索** | FP32/INT8 `L2`/`Dot`/`Cosine`、48 MiB 批扫 | 单对 `DotF32 1536D`：自研 4× AVX2+FMA **93.8 ns (122.02 GiB/s, 25.06×)**，快 `SimSIMD haswell` **2.77×**；`CosineF32 1536D` **75.62 GiB/s (15.79×)**；`DotI8 768D` **42.7 ns (10.83×)**；`48 MiB` 批扫骤降至 **9.37–10.55 GiB/s**，`SIMD4x` 仍赢普通 SIMD **5%** | 源码核查证实 `SimSIMD v6.5.16` Haswell FP32 核为单累加器（受 5-cycle FMA 延迟制约）；INT8 采用 `vpmovsxbw`+`vpmaddwd` 避开 `vpmaddubsw` 溢出；48 MiB 超 45 MiB L3 撞上 DRAM/L3 带宽墙 |
+
+完整数据表格（全部 1,264 用例分布、离群尖峰逐轮原始值、Arrow 25 项完整中位数对照与五大实测证伪误区）请阅读 **[`docs/benchmark_report_5reps.md`](./docs/benchmark_report_5reps.md)**。
 
 ---
 

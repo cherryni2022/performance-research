@@ -6,3 +6,5 @@ cmake-build-*/
 *.a
 *.so
 *.dylib
+__pycache__/
+*.pyc

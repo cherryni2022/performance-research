@@ -257,6 +257,7 @@ void BM_BitPack4_Scalar(benchmark::State& state) {
     simd_bench::AlignedVector<uint8_t> out((n * 4 + 7) / 8, 0);
     for (auto _ : state) {
         bit_pack_4bit_scalar(in.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -270,6 +271,7 @@ void BM_BitPack4_SIMD(benchmark::State& state) {
     simd_bench::AlignedVector<uint8_t> out((n * 4 + 7) / 8, 0);
     for (auto _ : state) {
         bit_pack_4bit_simd(in.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -284,6 +286,7 @@ void BM_BitUnpack4_Scalar(benchmark::State& state) {
     bit_pack_4bit_simd(orig.data(), n, packed.data());
     for (auto _ : state) {
         bit_unpack_4bit_scalar(packed.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -298,6 +301,7 @@ void BM_BitUnpack4_SIMD(benchmark::State& state) {
     bit_pack_4bit_simd(orig.data(), n, packed.data());
     for (auto _ : state) {
         bit_unpack_4bit_simd(packed.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -311,6 +315,7 @@ void BM_BitPack12_Scalar(benchmark::State& state) {
     simd_bench::AlignedVector<uint8_t> out((n * 12 + 7) / 8, 0);
     for (auto _ : state) {
         bit_pack_12bit_scalar(in.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -324,6 +329,7 @@ void BM_BitPack12_SIMD(benchmark::State& state) {
     simd_bench::AlignedVector<uint8_t> out((n * 12 + 7) / 8, 0);
     for (auto _ : state) {
         bit_pack_12bit_simd(in.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -338,6 +344,7 @@ void BM_BitUnpack12_Scalar(benchmark::State& state) {
     bit_pack_12bit_simd(orig.data(), n, packed.data());
     for (auto _ : state) {
         bit_unpack_12bit_scalar(packed.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -352,6 +359,7 @@ void BM_BitUnpack12_SIMD(benchmark::State& state) {
     bit_pack_12bit_simd(orig.data(), n, packed.data());
     for (auto _ : state) {
         bit_unpack_12bit_simd(packed.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -369,6 +377,7 @@ void BM_ByteStreamSplitEncode_F32_Scalar(benchmark::State& state) {
     simd_bench::AlignedVector<uint8_t> out(n * sizeof(float));
     for (auto _ : state) {
         byte_stream_split_encode_f32_scalar(in.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(float)));
@@ -381,6 +390,7 @@ void BM_ByteStreamSplitEncode_F32_SIMD(benchmark::State& state) {
     simd_bench::AlignedVector<uint8_t> out(n * sizeof(float));
     for (auto _ : state) {
         byte_stream_split_encode_f32_simd(in.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(float)));
@@ -394,6 +404,7 @@ void BM_ByteStreamSplitDecode_F32_Scalar(benchmark::State& state) {
     byte_stream_split_encode_f32_simd(orig.data(), n, enc.data());
     for (auto _ : state) {
         byte_stream_split_decode_f32_scalar(enc.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(float)));
@@ -407,6 +418,7 @@ void BM_ByteStreamSplitDecode_F32_SIMD(benchmark::State& state) {
     byte_stream_split_encode_f32_simd(orig.data(), n, enc.data());
     for (auto _ : state) {
         byte_stream_split_decode_f32_simd(enc.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(float)));
@@ -419,6 +431,7 @@ void BM_ByteStreamSplitEncode_F64_Scalar(benchmark::State& state) {
     simd_bench::AlignedVector<uint8_t> out(n * sizeof(double));
     for (auto _ : state) {
         byte_stream_split_encode_f64_scalar(in.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(double)));
@@ -431,6 +444,7 @@ void BM_ByteStreamSplitEncode_F64_SIMD(benchmark::State& state) {
     simd_bench::AlignedVector<uint8_t> out(n * sizeof(double));
     for (auto _ : state) {
         byte_stream_split_encode_f64_simd(in.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(double)));
@@ -444,6 +458,7 @@ void BM_ByteStreamSplitDecode_F64_Scalar(benchmark::State& state) {
     byte_stream_split_encode_f64_simd(orig.data(), n, enc.data());
     for (auto _ : state) {
         byte_stream_split_decode_f64_scalar(enc.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(double)));
@@ -457,6 +472,7 @@ void BM_ByteStreamSplitDecode_F64_SIMD(benchmark::State& state) {
     byte_stream_split_encode_f64_simd(orig.data(), n, enc.data());
     for (auto _ : state) {
         byte_stream_split_decode_f64_simd(enc.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(double)));
@@ -538,6 +554,7 @@ void BM_DeltaEncode_I32_Scalar(benchmark::State& state) {
     for (size_t i = 0; i < n; ++i) in[i] = static_cast<int32_t>(1000 + i * 3);
     for (auto _ : state) {
         delta_encode_i32_scalar(in.data(), out.data(), n, 1000);
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(int32_t)));
@@ -549,6 +566,7 @@ void BM_DeltaEncode_I32_SIMD(benchmark::State& state) {
     for (size_t i = 0; i < n; ++i) in[i] = static_cast<int32_t>(1000 + i * 3);
     for (auto _ : state) {
         delta_encode_i32_simd(in.data(), out.data(), n, 1000);
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(int32_t)));
@@ -559,6 +577,7 @@ void BM_DeltaDecode_I32_Scalar(benchmark::State& state) {
     simd_bench::AlignedVector<int32_t> deltas(n, 3), out(n);
     for (auto _ : state) {
         delta_decode_i32_scalar(deltas.data(), out.data(), n, 1000);
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(int32_t)));
@@ -569,6 +588,7 @@ void BM_DeltaDecode_I32_SIMD(benchmark::State& state) {
     simd_bench::AlignedVector<int32_t> deltas(n, 3), out(n);
     for (auto _ : state) {
         delta_decode_i32_simd(deltas.data(), out.data(), n, 1000);
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(int32_t)));
@@ -580,6 +600,7 @@ void BM_DeltaEncode_I64_Scalar(benchmark::State& state) {
     for (size_t i = 0; i < n; ++i) in[i] = static_cast<int64_t>(1734400000000LL + i * 15);
     for (auto _ : state) {
         delta_encode_i64_scalar(in.data(), out.data(), n, 1734400000000LL);
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(int64_t)));
@@ -591,6 +612,7 @@ void BM_DeltaEncode_I64_SIMD(benchmark::State& state) {
     for (size_t i = 0; i < n; ++i) in[i] = static_cast<int64_t>(1734400000000LL + i * 15);
     for (auto _ : state) {
         delta_encode_i64_simd(in.data(), out.data(), n, 1734400000000LL);
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(int64_t)));
@@ -601,6 +623,7 @@ void BM_DeltaDecode_I64_Scalar(benchmark::State& state) {
     simd_bench::AlignedVector<int64_t> deltas(n, 15), out(n);
     for (auto _ : state) {
         delta_decode_i64_scalar(deltas.data(), out.data(), n, 1734400000000LL);
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(int64_t)));
@@ -611,6 +634,7 @@ void BM_DeltaDecode_I64_SIMD(benchmark::State& state) {
     simd_bench::AlignedVector<int64_t> deltas(n, 15), out(n);
     for (auto _ : state) {
         delta_decode_i64_simd(deltas.data(), out.data(), n, 1734400000000LL);
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetBytesProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n * sizeof(int64_t)));
@@ -630,6 +654,7 @@ void BM_DictDecode_I64_Scalar(benchmark::State& state) {
     for (size_t i = 0; i < n; ++i) codes[i] = static_cast<int32_t>(rng() % dict_size);
     for (auto _ : state) {
         dict_decode_i64_scalar(dict.data(), codes.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -646,6 +671,7 @@ void BM_DictDecode_I64_SIMD(benchmark::State& state) {
     for (size_t i = 0; i < n; ++i) codes[i] = static_cast<int32_t>(rng() % dict_size);
     for (auto _ : state) {
         dict_decode_i64_simd(dict.data(), codes.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -662,6 +688,7 @@ void BM_DictDecode_F32_Scalar(benchmark::State& state) {
     for (size_t i = 0; i < n; ++i) codes[i] = static_cast<int32_t>(rng() % dict_size);
     for (auto _ : state) {
         dict_decode_f32_scalar(dict.data(), codes.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -678,6 +705,7 @@ void BM_DictDecode_F32_SIMD(benchmark::State& state) {
     for (size_t i = 0; i < n; ++i) codes[i] = static_cast<int32_t>(rng() % dict_size);
     for (auto _ : state) {
         dict_decode_f32_simd(dict.data(), codes.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -1022,6 +1050,7 @@ void BM_Fixed16Eq_Scalar(benchmark::State& state) {
     std::vector<uint8_t> out(n);
     for (auto _ : state) {
         fixed16_eq_scalar(a.data(), b.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -1035,6 +1064,7 @@ void BM_Fixed16Eq_Memcmp(benchmark::State& state) {
     std::vector<uint8_t> out(n);
     for (auto _ : state) {
         fixed16_eq_memcmp(a.data(), b.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -1048,6 +1078,7 @@ void BM_Fixed16Eq_SIMD(benchmark::State& state) {
     std::vector<uint8_t> out(n);
     for (auto _ : state) {
         fixed16_eq_simd(a.data(), b.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -1086,6 +1117,7 @@ void BM_Fixed16Cmp_Scalar(benchmark::State& state) {
     std::vector<int8_t> out(n);
     for (auto _ : state) {
         fixed16_cmp_scalar(a.data(), b.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -1099,6 +1131,7 @@ void BM_Fixed16Cmp_Memcmp(benchmark::State& state) {
     std::vector<int8_t> out(n);
     for (auto _ : state) {
         fixed16_cmp_memcmp(a.data(), b.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -1112,6 +1145,7 @@ void BM_Fixed16Cmp_SIMD(benchmark::State& state) {
     std::vector<int8_t> out(n);
     for (auto _ : state) {
         fixed16_cmp_simd(a.data(), b.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -1149,6 +1183,7 @@ void BM_VarlenStrEq_Scalar(benchmark::State& state) {
     std::vector<uint8_t> out(n);
     for (auto _ : state) {
         varlen_str_eq_scalar(a.offsets.data(), a.data.data(), b.offsets.data(), b.data.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -1163,6 +1198,7 @@ void BM_VarlenStrEq_Memcmp(benchmark::State& state) {
     std::vector<uint8_t> out(n);
     for (auto _ : state) {
         varlen_str_eq_memcmp(a.offsets.data(), a.data.data(), b.offsets.data(), b.data.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));
@@ -1177,6 +1213,7 @@ void BM_VarlenStrEq_SIMD(benchmark::State& state) {
     std::vector<uint8_t> out(n);
     for (auto _ : state) {
         varlen_str_eq_simd(a.offsets.data(), a.data.data(), b.offsets.data(), b.data.data(), n, out.data());
+        benchmark::DoNotOptimize(out.data());
         benchmark::ClobberMemory();
     }
     state.SetItemsProcessed(static_cast<int64_t>(state.iterations()) * static_cast<int64_t>(n));

@@ -883,13 +883,14 @@ void test_agg_filter_bitmap() {
             ASSERT_TRUE(std::equal(out_s.begin(), out_s.begin() + static_cast<ptrdiff_t>(cs), out_d.begin()));
 
             int32_t thresh = (sel == 0) ? 1000 : ((sel == 100) ? -1000 : (500 - sel * 10));
-            size_t fs = afb::filter_gt_i32_scalar(data.data(), n, thresh, out_s.data());
-            size_t fch = afb::filter_gt_i32_clickhouse(data.data(), n, thresh, out_ch.data());
-            size_t fd = afb::filter_gt_i32_doris_lut(data.data(), n, thresh, out_d.data());
+            std::vector<int32_t> fout_s(n), fout_ch(n), fout_d(n);
+            size_t fs = afb::filter_gt_i32_scalar(data.data(), n, thresh, fout_s.data());
+            size_t fch = afb::filter_gt_i32_clickhouse(data.data(), n, thresh, fout_ch.data());
+            size_t fd = afb::filter_gt_i32_doris_lut(data.data(), n, thresh, fout_d.data());
             ASSERT_EQ(fs, fch);
             ASSERT_EQ(fs, fd);
-            ASSERT_TRUE(std::equal(out_s.begin(), out_s.begin() + static_cast<ptrdiff_t>(fs), out_ch.begin()));
-            ASSERT_TRUE(std::equal(out_s.begin(), out_s.begin() + static_cast<ptrdiff_t>(fs), out_d.begin()));
+            ASSERT_TRUE(std::equal(fout_s.begin(), fout_s.begin() + static_cast<ptrdiff_t>(fs), fout_ch.begin()));
+            ASSERT_TRUE(std::equal(fout_s.begin(), fout_s.begin() + static_cast<ptrdiff_t>(fs), fout_d.begin()));
 
             std::vector<uint32_t> sv_s(n), sv_d(n), sv_t(n);
             size_t svs = afb::selection_vector_scalar(mask.data(), n, sv_s.data());
