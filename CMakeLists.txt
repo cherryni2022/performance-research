@@ -10,8 +10,8 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 option(ENABLE_NATIVE_SIMD "Enable host SIMD ISA flags (AVX2/SSE4.2 on x86_64, NEON+CRC32 on ARM64)" ON)
-option(ENABLE_ARROW_BENCH "Build Apache Arrow SIMD benchmarks when Arrow is available" ON)
-option(ENABLE_EXT_SIMD_LIBS "Build text-parsing (simdjson/simdutf/nlohmann) and hash (XXH3/HighwayHash) library benchmarks" ON)
+option(ENABLE_ARROW_BENCH "Build Apache Arrow/Parquet SIMD benchmarks when Arrow is available" ON)
+option(ENABLE_EXT_SIMD_LIBS "Build external SIMD library benchmarks (simdjson, simdutf, XXH3, HighwayHash, LZ4, Snappy, RE2, Abseil, SimSIMD, CRoaring, Highway VQSort)" ON)
 option(BUILD_TESTING "Build correctness tests" ON)
 
 # On macOS, automatically include Homebrew search paths (Apple Silicon & Intel)
@@ -37,8 +37,9 @@ elseif(_PROC_LOWER MATCHES "^(arm64|aarch64)$")
     set(IS_ARM64 TRUE)
 endif()
 
-# Detect host AVX2 capability independently for multi-ISA libraries (XXH3, HighwayHash)
+# Detect host AVX2 and F16C capabilities independently for multi-ISA libraries (XXH3, HighwayHash, SimSIMD)
 set(HOST_SUPPORTS_AVX2 FALSE)
+set(HOST_SUPPORTS_F16C FALSE)
 if(IS_X86_64 AND ENABLE_NATIVE_SIMD)
     if(APPLE)
         execute_process(
@@ -47,16 +48,30 @@ if(IS_X86_64 AND ENABLE_NATIVE_SIMD)
             OUTPUT_STRIP_TRAILING_WHITESPACE
             ERROR_QUIET
         )
+        execute_process(
+            COMMAND sysctl -n hw.optional.f16c
+            OUTPUT_VARIABLE _SYSCTL_F16C
+            OUTPUT_STRIP_TRAILING_WHITESPACE
+            ERROR_QUIET
+        )
         if("${_SYSCTL_AVX2}" STREQUAL "1")
             set(HOST_SUPPORTS_AVX2 TRUE)
+            set(HOST_SUPPORTS_F16C TRUE)
+        endif()
+        if("${_SYSCTL_F16C}" STREQUAL "1")
+            set(HOST_SUPPORTS_F16C TRUE)
         endif()
     elseif(EXISTS "/proc/cpuinfo")
         file(READ "/proc/cpuinfo" _CPUINFO)
         if(_CPUINFO MATCHES "avx2")
             set(HOST_SUPPORTS_AVX2 TRUE)
         endif()
+        if(_CPUINFO MATCHES "f16c")
+            set(HOST_SUPPORTS_F16C TRUE)
+        endif()
     else()
         set(HOST_SUPPORTS_AVX2 TRUE)
+        set(HOST_SUPPORTS_F16C TRUE)
     endif()
 endif()
 
@@ -81,13 +96,15 @@ else()
 endif()
 
 # ---------------------------------------------------------------------------
-# Optional: Apache Arrow C++ (Core + Compute + Acero + CSV + Hashing32)
+# Optional: Apache Arrow C++ (Core + Compute + Acero + Parquet + CSV + Hashing32)
 # ---------------------------------------------------------------------------
 set(HAS_ARROW FALSE)
 set(HAS_ARROW_ACERO FALSE)
 set(HAS_ARROW_CSV FALSE)
 set(HAS_ARROW_HASHING32 FALSE)
+set(HAS_PARQUET FALSE)
 set(ARROW_LINK_LIBS "")
+set(PARQUET_TARGET "")
 
 if(ENABLE_ARROW_BENCH)
     find_package(Arrow QUIET)
@@ -119,6 +136,19 @@ if(ENABLE_ARROW_BENCH)
                 list(APPEND ARROW_LINK_LIBS ArrowAcero::arrow_acero_shared)
             elseif(TARGET ArrowAcero::arrow_acero_static)
                 list(APPEND ARROW_LINK_LIBS ArrowAcero::arrow_acero_static)
+            endif()
+        endif()
+
+        find_package(Parquet QUIET)
+        if(Parquet_FOUND)
+            if(TARGET Parquet::parquet_shared)
+                set(PARQUET_TARGET Parquet::parquet_shared)
+                set(HAS_PARQUET TRUE)
+                message(STATUS "[Deps] Found Apache Parquet: ${Parquet_VERSION} (Parquet::parquet_shared)")
+            elseif(TARGET Parquet::parquet_static)
+                set(PARQUET_TARGET Parquet::parquet_static)
+                set(HAS_PARQUET TRUE)
+                message(STATUS "[Deps] Found Apache Parquet: ${Parquet_VERSION} (Parquet::parquet_static)")
             endif()
         endif()
 
@@ -193,17 +223,31 @@ if(XXHASH_INCLUDE_DIR AND XXHASH_LIBRARY)
 endif()
 
 # ---------------------------------------------------------------------------
-# External SIMD Libraries: simdjson, simdutf, nlohmann_json, XXH3 multi-ISA, HighwayHash
+# External SIMD & OLAP/Vector Libraries
 # ---------------------------------------------------------------------------
 set(HAS_SIMDJSON FALSE)
 set(HAS_SIMDUTF FALSE)
 set(HAS_NLOHMANN_JSON FALSE)
 set(HAS_XXH3_MULTI_ISA FALSE)
 set(HAS_HIGHWAYHASH FALSE)
+set(HAS_LZ4 FALSE)
+set(HAS_SNAPPY FALSE)
+set(HAS_RE2 FALSE)
+set(HAS_ABSL FALSE)
+set(HAS_SIMSIMD FALSE)
+set(HAS_ROARING FALSE)
+set(HAS_HWY_VQSORT FALSE)
 
 set(SIMDJSON_TARGET "")
 set(SIMDUTF_TARGET "")
 set(NLOHMANN_TARGET "")
+set(LZ4_TARGET "")
+set(SNAPPY_TARGET "")
+set(RE2_TARGET "")
+set(ABSL_TARGET "")
+set(SIMSIMD_INCLUDE_DIR "")
+set(ROARING_TARGET "")
+set(HWY_VQSORT_TARGET "")
 
 if(ENABLE_EXT_SIMD_LIBS)
     # 1. simdjson (system package first, FetchContent v5.4.1 fallback)
@@ -374,6 +418,150 @@ if(ENABLE_EXT_SIMD_LIBS)
     target_compile_definitions(highwayhash_core PUBLIC ${HH_DEFS})
     set(HAS_HIGHWAYHASH TRUE)
     message(STATUS "[Deps] Configured highwayhash_core (${HH_DEFS})")
+
+    find_package(PkgConfig QUIET)
+
+    # 6. LZ4 (system library / pkg-config)
+    find_path(LZ4_INCLUDE_DIR lz4.h)
+    find_library(LZ4_LIBRARY NAMES lz4)
+    if(LZ4_INCLUDE_DIR AND LZ4_LIBRARY)
+        set(HAS_LZ4 TRUE)
+        message(STATUS "[Deps] Found system LZ4: ${LZ4_LIBRARY}")
+    elseif(PkgConfig_FOUND)
+        pkg_check_modules(PC_LZ4 QUIET IMPORTED_TARGET liblz4)
+        if(PC_LZ4_FOUND)
+            set(LZ4_TARGET PkgConfig::PC_LZ4)
+            set(HAS_LZ4 TRUE)
+            message(STATUS "[Deps] Found system LZ4 via pkg-config: ${PC_LZ4_VERSION}")
+        endif()
+    endif()
+
+    # 7. Snappy (system package first, FetchContent google/snappy 1.3.1 fallback)
+    find_package(Snappy QUIET)
+    if(Snappy_FOUND AND TARGET Snappy::snappy)
+        set(SNAPPY_TARGET Snappy::snappy)
+        set(HAS_SNAPPY TRUE)
+        message(STATUS "[Deps] Found system Snappy: ${Snappy_VERSION}")
+    else()
+        message(STATUS "[Deps] System Snappy not found; fetching google/snappy 1.3.1 via FetchContent...")
+        set(SNAPPY_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+        set(SNAPPY_BUILD_BENCHMARKS OFF CACHE BOOL "" FORCE)
+        set(SNAPPY_INSTALL OFF CACHE BOOL "" FORCE)
+        FetchContent_Declare(
+            snappy
+            GIT_REPOSITORY https://github.com/google/snappy.git
+            GIT_TAG        1.3.1
+            GIT_SHALLOW    TRUE
+        )
+        FetchContent_MakeAvailable(snappy)
+        if(TARGET Snappy::snappy)
+            set(SNAPPY_TARGET Snappy::snappy)
+        else()
+            set(SNAPPY_TARGET snappy)
+        endif()
+        set(HAS_SNAPPY TRUE)
+        message(STATUS "[Deps] Configured Snappy 1.3.1 (${SNAPPY_TARGET})")
+    endif()
+
+    # 8. RE2 (system CMake package, pkg-config, or header+lib)
+    find_package(re2 QUIET)
+    if(re2_FOUND AND TARGET re2::re2)
+        set(RE2_TARGET re2::re2)
+        set(HAS_RE2 TRUE)
+        message(STATUS "[Deps] Found system RE2: ${re2_VERSION}")
+    else()
+        if(PkgConfig_FOUND)
+            pkg_check_modules(PC_RE2 QUIET IMPORTED_TARGET re2)
+        endif()
+        if(PC_RE2_FOUND)
+            set(RE2_TARGET PkgConfig::PC_RE2)
+            set(HAS_RE2 TRUE)
+            message(STATUS "[Deps] Found system RE2 via pkg-config: ${PC_RE2_VERSION}")
+        else()
+            find_path(RE2_INCLUDE_DIR re2/re2.h)
+            find_library(RE2_LIBRARY NAMES re2)
+            if(RE2_INCLUDE_DIR AND RE2_LIBRARY)
+                set(HAS_RE2 TRUE)
+                message(STATUS "[Deps] Found system RE2: ${RE2_LIBRARY}")
+            endif()
+        endif()
+    endif()
+
+    # 9. Abseil (system package only; do NOT FetchContent abseil-cpp)
+    find_package(absl QUIET)
+    if(absl_FOUND AND TARGET absl::flat_hash_map)
+        set(ABSL_TARGET absl::flat_hash_map)
+        set(HAS_ABSL TRUE)
+        message(STATUS "[Deps] Found system Abseil: ${absl_VERSION} (absl::flat_hash_map)")
+    else()
+        message(STATUS "[Deps] System Abseil not found; skipping absl::flat_hash_map benchmarks")
+    endif()
+
+    # 10. SimSIMD v6.5.16 (header-only; PIN v6.5.16 because v7.x renamed to numkong)
+    message(STATUS "[Deps] Fetching ashvardanian/SimSIMD v6.5.16 via FetchContent...")
+    FetchContent_Declare(
+        simsimd
+        GIT_REPOSITORY https://github.com/ashvardanian/SimSIMD.git
+        GIT_TAG        v6.5.16
+        GIT_SHALLOW    TRUE
+    )
+    FetchContent_GetProperties(simsimd)
+    if(NOT simsimd_POPULATED)
+        FetchContent_Populate(simsimd)
+    endif()
+    set(SIMSIMD_INCLUDE_DIR "${simsimd_SOURCE_DIR}/include")
+    set(HAS_SIMSIMD TRUE)
+    message(STATUS "[Deps] Configured SimSIMD v6.5.16 header-only (${SIMSIMD_INCLUDE_DIR})")
+
+    # 11. CRoaring (system package first, FetchContent v5.6.1 fallback)
+    find_package(roaring QUIET)
+    if(roaring_FOUND AND TARGET roaring::roaring)
+        set(ROARING_TARGET roaring::roaring)
+        set(HAS_ROARING TRUE)
+        message(STATUS "[Deps] Found system CRoaring: ${roaring_VERSION}")
+    else()
+        message(STATUS "[Deps] Fetching RoaringBitmap/CRoaring v5.6.1 via FetchContent...")
+        set(ENABLE_ROARING_TESTS OFF CACHE BOOL "" FORCE)
+        set(ENABLE_ROARING_BENCHMARKS OFF CACHE BOOL "" FORCE)
+        set(ENABLE_ROARING_MICROBENCHMARKS OFF CACHE BOOL "" FORCE)
+        set(ROARING_USE_CPM OFF CACHE BOOL "" FORCE)
+        set(ROARING_BUILD_STATIC ON CACHE BOOL "" FORCE)
+        FetchContent_Declare(
+            croaring
+            GIT_REPOSITORY https://github.com/RoaringBitmap/CRoaring.git
+            GIT_TAG        v5.6.1
+            GIT_SHALLOW    TRUE
+        )
+        FetchContent_MakeAvailable(croaring)
+        if(TARGET roaring::roaring)
+            set(ROARING_TARGET roaring::roaring)
+        else()
+            set(ROARING_TARGET roaring)
+        endif()
+        set(HAS_ROARING TRUE)
+        message(STATUS "[Deps] Configured CRoaring v5.6.1 (${ROARING_TARGET})")
+    endif()
+
+    # 12. Google Highway VQSort (FetchContent PIN 1.4.0)
+    message(STATUS "[Deps] Fetching google/highway 1.4.0 via FetchContent...")
+    set(HWY_ENABLE_TESTS OFF CACHE BOOL "" FORCE)
+    set(HWY_ENABLE_EXAMPLES OFF CACHE BOOL "" FORCE)
+    set(HWY_ENABLE_INSTALL OFF CACHE BOOL "" FORCE)
+    set(HWY_ENABLE_CONTRIB ON CACHE BOOL "" FORCE)
+    FetchContent_Declare(
+        highway
+        GIT_REPOSITORY https://github.com/google/highway.git
+        GIT_TAG        1.4.0
+        GIT_SHALLOW    TRUE
+    )
+    FetchContent_MakeAvailable(highway)
+    if(TARGET hwy::hwy_contrib)
+        set(HWY_VQSORT_TARGET hwy::hwy_contrib)
+    else()
+        set(HWY_VQSORT_TARGET hwy_contrib)
+    endif()
+    set(HAS_HWY_VQSORT TRUE)
+    message(STATUS "[Deps] Configured Google Highway VQSort 1.4.0 (${HWY_VQSORT_TARGET})")
 endif()
 
 # ---------------------------------------------------------------------------
@@ -388,6 +576,10 @@ add_library(simd_bench_core STATIC
     src/hash_aggregate.cpp
     src/hash_join.cpp
     src/text_ops.cpp
+    src/agg_filter_bitmap_ops.cpp
+    src/codec_string_ops.cpp
+    src/hashtable_bloom_ops.cpp
+    src/sort_vector_ops.cpp
 )
 
 target_include_directories(simd_bench_core PUBLIC
@@ -422,6 +614,10 @@ function(link_optional_simd_libs target_name)
             target_compile_definitions(${target_name} PRIVATE SIMD_BENCH_HAS_ARROW_HASHING32=1)
         endif()
     endif()
+    if(HAS_PARQUET)
+        target_link_libraries(${target_name} PRIVATE ${PARQUET_TARGET})
+        target_compile_definitions(${target_name} PRIVATE SIMD_BENCH_HAS_PARQUET=1)
+    endif()
     if(HAS_SIMDJSON)
         target_link_libraries(${target_name} PRIVATE ${SIMDJSON_TARGET})
         target_compile_definitions(${target_name} PRIVATE SIMD_BENCH_HAS_SIMDJSON=1)
@@ -439,6 +635,50 @@ function(link_optional_simd_libs target_name)
     endif()
     if(HAS_HIGHWAYHASH)
         target_link_libraries(${target_name} PRIVATE highwayhash_core)
+    endif()
+    if(HAS_LZ4)
+        if(LZ4_TARGET)
+            target_link_libraries(${target_name} PRIVATE ${LZ4_TARGET})
+        else()
+            target_include_directories(${target_name} SYSTEM PRIVATE ${LZ4_INCLUDE_DIR})
+            target_link_libraries(${target_name} PRIVATE ${LZ4_LIBRARY})
+        endif()
+        target_compile_definitions(${target_name} PRIVATE SIMD_BENCH_HAS_LZ4=1)
+    endif()
+    if(HAS_SNAPPY)
+        target_link_libraries(${target_name} PRIVATE ${SNAPPY_TARGET})
+        target_compile_definitions(${target_name} PRIVATE SIMD_BENCH_HAS_SNAPPY=1)
+    endif()
+    if(HAS_RE2)
+        if(RE2_TARGET)
+            target_link_libraries(${target_name} PRIVATE ${RE2_TARGET})
+        else()
+            target_include_directories(${target_name} SYSTEM PRIVATE ${RE2_INCLUDE_DIR})
+            target_link_libraries(${target_name} PRIVATE ${RE2_LIBRARY})
+        endif()
+        target_compile_definitions(${target_name} PRIVATE SIMD_BENCH_HAS_RE2=1)
+    endif()
+    if(HAS_ABSL)
+        target_link_libraries(${target_name} PRIVATE ${ABSL_TARGET})
+        target_compile_definitions(${target_name} PRIVATE SIMD_BENCH_HAS_ABSL=1)
+    endif()
+    if(HAS_SIMSIMD)
+        target_include_directories(${target_name} SYSTEM PRIVATE ${SIMSIMD_INCLUDE_DIR})
+        target_compile_definitions(${target_name} PRIVATE
+            SIMD_BENCH_HAS_SIMSIMD=1
+            SIMSIMD_DYNAMIC_DISPATCH=0
+        )
+        if(IS_X86_64 AND HOST_SUPPORTS_AVX2 AND HOST_SUPPORTS_F16C)
+            target_compile_definitions(${target_name} PRIVATE SIMSIMD_TARGET_HASWELL=1)
+        endif()
+    endif()
+    if(HAS_ROARING)
+        target_link_libraries(${target_name} PRIVATE ${ROARING_TARGET})
+        target_compile_definitions(${target_name} PRIVATE SIMD_BENCH_HAS_ROARING=1)
+    endif()
+    if(HAS_HWY_VQSORT)
+        target_link_libraries(${target_name} PRIVATE ${HWY_VQSORT_TARGET})
+        target_compile_definitions(${target_name} PRIVATE SIMD_BENCH_HAS_HWY_VQSORT=1)
     endif()
 endfunction()
 
@@ -459,15 +699,28 @@ add_simd_benchmark(bench_filter_encoding benchmarks/bench_filter_encoding.cpp)
 add_simd_benchmark(bench_hash_aggregate benchmarks/bench_hash_aggregate.cpp)
 add_simd_benchmark(bench_hash_join benchmarks/bench_hash_join.cpp)
 
-# New: Text parsing benchmarks (simdjson, simdutf, Arrow CSV, scalar & AVX2/PCLMULQDQ)
+# Text parsing benchmarks (simdjson, simdutf, Arrow CSV, scalar & AVX2/PCLMULQDQ)
 add_simd_benchmark(bench_text_parsing benchmarks/bench_text_parsing.cpp)
 link_optional_simd_libs(bench_text_parsing)
 
-# New: Production hash library benchmarks (XXH3 multi-ISA, HighwayHash, Arrow Hashing32/64)
+# Production hash library benchmarks (XXH3 multi-ISA, HighwayHash, Arrow Hashing32/64)
 add_simd_benchmark(bench_hash_libs benchmarks/bench_hash_libs.cpp)
 link_optional_simd_libs(bench_hash_libs)
 
-# Unified benchmark binary containing all core, operator, Arrow, text-parsing & hash-lib benchmarks
+# Extended OLAP & Vector benchmarks (Categories 1-8)
+add_simd_benchmark(bench_agg_filter_bitmap benchmarks/bench_agg_filter_bitmap.cpp)
+link_optional_simd_libs(bench_agg_filter_bitmap)
+
+add_simd_benchmark(bench_codec_string benchmarks/bench_codec_string.cpp)
+link_optional_simd_libs(bench_codec_string)
+
+add_simd_benchmark(bench_hashtable_bloom benchmarks/bench_hashtable_bloom.cpp)
+link_optional_simd_libs(bench_hashtable_bloom)
+
+add_simd_benchmark(bench_sort_vector benchmarks/bench_sort_vector.cpp)
+link_optional_simd_libs(bench_sort_vector)
+
+# Unified benchmark binary containing all core, operator, Arrow, text-parsing, hash-lib & OLAP/vector benchmarks
 set(ALL_BENCH_SOURCES
     benchmarks/bench_compute.cpp
     benchmarks/bench_memory.cpp
@@ -478,6 +731,10 @@ set(ALL_BENCH_SOURCES
     benchmarks/bench_hash_join.cpp
     benchmarks/bench_text_parsing.cpp
     benchmarks/bench_hash_libs.cpp
+    benchmarks/bench_agg_filter_bitmap.cpp
+    benchmarks/bench_codec_string.cpp
+    benchmarks/bench_hashtable_bloom.cpp
+    benchmarks/bench_sort_vector.cpp
 )
 
 if(HAS_ARROW)
