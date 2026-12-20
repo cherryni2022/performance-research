@@ -1,0 +1,20 @@
+suite	binary	arrow_level	filter	status	exit_code	started_at_utc	finished_at_utc	wall_seconds	user_seconds	sys_seconds	max_rss_kb	json	log
+bench_compute	bench_compute	unset		ok	0	2026-12-20T13:27:56Z	2026-12-20T13:28:11Z	14.44	14.25	0.01	11040	json/bench_compute.json	logs/bench_compute.log
+bench_memory	bench_memory	unset		ok	0	2026-12-20T13:28:11Z	2026-12-20T13:28:28Z	15.84	15.72	0.05	5492	json/bench_memory.json	logs/bench_memory.log
+bench_string	bench_string	unset		ok	0	2026-12-20T13:28:28Z	2026-12-20T13:28:42Z	14.20	14.05	0.01	4328	json/bench_string.json	logs/bench_string.log
+bench_hash	bench_hash	unset		ok	0	2026-12-20T13:28:43Z	2026-12-20T13:28:56Z	12.78	12.56	0.19	18920	json/bench_hash.json	logs/bench_hash.log
+bench_filter_encoding	bench_filter_encoding	unset		ok	0	2026-12-20T13:28:56Z	2026-12-20T13:29:11Z	14.80	14.46	0.20	5516	json/bench_filter_encoding.json	logs/bench_filter_encoding.log
+bench_text_parsing	bench_text_parsing	unset		ok	0	2026-12-20T13:29:11Z	2026-12-20T13:29:44Z	32.75	32.22	0.30	64160	json/bench_text_parsing.json	logs/bench_text_parsing.log
+bench_hash_libs	bench_hash_libs	unset		ok	0	2026-12-20T13:29:45Z	2026-12-20T13:30:55Z	70.49	69.08	0.96	56320	json/bench_hash_libs.json	logs/bench_hash_libs.log
+bench_hash_aggregate	bench_hash_aggregate	unset		ok	0	2026-12-20T13:30:56Z	2026-12-20T13:31:05Z	9.41	9.23	0.11	64440	json/bench_hash_aggregate.json	logs/bench_hash_aggregate.log
+bench_hash_join	bench_hash_join	unset		ok	0	2026-12-20T13:31:06Z	2026-12-20T13:31:12Z	6.20	6.12	0.03	21384	json/bench_hash_join.json	logs/bench_hash_join.log
+bench_agg_filter_bitmap	bench_agg_filter_bitmap	unset		ok	0	2026-12-20T13:31:12Z	2026-12-20T13:33:14Z	121.22	116.72	3.41	116472	json/bench_agg_filter_bitmap.json	logs/bench_agg_filter_bitmap.log
+bench_codec_string	bench_codec_string	unset		ok	0	2026-12-20T13:33:14Z	2026-12-20T13:34:21Z	65.97	64.90	0.61	48540	json/bench_codec_string.json	logs/bench_codec_string.log
+bench_hashtable_bloom	bench_hashtable_bloom	unset		ok	0	2026-12-20T13:34:21Z	2026-12-20T13:34:55Z	33.70	33.00	0.08	56652	json/bench_hashtable_bloom.json	logs/bench_hashtable_bloom.log
+bench_sort_vector	bench_sort_vector	unset		ok	0	2026-12-20T13:34:55Z	2026-12-20T13:36:01Z	65.49	64.48	0.57	57844	json/bench_sort_vector.json	logs/bench_sort_vector.log
+bench_arrow_simd	bench_arrow	unset		ok	0	2026-12-20T13:36:01Z	2026-12-20T13:36:12Z	10.16	9.53	0.51	89064	json/bench_arrow_simd.json	logs/bench_arrow_simd.log
+bench_arrow_none	bench_arrow	NONE		ok	0	2026-12-20T13:36:12Z	2026-12-20T13:36:22Z	10.14	9.54	0.48	88604	json/bench_arrow_none.json	logs/bench_arrow_none.log
+bench_text_parsing_arrow_none	bench_text_parsing	NONE	Arrow	ok	0	2026-12-20T13:36:23Z	2026-12-20T13:36:30Z	6.80	6.53	0.20	44292	json/bench_text_parsing_arrow_none.json	logs/bench_text_parsing_arrow_none.log
+bench_hash_libs_arrow_none	bench_hash_libs	NONE	Arrow	ok	0	2026-12-20T13:36:30Z	2026-12-20T13:36:49Z	18.47	17.82	0.41	56224	json/bench_hash_libs_arrow_none.json	logs/bench_hash_libs_arrow_none.log
+bench_agg_arrow_none	bench_agg_filter_bitmap	NONE	Arrow	ok	0	2026-12-20T13:36:49Z	2026-12-20T13:37:17Z	27.13	25.93	1.05	116112	json/bench_agg_arrow_none.json	logs/bench_agg_arrow_none.log
+bench_codec_arrow_none	bench_codec_string	NONE	Arrow	ok	0	2026-12-20T13:37:17Z	2026-12-20T13:37:30Z	13.26	13.10	0.11	48324	json/bench_codec_arrow_none.json	logs/bench_codec_arrow_none.log

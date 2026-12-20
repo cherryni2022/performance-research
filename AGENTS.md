@@ -162,13 +162,13 @@ objdump -d -C build/libsimd_bench_core.a | less
 ## 6. 已完成工作与仓库状态
 
 ### 6.1 覆盖范围与验证结果
-- **14 个独立 benchmark 可执行文件 + 统一 `simd_bench_all`**，共 **1,153 个**无重名用例；连同 Arrow `NONE` 对照运行，历史 Haswell 5 轮归档包含 **17 份 JSON / 1,264 个 `(file, case)` × 5 轮**（CPU Time CV% 中位数 **`1.17%`**，**94.1% ≤ 5%**）。统一 runner 已纳入全部 **19 个 Suite**（13 核心 + `bench_arrow` 默认/NONE + `bench_text_parsing`/`bench_hash_libs`/`bench_agg_filter_bitmap`/`bench_codec_string` 各自的 Arrow NONE 子集）。
+- **14 个独立 benchmark 可执行文件 + 统一 `simd_bench_all`**，共 **1,151 个**无重名用例；连同 Arrow `NONE` 对照运行，历史 Haswell 5 轮归档包含 **17 份 JSON / 1,264 个 `(file, case)` × 5 轮**（CPU Time CV% 中位数 **`1.17%`**，**94.1% ≤ 5%**）。统一 runner 已纳入全部 **19 个 Suite**（13 核心 + `bench_arrow` 默认/NONE + `bench_text_parsing`/`bench_hash_libs`/`bench_agg_filter_bitmap`/`bench_codec_string` 各自的 Arrow NONE 子集），并已完成 AVX-512 环境全量 **19 份 JSON / 1,317 用例 × 5 轮**采集（CPU CV% 中位数 **`0.68%`**）。
 - **核心与扩展全分类**：基础计算（`bench_compute`）、内存块与位图（`bench_memory`）、基础字符串（`bench_string`）、基础哈希与 Bloom（`bench_hash`）、基础过滤与编码（`bench_filter_encoding`）、文本解析 `simdjson`/`simdutf`/Arrow CSV（`bench_text_parsing`）、哈希库 `XXH3`/`HighwayHash`/Arrow `Hashing32/64`（`bench_hash_libs`）、Arrow Compute/Acero（`bench_arrow`）、ClickHouse/Doris `HashAggregate`/`HashJoin`（`bench_hash_aggregate`/`bench_hash_join`），以及 Wave 1/2 新增的 8 大类专项（`bench_agg_filter_bitmap`、`bench_codec_string`、`bench_hashtable_bloom`、`bench_sort_vector`）。
 - **质量与安全验证**：GCC `13.3` AVX2、Clang `18.1.3` AVX2 与 `-DENABLE_NATIVE_SIMD=OFF` 三配置均 **0 warning**；`ctest` 15 组单测 **100% PASS**；`objdump -d` 审计 67 个新增标量内核确认 **0 自动向量化泄漏**。
 - **报告与数据归档**：
   - 总报告：[performance_simd.md](./performance_simd.md)
   - 5 轮专项统计与微架构归因报告：[docs/benchmark_report_5reps.md](./docs/benchmark_report_5reps.md)
-  - 统一结果目录索引：[results/README.md](./results/README.md)（历史 Haswell 5 轮：`results/runs/20261217T153510Z_intel-xeon-2.30ghz-avx2_r5/`；单轮控制台日志及转换后 JSON：`results/legacy/single_run_console/` 与 `results/runs/legacy-single-run_intel-xeon-2.30ghz-avx2_r1/`）。
+  - 统一结果目录索引：[results/README.md](./results/README.md)（历史 Haswell 5 轮：`results/runs/20261217T153510Z_intel-xeon-2.30ghz-avx2_r5/`；最新 AVX-512 19-Suite 5 轮：`results/runs/20261220T132756Z_intel-xeon-2.00ghz-avx512_r5/`；单轮控制台日志及转换后 JSON：`results/legacy/single_run_console/` 与 `results/runs/legacy-single-run_intel-xeon-2.30ghz-avx2_r1/`）。
 
 ### 6.2 Git 分支与关键提交记录
 - **`origin/main`**：`41ee1cc`（文本解析与哈希库专项合入）；本地 `main` 领先 1 个提交 `bdeda37`（Wave 1 交接文档）。
@@ -180,6 +180,8 @@ objdump -d -C build/libsimd_bench_core.a | less
   - `48aa01f` — 修复 `libparquet.so` `simdjson` 符号冲突、37 处 `DoNotOptimize`、`SIMSIMD_TARGET_NEON_I8` 守卫；完成三配置验证、5 轮压测、`scripts/analyze_benchmarks.py` 与 `docs/benchmark_report_5reps.md`
   - `2f071dc` — 归档 6 份 `results/bench_*.txt` 单轮原始日志
   - `44011cd` — 归档 17 份 `results/multi_run_5reps/*.json` 与 `results/benchmark_digest_5reps.md`
+  - `91cd360` — 新增 `AGENTS.md` 协作与开发指南
+  - `fbde317` — 统一 19-Suite `run_benchmarks.sh`、`bench_manifest.py`、`convert_console_logs.py`、增强 `analyze_benchmarks.py`（覆盖率/Arrow 分发 Median/自动加速比/跨运行对比/CSV），并迁移归档历史数据
 
 ### 6.3 后续可选方向
 - 经确认后可将 `wip/simd-wave1` 发起 PR 或合并至 `main` 并推送。

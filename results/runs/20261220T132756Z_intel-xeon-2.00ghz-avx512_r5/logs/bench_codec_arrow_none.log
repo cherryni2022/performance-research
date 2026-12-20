@@ -1,0 +1,317 @@
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+ARROW_USER_SIMD_LEVEL=NONE
+2026-12-20T13:37:17+00:00
+Running build/bench_codec_string
+Run on (4 X 2000 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x2)
+  L1 Instruction 32 KiB (x2)
+  L2 Unified 1024 KiB (x2)
+  L3 Unified 39424 KiB (x1)
+Load Average: 1.01, 1.15, 1.00
+simd_bench_arrow_user_simd_level: NONE
+simd_bench_assertions: disabled(NDEBUG)
+simd_bench_compiled_isa: x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+simd_bench_compiler: 13.3.0
+***WARNING*** Library was built as DEBUG. Timings may be affected.
+-----------------------------------------------------------------------------------------------------------
+Benchmark                                                 Time             CPU   Iterations UserCounters...
+-----------------------------------------------------------------------------------------------------------
+BM_DictDecode_I64_ArrowTake/256                      196990 ns       196990 ns          358 bytes_per_second=9.91486Gi/s items_per_second=1.33075G/s
+BM_DictDecode_I64_ArrowTake/256                      197121 ns       197118 ns          358 bytes_per_second=9.90841Gi/s items_per_second=1.32988G/s
+BM_DictDecode_I64_ArrowTake/256                      194246 ns       194244 ns          358 bytes_per_second=10.055Gi/s items_per_second=1.34956G/s
+BM_DictDecode_I64_ArrowTake/256                      197133 ns       196840 ns          358 bytes_per_second=9.92241Gi/s items_per_second=1.33176G/s
+BM_DictDecode_I64_ArrowTake/256                      196439 ns       196439 ns          358 bytes_per_second=9.94263Gi/s items_per_second=1.33448G/s
+BM_DictDecode_I64_ArrowTake/256_mean                 196386 ns       196326 ns            5 bytes_per_second=9.94866Gi/s items_per_second=1.33529G/s
+BM_DictDecode_I64_ArrowTake/256_median               196990 ns       196840 ns            5 bytes_per_second=9.92241Gi/s items_per_second=1.33176G/s
+BM_DictDecode_I64_ArrowTake/256_stddev                 1230 ns         1192 ns            5 bytes_per_second=62.284Mi/s items_per_second=8.16369M/s
+BM_DictDecode_I64_ArrowTake/256_cv                     0.63 %          0.61 %             5 bytes_per_second=0.61% items_per_second=0.61%
+BM_DictDecode_I64_ArrowTake/16384                    249958 ns       249956 ns          279 bytes_per_second=7.81387Gi/s items_per_second=1.04876G/s
+BM_DictDecode_I64_ArrowTake/16384                    249958 ns       249954 ns          279 bytes_per_second=7.81393Gi/s items_per_second=1.04877G/s
+BM_DictDecode_I64_ArrowTake/16384                    251543 ns       251548 ns          279 bytes_per_second=7.76443Gi/s items_per_second=1.04212G/s
+BM_DictDecode_I64_ArrowTake/16384                    257462 ns       257399 ns          279 bytes_per_second=7.58794Gi/s items_per_second=1.01844G/s
+BM_DictDecode_I64_ArrowTake/16384                    252445 ns       252442 ns          279 bytes_per_second=7.73694Gi/s items_per_second=1.03843G/s
+BM_DictDecode_I64_ArrowTake/16384_mean               252273 ns       252260 ns            5 bytes_per_second=7.74342Gi/s items_per_second=1.0393G/s
+BM_DictDecode_I64_ArrowTake/16384_median             251543 ns       251548 ns            5 bytes_per_second=7.76443Gi/s items_per_second=1.04212G/s
+BM_DictDecode_I64_ArrowTake/16384_stddev               3091 ns         3065 ns            5 bytes_per_second=95.2289Mi/s items_per_second=12.4818M/s
+BM_DictDecode_I64_ArrowTake/16384_cv                   1.23 %          1.21 %             5 bytes_per_second=1.20% items_per_second=1.20%
+BM_DictDecode_F32_ArrowTake/256                      220863 ns       220862 ns          319 bytes_per_second=4.42159Gi/s items_per_second=1.18691G/s
+BM_DictDecode_F32_ArrowTake/256                      220527 ns       220516 ns          319 bytes_per_second=4.42853Gi/s items_per_second=1.18878G/s
+BM_DictDecode_F32_ArrowTake/256                      221597 ns       221598 ns          319 bytes_per_second=4.40692Gi/s items_per_second=1.18297G/s
+BM_DictDecode_F32_ArrowTake/256                      219997 ns       219998 ns          319 bytes_per_second=4.43896Gi/s items_per_second=1.19157G/s
+BM_DictDecode_F32_ArrowTake/256                      219636 ns       219632 ns          319 bytes_per_second=4.44635Gi/s items_per_second=1.19356G/s
+BM_DictDecode_F32_ArrowTake/256_mean                 220524 ns       220521 ns            5 bytes_per_second=4.42847Gi/s items_per_second=1.18876G/s
+BM_DictDecode_F32_ArrowTake/256_median               220527 ns       220516 ns            5 bytes_per_second=4.42853Gi/s items_per_second=1.18878G/s
+BM_DictDecode_F32_ArrowTake/256_stddev                  763 ns          765 ns            5 bytes_per_second=15.7118Mi/s items_per_second=4.11876M/s
+BM_DictDecode_F32_ArrowTake/256_cv                     0.35 %          0.35 %             5 bytes_per_second=0.35% items_per_second=0.35%
+BM_DictDecode_F32_ArrowTake/16384                    222065 ns       222061 ns          314 bytes_per_second=4.39772Gi/s items_per_second=1.1805G/s
+BM_DictDecode_F32_ArrowTake/16384                    246066 ns       241902 ns          314 bytes_per_second=4.03702Gi/s items_per_second=1.08368G/s
+BM_DictDecode_F32_ArrowTake/16384                    221539 ns       221539 ns          314 bytes_per_second=4.40808Gi/s items_per_second=1.18328G/s
+BM_DictDecode_F32_ArrowTake/16384                    221816 ns       221814 ns          314 bytes_per_second=4.40261Gi/s items_per_second=1.18182G/s
+BM_DictDecode_F32_ArrowTake/16384                    224865 ns       224862 ns          314 bytes_per_second=4.34294Gi/s items_per_second=1.1658G/s
+BM_DictDecode_F32_ArrowTake/16384_mean               227270 ns       226436 ns            5 bytes_per_second=4.31767Gi/s items_per_second=1.15902G/s
+BM_DictDecode_F32_ArrowTake/16384_median             222065 ns       222061 ns            5 bytes_per_second=4.39772Gi/s items_per_second=1.1805G/s
+BM_DictDecode_F32_ArrowTake/16384_stddev              10592 ns         8748 ns            5 bytes_per_second=162.876Mi/s items_per_second=42.6969M/s
+BM_DictDecode_F32_ArrowTake/16384_cv                   4.66 %          3.86 %             5 bytes_per_second=3.68% items_per_second=3.68%
+BM_DictEncode_I64_Arrow/100                         6662150 ns      6653644 ns           10 bytes_per_second=300.587Mi/s items_per_second=39.3986M/s
+BM_DictEncode_I64_Arrow/100                         6602140 ns      6602001 ns           10 bytes_per_second=302.938Mi/s items_per_second=39.7068M/s
+BM_DictEncode_I64_Arrow/100                         6586597 ns      6584750 ns           10 bytes_per_second=303.732Mi/s items_per_second=39.8108M/s
+BM_DictEncode_I64_Arrow/100                         6612321 ns      6612216 ns           10 bytes_per_second=302.47Mi/s items_per_second=39.6454M/s
+BM_DictEncode_I64_Arrow/100                         6621719 ns      6621596 ns           10 bytes_per_second=302.042Mi/s items_per_second=39.5892M/s
+BM_DictEncode_I64_Arrow/100_mean                    6616985 ns      6614841 ns            5 bytes_per_second=302.354Mi/s items_per_second=39.6301M/s
+BM_DictEncode_I64_Arrow/100_median                  6612321 ns      6612216 ns            5 bytes_per_second=302.47Mi/s items_per_second=39.6454M/s
+BM_DictEncode_I64_Arrow/100_stddev                    28407 ns        25634 ns            5 bytes_per_second=1.16976Mi/s items_per_second=153.322k/s
+BM_DictEncode_I64_Arrow/100_cv                         0.43 %          0.39 %             5 bytes_per_second=0.39% items_per_second=0.39%
+BM_DictEncode_I64_Arrow/10000                       5104935 ns      5104892 ns           11 bytes_per_second=391.781Mi/s items_per_second=51.3515M/s
+BM_DictEncode_I64_Arrow/10000                       5073885 ns      5073916 ns           11 bytes_per_second=394.173Mi/s items_per_second=51.665M/s
+BM_DictEncode_I64_Arrow/10000                       5089421 ns      5089378 ns           11 bytes_per_second=392.975Mi/s items_per_second=51.5081M/s
+BM_DictEncode_I64_Arrow/10000                       5095999 ns      5096018 ns           11 bytes_per_second=392.463Mi/s items_per_second=51.441M/s
+BM_DictEncode_I64_Arrow/10000                       5204378 ns      5204204 ns           11 bytes_per_second=384.305Mi/s items_per_second=50.3716M/s
+BM_DictEncode_I64_Arrow/10000_mean                  5113723 ns      5113682 ns            5 bytes_per_second=391.139Mi/s items_per_second=51.2674M/s
+BM_DictEncode_I64_Arrow/10000_median                5095999 ns      5096018 ns            5 bytes_per_second=392.463Mi/s items_per_second=51.441M/s
+BM_DictEncode_I64_Arrow/10000_stddev                  51931 ns        51855 ns            5 bytes_per_second=3.91952Mi/s items_per_second=513.74k/s
+BM_DictEncode_I64_Arrow/10000_cv                       1.02 %          1.01 %             5 bytes_per_second=1.00% items_per_second=1.00%
+BM_ArrowCodec_LZ4Raw_Compress/65536                   66644 ns        66645 ns         1032 bytes_per_second=937.802Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Compress/65536                   66797 ns        66797 ns         1032 bytes_per_second=935.665Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Compress/65536                   65849 ns        65846 ns         1032 bytes_per_second=949.179Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Compress/65536                   66120 ns        66117 ns         1032 bytes_per_second=945.292Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Compress/65536                   66007 ns        66006 ns         1032 bytes_per_second=946.884Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Compress/65536_mean              66283 ns        66282 ns            5 bytes_per_second=942.964Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Compress/65536_median            66120 ns        66117 ns            5 bytes_per_second=945.292Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Compress/65536_stddev              414 ns          416 ns            5 bytes_per_second=5.90204Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Compress/65536_cv                 0.62 %          0.63 %             5 bytes_per_second=0.63% ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Compress/1048576               1509413 ns      1509425 ns           46 bytes_per_second=662.504Mi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Compress/1048576               1515487 ns      1513116 ns           46 bytes_per_second=660.888Mi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Compress/1048576               1506661 ns      1506663 ns           46 bytes_per_second=663.719Mi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Compress/1048576               1510770 ns      1509097 ns           46 bytes_per_second=662.648Mi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Compress/1048576               1503487 ns      1503461 ns           46 bytes_per_second=665.132Mi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Compress/1048576_mean          1509163 ns      1508352 ns            5 bytes_per_second=662.978Mi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Compress/1048576_median        1509413 ns      1509097 ns            5 bytes_per_second=662.648Mi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Compress/1048576_stddev           4503 ns         3577 ns            5 bytes_per_second=1.57246Mi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Compress/1048576_cv               0.30 %          0.24 %             5 bytes_per_second=0.24% ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Decompress/65536                 20115 ns        20115 ns         3482 bytes_per_second=3.03427Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Decompress/65536                 20225 ns        20221 ns         3482 bytes_per_second=3.01843Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Decompress/65536                 19997 ns        19997 ns         3482 bytes_per_second=3.05222Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Decompress/65536                 19899 ns        19899 ns         3482 bytes_per_second=3.06731Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Decompress/65536                 19934 ns        19935 ns         3482 bytes_per_second=3.06177Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Decompress/65536_mean            20034 ns        20033 ns            5 bytes_per_second=3.0468Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Decompress/65536_median          19997 ns        19997 ns            5 bytes_per_second=3.05222Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Decompress/65536_stddev            135 ns          133 ns            5 bytes_per_second=20.7098Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Decompress/65536_cv               0.67 %          0.67 %             5 bytes_per_second=0.66% ratio=4.13x
+BM_ArrowCodec_LZ4Raw_Decompress/1048576              318154 ns       317597 ns          220 bytes_per_second=3.07485Gi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Decompress/1048576              317970 ns       317618 ns          220 bytes_per_second=3.07464Gi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Decompress/1048576              317705 ns       317318 ns          220 bytes_per_second=3.07755Gi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Decompress/1048576              317007 ns       316904 ns          220 bytes_per_second=3.08158Gi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Decompress/1048576              317212 ns       317152 ns          220 bytes_per_second=3.07917Gi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Decompress/1048576_mean         317610 ns       317318 ns            5 bytes_per_second=3.07756Gi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Decompress/1048576_median       317705 ns       317318 ns            5 bytes_per_second=3.07755Gi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Decompress/1048576_stddev          489 ns          303 ns            5 bytes_per_second=3.00988Mi/s ratio=4.59x
+BM_ArrowCodec_LZ4Raw_Decompress/1048576_cv             0.15 %          0.10 %             5 bytes_per_second=0.10% ratio=4.59x
+BM_ArrowCodec_LZ4Frame_Compress/65536                 72786 ns        72787 ns          957 bytes_per_second=858.67Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Compress/65536                 72487 ns        72486 ns          957 bytes_per_second=862.238Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Compress/65536                 72036 ns        72034 ns          957 bytes_per_second=867.64Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Compress/65536                 72593 ns        72592 ns          957 bytes_per_second=860.981Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Compress/65536                 72421 ns        72420 ns          957 bytes_per_second=863.021Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Compress/65536_mean            72465 ns        72464 ns            5 bytes_per_second=862.51Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Compress/65536_median          72487 ns        72486 ns            5 bytes_per_second=862.238Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Compress/65536_stddev            277 ns          277 ns            5 bytes_per_second=3.30674Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Compress/65536_cv               0.38 %          0.38 %             5 bytes_per_second=0.38% ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Compress/1048576             1540483 ns      1540480 ns           45 bytes_per_second=649.148Mi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Compress/1048576             1541451 ns      1541412 ns           45 bytes_per_second=648.756Mi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Compress/1048576             1542235 ns      1542235 ns           45 bytes_per_second=648.41Mi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Compress/1048576             1541734 ns      1539784 ns           45 bytes_per_second=649.442Mi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Compress/1048576             1537369 ns      1535356 ns           45 bytes_per_second=651.315Mi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Compress/1048576_mean        1540654 ns      1539853 ns            5 bytes_per_second=649.414Mi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Compress/1048576_median      1541451 ns      1540480 ns            5 bytes_per_second=649.148Mi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Compress/1048576_stddev         1945 ns         2680 ns            5 bytes_per_second=1.13196Mi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Compress/1048576_cv             0.13 %          0.17 %             5 bytes_per_second=0.17% ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Decompress/65536               20415 ns        20398 ns         3428 bytes_per_second=2.99224Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Decompress/65536               20564 ns        20531 ns         3428 bytes_per_second=2.97288Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Decompress/65536               20378 ns        20354 ns         3428 bytes_per_second=2.99867Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Decompress/65536               20411 ns        20410 ns         3428 bytes_per_second=2.99038Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Decompress/65536               20472 ns        20471 ns         3428 bytes_per_second=2.9815Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Decompress/65536_mean          20448 ns        20433 ns            5 bytes_per_second=2.98713Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Decompress/65536_median        20415 ns        20410 ns            5 bytes_per_second=2.99038Gi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Decompress/65536_stddev         73.1 ns         68.9 ns            5 bytes_per_second=10.2989Mi/s ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Decompress/65536_cv             0.36 %          0.34 %             5 bytes_per_second=0.34% ratio=4.13x
+BM_ArrowCodec_LZ4Frame_Decompress/1048576            338294 ns       338287 ns          208 bytes_per_second=2.88678Gi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Decompress/1048576            335528 ns       335450 ns          208 bytes_per_second=2.9112Gi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Decompress/1048576            330454 ns       330448 ns          208 bytes_per_second=2.95527Gi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Decompress/1048576            328642 ns       328639 ns          208 bytes_per_second=2.97153Gi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Decompress/1048576            333112 ns       333009 ns          208 bytes_per_second=2.93254Gi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Decompress/1048576_mean       333206 ns       333167 ns            5 bytes_per_second=2.93147Gi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Decompress/1048576_median     333112 ns       333009 ns            5 bytes_per_second=2.93254Gi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Decompress/1048576_stddev       3863 ns         3852 ns            5 bytes_per_second=34.6522Mi/s ratio=4.58x
+BM_ArrowCodec_LZ4Frame_Decompress/1048576_cv           1.16 %          1.16 %             5 bytes_per_second=1.15% ratio=4.58x
+BM_ArrowCodec_Snappy_Compress/65536                   63354 ns        63354 ns         1087 bytes_per_second=986.527Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Compress/65536                   63481 ns        63403 ns         1087 bytes_per_second=985.757Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Compress/65536                   63210 ns        63146 ns         1087 bytes_per_second=989.777Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Compress/65536                   63217 ns        63215 ns         1087 bytes_per_second=988.687Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Compress/65536                   63187 ns        63156 ns         1087 bytes_per_second=989.609Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Compress/65536_mean              63290 ns        63255 ns            5 bytes_per_second=988.072Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Compress/65536_median            63217 ns        63215 ns            5 bytes_per_second=988.687Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Compress/65536_stddev              125 ns          117 ns            5 bytes_per_second=1.82957Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Compress/65536_cv                 0.20 %          0.19 %             5 bytes_per_second=0.19% ratio=4.33x
+BM_ArrowCodec_Snappy_Compress/1048576               1292076 ns      1291823 ns           54 bytes_per_second=774.1Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Compress/1048576               1297300 ns      1297297 ns           54 bytes_per_second=770.834Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Compress/1048576               1289479 ns      1289469 ns           54 bytes_per_second=775.513Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Compress/1048576               1286768 ns      1286724 ns           54 bytes_per_second=777.167Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Compress/1048576               1288914 ns      1288862 ns           54 bytes_per_second=775.878Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Compress/1048576_mean          1290907 ns      1290835 ns            5 bytes_per_second=774.698Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Compress/1048576_median        1289479 ns      1289469 ns            5 bytes_per_second=775.513Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Compress/1048576_stddev           4043 ns         4043 ns            5 bytes_per_second=2.42102Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Compress/1048576_cv               0.31 %          0.31 %             5 bytes_per_second=0.31% ratio=4.30x
+BM_ArrowCodec_Snappy_Decompress/65536                 65968 ns        65968 ns         1058 bytes_per_second=947.431Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Decompress/65536                 66119 ns        66119 ns         1058 bytes_per_second=945.272Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Decompress/65536                 66281 ns        66280 ns         1058 bytes_per_second=942.97Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Decompress/65536                 66290 ns        66150 ns         1058 bytes_per_second=944.818Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Decompress/65536                 66014 ns        66012 ns         1058 bytes_per_second=946.792Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Decompress/65536_mean            66134 ns        66106 ns            5 bytes_per_second=945.457Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Decompress/65536_median          66119 ns        66119 ns            5 bytes_per_second=945.272Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Decompress/65536_stddev            149 ns          123 ns            5 bytes_per_second=1.75405Mi/s ratio=4.33x
+BM_ArrowCodec_Snappy_Decompress/65536_cv               0.22 %          0.19 %             5 bytes_per_second=0.19% ratio=4.33x
+BM_ArrowCodec_Snappy_Decompress/1048576             1103858 ns      1102544 ns           64 bytes_per_second=906.993Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Decompress/1048576             1102282 ns      1100233 ns           64 bytes_per_second=908.898Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Decompress/1048576             1101199 ns      1100964 ns           64 bytes_per_second=908.295Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Decompress/1048576             1102439 ns      1101106 ns           64 bytes_per_second=908.178Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Decompress/1048576             1105177 ns      1105161 ns           64 bytes_per_second=904.845Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Decompress/1048576_mean        1102991 ns      1102002 ns            5 bytes_per_second=907.442Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Decompress/1048576_median      1102439 ns      1101106 ns            5 bytes_per_second=908.178Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Decompress/1048576_stddev         1545 ns         1955 ns            5 bytes_per_second=1.60737Mi/s ratio=4.30x
+BM_ArrowCodec_Snappy_Decompress/1048576_cv             0.14 %          0.18 %             5 bytes_per_second=0.18% ratio=4.30x
+BM_Fixed16Eq_Arrow/65536                             354491 ns       354486 ns          199 bytes_per_second=5.50975Gi/s items_per_second=184.876M/s
+BM_Fixed16Eq_Arrow/65536                             353015 ns       352913 ns          199 bytes_per_second=5.5343Gi/s items_per_second=185.7M/s
+BM_Fixed16Eq_Arrow/65536                             352450 ns       352434 ns          199 bytes_per_second=5.54182Gi/s items_per_second=185.952M/s
+BM_Fixed16Eq_Arrow/65536                             352388 ns       352381 ns          199 bytes_per_second=5.54265Gi/s items_per_second=185.981M/s
+BM_Fixed16Eq_Arrow/65536                             352331 ns       352315 ns          199 bytes_per_second=5.54369Gi/s items_per_second=186.015M/s
+BM_Fixed16Eq_Arrow/65536_mean                        352935 ns       352906 ns            5 bytes_per_second=5.53444Gi/s items_per_second=185.705M/s
+BM_Fixed16Eq_Arrow/65536_median                      352450 ns       352434 ns            5 bytes_per_second=5.54182Gi/s items_per_second=185.952M/s
+BM_Fixed16Eq_Arrow/65536_stddev                         912 ns          914 ns            5 bytes_per_second=14.6372Mi/s items_per_second=479.631k/s
+BM_Fixed16Eq_Arrow/65536_cv                            0.26 %          0.26 %             5 bytes_per_second=0.26% items_per_second=0.26%
+BM_VarlenStrEq_Arrow/65536                           487333 ns       486858 ns          144 bytes_per_second=7.06134Gi/s items_per_second=134.61M/s
+BM_VarlenStrEq_Arrow/65536                           510675 ns       500135 ns          144 bytes_per_second=6.87388Gi/s items_per_second=131.037M/s
+BM_VarlenStrEq_Arrow/65536                           504837 ns       501179 ns          144 bytes_per_second=6.85956Gi/s items_per_second=130.764M/s
+BM_VarlenStrEq_Arrow/65536                           499715 ns       495496 ns          144 bytes_per_second=6.93823Gi/s items_per_second=132.263M/s
+BM_VarlenStrEq_Arrow/65536                           495799 ns       494716 ns          144 bytes_per_second=6.94918Gi/s items_per_second=132.472M/s
+BM_VarlenStrEq_Arrow/65536_mean                      499672 ns       495677 ns            5 bytes_per_second=6.93644Gi/s items_per_second=132.229M/s
+BM_VarlenStrEq_Arrow/65536_median                    499715 ns       495496 ns            5 bytes_per_second=6.93823Gi/s items_per_second=132.263M/s
+BM_VarlenStrEq_Arrow/65536_stddev                      8874 ns         5676 ns            5 bytes_per_second=81.9048Mi/s items_per_second=1.52476M/s
+BM_VarlenStrEq_Arrow/65536_cv                          1.78 %          1.15 %             5 bytes_per_second=1.15% items_per_second=1.15%
+BM_SubstrSearch_Arrow/65536/4                        241900 ns       241655 ns          287 bytes_per_second=258.634Mi/s
+BM_SubstrSearch_Arrow/65536/4                        256173 ns       254528 ns          287 bytes_per_second=245.553Mi/s
+BM_SubstrSearch_Arrow/65536/4                        246052 ns       245458 ns          287 bytes_per_second=254.626Mi/s
+BM_SubstrSearch_Arrow/65536/4                        246025 ns       245064 ns          287 bytes_per_second=255.035Mi/s
+BM_SubstrSearch_Arrow/65536/4                        250041 ns       248528 ns          287 bytes_per_second=251.481Mi/s
+BM_SubstrSearch_Arrow/65536/4_mean                   248038 ns       247046 ns            5 bytes_per_second=253.066Mi/s
+BM_SubstrSearch_Arrow/65536/4_median                 246052 ns       245458 ns            5 bytes_per_second=254.626Mi/s
+BM_SubstrSearch_Arrow/65536/4_stddev                   5382 ns         4840 ns            5 bytes_per_second=4.90581Mi/s
+BM_SubstrSearch_Arrow/65536/4_cv                       2.17 %          1.96 %             5 bytes_per_second=1.94%
+BM_SubstrSearch_Arrow/65536/8                        235931 ns       233236 ns          290 bytes_per_second=267.969Mi/s
+BM_SubstrSearch_Arrow/65536/8                        220268 ns       220005 ns          290 bytes_per_second=284.085Mi/s
+BM_SubstrSearch_Arrow/65536/8                        221203 ns       220629 ns          290 bytes_per_second=283.281Mi/s
+BM_SubstrSearch_Arrow/65536/8                        219126 ns       219129 ns          290 bytes_per_second=285.22Mi/s
+BM_SubstrSearch_Arrow/65536/8                        221286 ns       220277 ns          290 bytes_per_second=283.734Mi/s
+BM_SubstrSearch_Arrow/65536/8_mean                   223563 ns       222655 ns            5 bytes_per_second=280.858Mi/s
+BM_SubstrSearch_Arrow/65536/8_median                 221203 ns       220277 ns            5 bytes_per_second=283.734Mi/s
+BM_SubstrSearch_Arrow/65536/8_stddev                   6969 ns         5941 ns            5 bytes_per_second=7.2406Mi/s
+BM_SubstrSearch_Arrow/65536/8_cv                       3.12 %          2.67 %             5 bytes_per_second=2.58%
+BM_SubstrSearch_Arrow/65536/16                       245130 ns       243979 ns          287 bytes_per_second=256.17Mi/s
+BM_SubstrSearch_Arrow/65536/16                       246866 ns       246361 ns          287 bytes_per_second=253.693Mi/s
+BM_SubstrSearch_Arrow/65536/16                       247740 ns       247166 ns          287 bytes_per_second=252.867Mi/s
+BM_SubstrSearch_Arrow/65536/16                       250818 ns       246908 ns          287 bytes_per_second=253.131Mi/s
+BM_SubstrSearch_Arrow/65536/16                       245606 ns       243903 ns          287 bytes_per_second=256.25Mi/s
+BM_SubstrSearch_Arrow/65536/16_mean                  247232 ns       245663 ns            5 bytes_per_second=254.422Mi/s
+BM_SubstrSearch_Arrow/65536/16_median                246866 ns       246361 ns            5 bytes_per_second=253.693Mi/s
+BM_SubstrSearch_Arrow/65536/16_stddev                  2253 ns         1599 ns            5 bytes_per_second=1.65935Mi/s
+BM_SubstrSearch_Arrow/65536/16_cv                      0.91 %          0.65 %             5 bytes_per_second=0.65%
+BM_SubstrSearch_Arrow/1048576/4                     3813955 ns      3790216 ns           18 bytes_per_second=263.837Mi/s
+BM_SubstrSearch_Arrow/1048576/4                     3876927 ns      3865647 ns           18 bytes_per_second=258.689Mi/s
+BM_SubstrSearch_Arrow/1048576/4                     3919455 ns      3844590 ns           18 bytes_per_second=260.106Mi/s
+BM_SubstrSearch_Arrow/1048576/4                     3782669 ns      3780123 ns           18 bytes_per_second=264.542Mi/s
+BM_SubstrSearch_Arrow/1048576/4                     3820112 ns      3816928 ns           18 bytes_per_second=261.991Mi/s
+BM_SubstrSearch_Arrow/1048576/4_mean                3842624 ns      3819501 ns            5 bytes_per_second=261.833Mi/s
+BM_SubstrSearch_Arrow/1048576/4_median              3820112 ns      3816928 ns            5 bytes_per_second=261.991Mi/s
+BM_SubstrSearch_Arrow/1048576/4_stddev                54779 ns        35965 ns            5 bytes_per_second=2.46208Mi/s
+BM_SubstrSearch_Arrow/1048576/4_cv                     1.43 %          0.94 %             5 bytes_per_second=0.94%
+BM_SubstrSearch_Arrow/1048576/8                     3500182 ns      3474848 ns           20 bytes_per_second=287.782Mi/s
+BM_SubstrSearch_Arrow/1048576/8                     3480121 ns      3473061 ns           20 bytes_per_second=287.93Mi/s
+BM_SubstrSearch_Arrow/1048576/8                     3427235 ns      3423860 ns           20 bytes_per_second=292.068Mi/s
+BM_SubstrSearch_Arrow/1048576/8                     3590044 ns      3521227 ns           20 bytes_per_second=283.992Mi/s
+BM_SubstrSearch_Arrow/1048576/8                     3423420 ns      3417935 ns           20 bytes_per_second=292.574Mi/s
+BM_SubstrSearch_Arrow/1048576/8_mean                3484200 ns      3462186 ns            5 bytes_per_second=288.869Mi/s
+BM_SubstrSearch_Arrow/1048576/8_median              3480121 ns      3473061 ns            5 bytes_per_second=287.93Mi/s
+BM_SubstrSearch_Arrow/1048576/8_stddev                67849 ns        42401 ns            5 bytes_per_second=3.52883Mi/s
+BM_SubstrSearch_Arrow/1048576/8_cv                     1.95 %          1.22 %             5 bytes_per_second=1.22%
+BM_SubstrSearch_Arrow/1048576/16                    3841708 ns      3841640 ns           18 bytes_per_second=260.305Mi/s
+BM_SubstrSearch_Arrow/1048576/16                    4087410 ns      3967433 ns           18 bytes_per_second=252.052Mi/s
+BM_SubstrSearch_Arrow/1048576/16                    3992790 ns      3865905 ns           18 bytes_per_second=258.672Mi/s
+BM_SubstrSearch_Arrow/1048576/16                    3958484 ns      3896868 ns           18 bytes_per_second=256.616Mi/s
+BM_SubstrSearch_Arrow/1048576/16                    4046221 ns      3885691 ns           18 bytes_per_second=257.354Mi/s
+BM_SubstrSearch_Arrow/1048576/16_mean               3985323 ns      3891507 ns            5 bytes_per_second=257Mi/s
+BM_SubstrSearch_Arrow/1048576/16_median             3992790 ns      3885691 ns            5 bytes_per_second=257.354Mi/s
+BM_SubstrSearch_Arrow/1048576/16_stddev               94250 ns        47354 ns            5 bytes_per_second=3.10139Mi/s
+BM_SubstrSearch_Arrow/1048576/16_cv                    2.36 %          1.22 %             5 bytes_per_second=1.21%
+BM_StringSplit_Arrow/65536                           281048 ns       279935 ns          246 bytes_per_second=223.266Mi/s
+BM_StringSplit_Arrow/65536                           282494 ns       279288 ns          246 bytes_per_second=223.784Mi/s
+BM_StringSplit_Arrow/65536                           285453 ns       284559 ns          246 bytes_per_second=219.638Mi/s
+BM_StringSplit_Arrow/65536                           280293 ns       278549 ns          246 bytes_per_second=224.377Mi/s
+BM_StringSplit_Arrow/65536                           279306 ns       279144 ns          246 bytes_per_second=223.899Mi/s
+BM_StringSplit_Arrow/65536_mean                      281719 ns       280295 ns            5 bytes_per_second=222.993Mi/s
+BM_StringSplit_Arrow/65536_median                    281048 ns       279288 ns            5 bytes_per_second=223.784Mi/s
+BM_StringSplit_Arrow/65536_stddev                      2390 ns         2434 ns            5 bytes_per_second=1.91639Mi/s
+BM_StringSplit_Arrow/65536_cv                          0.85 %          0.87 %             5 bytes_per_second=0.86%
+BM_StringSplit_Arrow/1048576                        4635061 ns      4561766 ns           13 bytes_per_second=219.213Mi/s
+BM_StringSplit_Arrow/1048576                        4392887 ns      4356200 ns           13 bytes_per_second=229.558Mi/s
+BM_StringSplit_Arrow/1048576                        4328634 ns      4313391 ns           13 bytes_per_second=231.836Mi/s
+BM_StringSplit_Arrow/1048576                        4554093 ns      4398917 ns           13 bytes_per_second=227.329Mi/s
+BM_StringSplit_Arrow/1048576                        4354372 ns      4317603 ns           13 bytes_per_second=231.61Mi/s
+BM_StringSplit_Arrow/1048576_mean                   4453009 ns      4389575 ns            5 bytes_per_second=227.909Mi/s
+BM_StringSplit_Arrow/1048576_median                 4392887 ns      4356200 ns            5 bytes_per_second=229.558Mi/s
+BM_StringSplit_Arrow/1048576_stddev                  134326 ns       102268 ns            5 bytes_per_second=5.19109Mi/s
+BM_StringSplit_Arrow/1048576_cv                        3.02 %          2.33 %             5 bytes_per_second=2.28%
+BM_LikeMatch_Arrow/0                                2733038 ns      2677484 ns           27 bytes_per_second=280.452Mi/s items_per_second=6.11918M/s %needle%
+BM_LikeMatch_Arrow/0                                2632811 ns      2619922 ns           27 bytes_per_second=286.614Mi/s items_per_second=6.25362M/s %needle%
+BM_LikeMatch_Arrow/0                                2699774 ns      2674975 ns           27 bytes_per_second=280.715Mi/s items_per_second=6.12492M/s %needle%
+BM_LikeMatch_Arrow/0                                2664973 ns      2642511 ns           27 bytes_per_second=284.164Mi/s items_per_second=6.20016M/s %needle%
+BM_LikeMatch_Arrow/0                                2706651 ns      2675371 ns           27 bytes_per_second=280.674Mi/s items_per_second=6.12401M/s %needle%
+BM_LikeMatch_Arrow/0_mean                           2687449 ns      2658052 ns            5 bytes_per_second=282.524Mi/s items_per_second=6.16438M/s %needle%
+BM_LikeMatch_Arrow/0_median                         2699774 ns      2674975 ns            5 bytes_per_second=280.715Mi/s items_per_second=6.12492M/s %needle%
+BM_LikeMatch_Arrow/0_stddev                           39017 ns        25785 ns            5 bytes_per_second=2.75703Mi/s items_per_second=60.1556k/s %needle%
+BM_LikeMatch_Arrow/0_cv                                1.45 %          0.97 %             5 bytes_per_second=0.98% items_per_second=0.98% %needle%
+BM_LikeMatch_Arrow/1                                 105315 ns       104599 ns          650 bytes_per_second=7.01064Gi/s items_per_second=156.636M/s prefix%
+BM_LikeMatch_Arrow/1                                 109201 ns       108091 ns          650 bytes_per_second=6.78415Gi/s items_per_second=151.576M/s prefix%
+BM_LikeMatch_Arrow/1                                 108587 ns       106421 ns          650 bytes_per_second=6.89063Gi/s items_per_second=153.955M/s prefix%
+BM_LikeMatch_Arrow/1                                 105317 ns       104926 ns          650 bytes_per_second=6.98881Gi/s items_per_second=156.148M/s prefix%
+BM_LikeMatch_Arrow/1                                 112606 ns       111462 ns          650 bytes_per_second=6.57899Gi/s items_per_second=146.992M/s prefix%
+BM_LikeMatch_Arrow/1_mean                            108205 ns       107100 ns            5 bytes_per_second=6.85064Gi/s items_per_second=153.061M/s prefix%
+BM_LikeMatch_Arrow/1_median                          108587 ns       106421 ns            5 bytes_per_second=6.89063Gi/s items_per_second=153.955M/s prefix%
+BM_LikeMatch_Arrow/1_stddev                            3049 ns         2804 ns            5 bytes_per_second=180.662Mi/s items_per_second=3.94186M/s prefix%
+BM_LikeMatch_Arrow/1_cv                                2.82 %          2.62 %             5 bytes_per_second=2.58% items_per_second=2.58% prefix%
+BM_LikeMatch_Arrow/2                                 136972 ns       136969 ns          500 bytes_per_second=5.35383Gi/s items_per_second=119.619M/s %suffix
+BM_LikeMatch_Arrow/2                                 144633 ns       141273 ns          500 bytes_per_second=5.19071Gi/s items_per_second=115.974M/s %suffix
+BM_LikeMatch_Arrow/2                                 146080 ns       142223 ns          500 bytes_per_second=5.15602Gi/s items_per_second=115.199M/s %suffix
+BM_LikeMatch_Arrow/2                                 139144 ns       138549 ns          500 bytes_per_second=5.29276Gi/s items_per_second=118.254M/s %suffix
+BM_LikeMatch_Arrow/2                                 141259 ns       140088 ns          500 bytes_per_second=5.23463Gi/s items_per_second=116.955M/s %suffix
+BM_LikeMatch_Arrow/2_mean                            141617 ns       139820 ns            5 bytes_per_second=5.24559Gi/s items_per_second=117.2M/s %suffix
+BM_LikeMatch_Arrow/2_median                          141259 ns       140088 ns            5 bytes_per_second=5.23463Gi/s items_per_second=116.955M/s %suffix
+BM_LikeMatch_Arrow/2_stddev                            3769 ns         2104 ns            5 bytes_per_second=81.1077Mi/s items_per_second=1.76969M/s %suffix
+BM_LikeMatch_Arrow/2_cv                                2.66 %          1.50 %             5 bytes_per_second=1.51% items_per_second=1.51% %suffix
+BM_LikeMatch_Arrow/3                                3994295 ns      3976823 ns           18 bytes_per_second=188.821Mi/s items_per_second=4.11987M/s %foo%bar%
+BM_LikeMatch_Arrow/3                                4082355 ns      4061294 ns           18 bytes_per_second=184.893Mi/s items_per_second=4.03418M/s %foo%bar%
+BM_LikeMatch_Arrow/3                                3979411 ns      3977481 ns           18 bytes_per_second=188.789Mi/s items_per_second=4.11919M/s %foo%bar%
+BM_LikeMatch_Arrow/3                                3994380 ns      3969756 ns           18 bytes_per_second=189.157Mi/s items_per_second=4.12721M/s %foo%bar%
+BM_LikeMatch_Arrow/3                                3981077 ns      3977078 ns           18 bytes_per_second=188.808Mi/s items_per_second=4.11961M/s %foo%bar%
+BM_LikeMatch_Arrow/3_mean                           4006304 ns      3992486 ns            5 bytes_per_second=188.094Mi/s items_per_second=4.10401M/s %foo%bar%
+BM_LikeMatch_Arrow/3_median                         3994295 ns      3977078 ns            5 bytes_per_second=188.808Mi/s items_per_second=4.11961M/s %foo%bar%
+BM_LikeMatch_Arrow/3_stddev                           43098 ns        38597 ns            5 bytes_per_second=1.79552Mi/s items_per_second=39.1765k/s %foo%bar%
+BM_LikeMatch_Arrow/3_cv                                1.08 %          0.97 %             5 bytes_per_second=0.95% items_per_second=0.95% %foo%bar%
+BM_RegexMatch_Arrow                                  549545 ns       549525 ns          127 bytes_per_second=627.723Mi/s items_per_second=7.45371M/s
+BM_RegexMatch_Arrow                                  564856 ns       561082 ns          127 bytes_per_second=614.794Mi/s items_per_second=7.30018M/s
+BM_RegexMatch_Arrow                                  553277 ns       553259 ns          127 bytes_per_second=623.486Mi/s items_per_second=7.4034M/s
+BM_RegexMatch_Arrow                                  551164 ns       551147 ns          127 bytes_per_second=625.876Mi/s items_per_second=7.43177M/s
+BM_RegexMatch_Arrow                                  587253 ns       556105 ns          127 bytes_per_second=620.296Mi/s items_per_second=7.36552M/s
+BM_RegexMatch_Arrow_mean                             561219 ns       554224 ns            5 bytes_per_second=622.435Mi/s items_per_second=7.39091M/s
+BM_RegexMatch_Arrow_median                           553277 ns       553259 ns            5 bytes_per_second=623.486Mi/s items_per_second=7.4034M/s
+BM_RegexMatch_Arrow_stddev                            15744 ns         4557 ns            5 bytes_per_second=5.09597Mi/s items_per_second=60.5106k/s
+BM_RegexMatch_Arrow_cv                                 2.81 %          0.82 %             5 bytes_per_second=0.82% items_per_second=0.82%

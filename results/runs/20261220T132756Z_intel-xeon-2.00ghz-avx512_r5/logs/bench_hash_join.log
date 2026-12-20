@@ -1,0 +1,154 @@
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+2026-12-20T13:31:06+00:00
+Running build/bench_hash_join
+Run on (4 X 2000 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x2)
+  L1 Instruction 32 KiB (x2)
+  L2 Unified 1024 KiB (x2)
+  L3 Unified 39424 KiB (x1)
+Load Average: 1.01, 1.49, 1.00
+simd_bench_arrow_user_simd_level: unset
+simd_bench_assertions: disabled(NDEBUG)
+simd_bench_compiled_isa: x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+simd_bench_compiler: 13.3.0
+***WARNING*** Library was built as DEBUG. Timings may be affected.
+---------------------------------------------------------------------------------------------------------
+Benchmark                                               Time             CPU   Iterations UserCounters...
+---------------------------------------------------------------------------------------------------------
+BM_HashJoin_ScalarStdMap/1                           74.5 ms         74.4 ms            1 items_per_second=13.4437M/s
+BM_HashJoin_ScalarStdMap/1                           72.6 ms         72.6 ms            1 items_per_second=13.7764M/s
+BM_HashJoin_ScalarStdMap/1                           71.6 ms         71.4 ms            1 items_per_second=14.0079M/s
+BM_HashJoin_ScalarStdMap/1                           72.1 ms         72.0 ms            1 items_per_second=13.8802M/s
+BM_HashJoin_ScalarStdMap/1                           73.2 ms         73.2 ms            1 items_per_second=13.6617M/s
+BM_HashJoin_ScalarStdMap/1_mean                      72.8 ms         72.7 ms            5 items_per_second=13.754M/s
+BM_HashJoin_ScalarStdMap/1_median                    72.6 ms         72.6 ms            5 items_per_second=13.7764M/s
+BM_HashJoin_ScalarStdMap/1_stddev                    1.11 ms         1.14 ms            5 items_per_second=215.448k/s
+BM_HashJoin_ScalarStdMap/1_cv                        1.52 %          1.57 %             5 items_per_second=1.57%
+BM_HashJoin_ScalarStdMap/20                          74.8 ms         74.6 ms            1 items_per_second=13.4128M/s
+BM_HashJoin_ScalarStdMap/20                          73.4 ms         73.2 ms            1 items_per_second=13.6545M/s
+BM_HashJoin_ScalarStdMap/20                          74.1 ms         73.8 ms            1 items_per_second=13.5451M/s
+BM_HashJoin_ScalarStdMap/20                          73.5 ms         73.5 ms            1 items_per_second=13.6121M/s
+BM_HashJoin_ScalarStdMap/20                          74.2 ms         74.1 ms            1 items_per_second=13.4958M/s
+BM_HashJoin_ScalarStdMap/20_mean                     74.0 ms         73.8 ms            5 items_per_second=13.5441M/s
+BM_HashJoin_ScalarStdMap/20_median                   74.1 ms         73.8 ms            5 items_per_second=13.5451M/s
+BM_HashJoin_ScalarStdMap/20_stddev                  0.581 ms        0.521 ms            5 items_per_second=95.3879k/s
+BM_HashJoin_ScalarStdMap/20_cv                       0.79 %          0.71 %             5 items_per_second=0.70%
+BM_HashJoin_ScalarStdMap/100                         74.3 ms         73.8 ms            1 items_per_second=13.5511M/s
+BM_HashJoin_ScalarStdMap/100                         75.2 ms         75.2 ms            1 items_per_second=13.2991M/s
+BM_HashJoin_ScalarStdMap/100                         73.4 ms         73.2 ms            1 items_per_second=13.6562M/s
+BM_HashJoin_ScalarStdMap/100                         74.5 ms         74.2 ms            1 items_per_second=13.4815M/s
+BM_HashJoin_ScalarStdMap/100                         72.1 ms         72.0 ms            1 items_per_second=13.8798M/s
+BM_HashJoin_ScalarStdMap/100_mean                    73.9 ms         73.7 ms            5 items_per_second=13.5735M/s
+BM_HashJoin_ScalarStdMap/100_median                  74.3 ms         73.8 ms            5 items_per_second=13.5511M/s
+BM_HashJoin_ScalarStdMap/100_stddev                  1.20 ms         1.16 ms            5 items_per_second=215.016k/s
+BM_HashJoin_ScalarStdMap/100_cv                      1.63 %          1.58 %             5 items_per_second=1.58%
+BM_HashJoin_Doris_NoBloom/1                          17.3 ms         17.3 ms            4 items_per_second=57.9546M/s
+BM_HashJoin_Doris_NoBloom/1                          17.9 ms         17.8 ms            4 items_per_second=56.0653M/s
+BM_HashJoin_Doris_NoBloom/1                          19.0 ms         18.5 ms            4 items_per_second=54.147M/s
+BM_HashJoin_Doris_NoBloom/1                          17.8 ms         17.8 ms            4 items_per_second=56.2631M/s
+BM_HashJoin_Doris_NoBloom/1                          17.4 ms         17.3 ms            4 items_per_second=57.6535M/s
+BM_HashJoin_Doris_NoBloom/1_mean                     17.9 ms         17.7 ms            5 items_per_second=56.4167M/s
+BM_HashJoin_Doris_NoBloom/1_median                   17.8 ms         17.8 ms            5 items_per_second=56.2631M/s
+BM_HashJoin_Doris_NoBloom/1_stddev                  0.698 ms        0.483 ms            5 items_per_second=1.51603M/s
+BM_HashJoin_Doris_NoBloom/1_cv                       3.91 %          2.72 %             5 items_per_second=2.69%
+BM_HashJoin_Doris_NoBloom/20                         21.4 ms         21.4 ms            3 items_per_second=46.7641M/s
+BM_HashJoin_Doris_NoBloom/20                         21.3 ms         21.3 ms            3 items_per_second=46.9382M/s
+BM_HashJoin_Doris_NoBloom/20                         21.5 ms         21.3 ms            3 items_per_second=46.8877M/s
+BM_HashJoin_Doris_NoBloom/20                         20.8 ms         20.8 ms            3 items_per_second=48.0225M/s
+BM_HashJoin_Doris_NoBloom/20                         21.5 ms         21.4 ms            3 items_per_second=46.7584M/s
+BM_HashJoin_Doris_NoBloom/20_mean                    21.3 ms         21.2 ms            5 items_per_second=47.0742M/s
+BM_HashJoin_Doris_NoBloom/20_median                  21.4 ms         21.3 ms            5 items_per_second=46.8877M/s
+BM_HashJoin_Doris_NoBloom/20_stddev                 0.289 ms        0.238 ms            5 items_per_second=535.813k/s
+BM_HashJoin_Doris_NoBloom/20_cv                      1.36 %          1.12 %             5 items_per_second=1.14%
+BM_HashJoin_Doris_NoBloom/100                        25.7 ms         25.7 ms            3 items_per_second=38.8604M/s
+BM_HashJoin_Doris_NoBloom/100                        25.9 ms         25.9 ms            3 items_per_second=38.6697M/s
+BM_HashJoin_Doris_NoBloom/100                        26.0 ms         25.8 ms            3 items_per_second=38.7398M/s
+BM_HashJoin_Doris_NoBloom/100                        26.2 ms         26.2 ms            3 items_per_second=38.233M/s
+BM_HashJoin_Doris_NoBloom/100                        26.6 ms         26.1 ms            3 items_per_second=38.249M/s
+BM_HashJoin_Doris_NoBloom/100_mean                   26.1 ms         25.9 ms            5 items_per_second=38.5504M/s
+BM_HashJoin_Doris_NoBloom/100_median                 26.0 ms         25.9 ms            5 items_per_second=38.6697M/s
+BM_HashJoin_Doris_NoBloom/100_stddev                0.320 ms        0.196 ms            5 items_per_second=290.603k/s
+BM_HashJoin_Doris_NoBloom/100_cv                     1.23 %          0.76 %             5 items_per_second=0.75%
+BM_HashJoin_Doris_WithSIMDBloom/1                    6.06 ms         6.04 ms           11 items_per_second=165.655M/s
+BM_HashJoin_Doris_WithSIMDBloom/1                    6.00 ms         6.00 ms           11 items_per_second=166.732M/s
+BM_HashJoin_Doris_WithSIMDBloom/1                    6.23 ms         6.23 ms           11 items_per_second=160.529M/s
+BM_HashJoin_Doris_WithSIMDBloom/1                    5.94 ms         5.94 ms           11 items_per_second=168.268M/s
+BM_HashJoin_Doris_WithSIMDBloom/1                    6.11 ms         6.09 ms           11 items_per_second=164.292M/s
+BM_HashJoin_Doris_WithSIMDBloom/1_mean               6.07 ms         6.06 ms            5 items_per_second=165.095M/s
+BM_HashJoin_Doris_WithSIMDBloom/1_median             6.06 ms         6.04 ms            5 items_per_second=165.655M/s
+BM_HashJoin_Doris_WithSIMDBloom/1_stddev            0.110 ms        0.109 ms            5 items_per_second=2.9391M/s
+BM_HashJoin_Doris_WithSIMDBloom/1_cv                 1.82 %          1.80 %             5 items_per_second=1.78%
+BM_HashJoin_Doris_WithSIMDBloom/20                   11.6 ms         11.6 ms            6 items_per_second=86.5647M/s
+BM_HashJoin_Doris_WithSIMDBloom/20                   11.3 ms         11.3 ms            6 items_per_second=88.5297M/s
+BM_HashJoin_Doris_WithSIMDBloom/20                   11.0 ms         11.0 ms            6 items_per_second=90.676M/s
+BM_HashJoin_Doris_WithSIMDBloom/20                   11.1 ms         11.1 ms            6 items_per_second=90.2844M/s
+BM_HashJoin_Doris_WithSIMDBloom/20                   11.1 ms         11.1 ms            6 items_per_second=90.1923M/s
+BM_HashJoin_Doris_WithSIMDBloom/20_mean              11.2 ms         11.2 ms            5 items_per_second=89.2494M/s
+BM_HashJoin_Doris_WithSIMDBloom/20_median            11.1 ms         11.1 ms            5 items_per_second=90.1923M/s
+BM_HashJoin_Doris_WithSIMDBloom/20_stddev           0.212 ms        0.218 ms            5 items_per_second=1.71182M/s
+BM_HashJoin_Doris_WithSIMDBloom/20_cv                1.89 %          1.95 %             5 items_per_second=1.92%
+BM_HashJoin_Doris_WithSIMDBloom/100                  29.7 ms         29.6 ms            2 items_per_second=33.773M/s
+BM_HashJoin_Doris_WithSIMDBloom/100                  31.6 ms         30.9 ms            2 items_per_second=32.3915M/s
+BM_HashJoin_Doris_WithSIMDBloom/100                  29.8 ms         29.8 ms            2 items_per_second=33.5938M/s
+BM_HashJoin_Doris_WithSIMDBloom/100                  29.8 ms         29.8 ms            2 items_per_second=33.5868M/s
+BM_HashJoin_Doris_WithSIMDBloom/100                  29.6 ms         29.6 ms            2 items_per_second=33.7408M/s
+BM_HashJoin_Doris_WithSIMDBloom/100_mean             30.1 ms         29.9 ms            5 items_per_second=33.4172M/s
+BM_HashJoin_Doris_WithSIMDBloom/100_median           29.8 ms         29.8 ms            5 items_per_second=33.5938M/s
+BM_HashJoin_Doris_WithSIMDBloom/100_stddev          0.845 ms        0.531 ms            5 items_per_second=579.509k/s
+BM_HashJoin_Doris_WithSIMDBloom/100_cv               2.81 %          1.77 %             5 items_per_second=1.73%
+BM_HashJoin_SwissSIMD_NoBloom/1                      9.79 ms         9.78 ms            6 items_per_second=102.2M/s
+BM_HashJoin_SwissSIMD_NoBloom/1                      9.26 ms         9.25 ms            6 items_per_second=108.052M/s
+BM_HashJoin_SwissSIMD_NoBloom/1                      9.52 ms         9.52 ms            6 items_per_second=105.031M/s
+BM_HashJoin_SwissSIMD_NoBloom/1                      9.64 ms         9.62 ms            6 items_per_second=103.904M/s
+BM_HashJoin_SwissSIMD_NoBloom/1                      9.79 ms         9.76 ms            6 items_per_second=102.496M/s
+BM_HashJoin_SwissSIMD_NoBloom/1_mean                 9.60 ms         9.59 ms            5 items_per_second=104.337M/s
+BM_HashJoin_SwissSIMD_NoBloom/1_median               9.64 ms         9.62 ms            5 items_per_second=103.904M/s
+BM_HashJoin_SwissSIMD_NoBloom/1_stddev              0.222 ms        0.214 ms            5 items_per_second=2.36785M/s
+BM_HashJoin_SwissSIMD_NoBloom/1_cv                   2.31 %          2.24 %             5 items_per_second=2.27%
+BM_HashJoin_SwissSIMD_NoBloom/20                     12.7 ms         12.7 ms            5 items_per_second=78.5457M/s
+BM_HashJoin_SwissSIMD_NoBloom/20                     13.5 ms         13.5 ms            5 items_per_second=74.0514M/s
+BM_HashJoin_SwissSIMD_NoBloom/20                     15.2 ms         14.0 ms            5 items_per_second=71.1967M/s
+BM_HashJoin_SwissSIMD_NoBloom/20                     13.4 ms         13.0 ms            5 items_per_second=76.7802M/s
+BM_HashJoin_SwissSIMD_NoBloom/20                     13.5 ms         13.4 ms            5 items_per_second=74.5382M/s
+BM_HashJoin_SwissSIMD_NoBloom/20_mean                13.7 ms         13.3 ms            5 items_per_second=75.0224M/s
+BM_HashJoin_SwissSIMD_NoBloom/20_median              13.5 ms         13.4 ms            5 items_per_second=74.5382M/s
+BM_HashJoin_SwissSIMD_NoBloom/20_stddev             0.939 ms        0.500 ms            5 items_per_second=2.79808M/s
+BM_HashJoin_SwissSIMD_NoBloom/20_cv                  6.87 %          3.75 %             5 items_per_second=3.73%
+BM_HashJoin_SwissSIMD_NoBloom/100                    27.8 ms         26.1 ms            3 items_per_second=38.2411M/s
+BM_HashJoin_SwissSIMD_NoBloom/100                    25.7 ms         25.7 ms            3 items_per_second=38.9712M/s
+BM_HashJoin_SwissSIMD_NoBloom/100                    25.1 ms         25.1 ms            3 items_per_second=39.867M/s
+BM_HashJoin_SwissSIMD_NoBloom/100                    27.5 ms         26.0 ms            3 items_per_second=38.4749M/s
+BM_HashJoin_SwissSIMD_NoBloom/100                    24.9 ms         24.9 ms            3 items_per_second=40.2322M/s
+BM_HashJoin_SwissSIMD_NoBloom/100_mean               26.2 ms         25.5 ms            5 items_per_second=39.1573M/s
+BM_HashJoin_SwissSIMD_NoBloom/100_median             25.7 ms         25.7 ms            5 items_per_second=38.9712M/s
+BM_HashJoin_SwissSIMD_NoBloom/100_stddev             1.36 ms        0.563 ms            5 items_per_second=865.834k/s
+BM_HashJoin_SwissSIMD_NoBloom/100_cv                 5.21 %          2.20 %             5 items_per_second=2.21%
+BM_HashJoin_SwissSIMD_WithSIMDBloom/1                6.96 ms         6.95 ms            9 items_per_second=143.801M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/1                7.54 ms         7.04 ms            9 items_per_second=142.029M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/1                6.85 ms         6.85 ms            9 items_per_second=146.025M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/1                7.06 ms         7.06 ms            9 items_per_second=141.732M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/1                6.90 ms         6.86 ms            9 items_per_second=145.747M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/1_mean           7.06 ms         6.95 ms            5 items_per_second=143.867M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/1_median         6.96 ms         6.95 ms            5 items_per_second=143.801M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/1_stddev        0.280 ms        0.097 ms            5 items_per_second=2.00815M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/1_cv             3.97 %          1.40 %             5 items_per_second=1.40%
+BM_HashJoin_SwissSIMD_WithSIMDBloom/20               11.9 ms         11.8 ms            6 items_per_second=84.4759M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/20               13.3 ms         12.2 ms            6 items_per_second=81.6623M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/20               11.6 ms         11.4 ms            6 items_per_second=87.7584M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/20               11.1 ms         11.1 ms            6 items_per_second=89.7155M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/20               11.4 ms         11.4 ms            6 items_per_second=87.8818M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/20_mean          11.9 ms         11.6 ms            5 items_per_second=86.2988M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/20_median        11.6 ms         11.4 ms            5 items_per_second=87.7584M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/20_stddev       0.860 ms        0.439 ms            5 items_per_second=3.20665M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/20_cv            7.25 %          3.78 %             5 items_per_second=3.72%
+BM_HashJoin_SwissSIMD_WithSIMDBloom/100              29.0 ms         29.0 ms            2 items_per_second=34.4827M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/100              33.9 ms         30.9 ms            2 items_per_second=32.3863M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/100              29.9 ms         29.8 ms            2 items_per_second=33.5413M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/100              28.8 ms         28.7 ms            2 items_per_second=34.7943M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/100              29.7 ms         29.7 ms            2 items_per_second=33.6689M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/100_mean         30.3 ms         29.6 ms            5 items_per_second=33.7747M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/100_median       29.7 ms         29.7 ms            5 items_per_second=33.6689M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/100_stddev       2.11 ms        0.834 ms            5 items_per_second=939.937k/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/100_cv           6.99 %          2.82 %             5 items_per_second=2.78%

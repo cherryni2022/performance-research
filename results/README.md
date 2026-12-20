@@ -99,5 +99,6 @@ python3 scripts/convert_console_logs.py results/legacy/single_run_console/*.txt 
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
 | [`legacy-single-run_intel-xeon-2.30ghz-avx2_r1`](./runs/legacy-single-run_intel-xeon-2.30ghz-avx2_r1/) | `converted-console-log` | Intel Xeon @ 2.30GHz (AVX2) | 14 | 539 | 1 | n/a | 支撑 `performance_simd.md` §5.1–5.9；原始 `.txt` 保留于 [`legacy/single_run_console/`](./legacy/single_run_console/) |
 | [`20261217T153510Z_intel-xeon-2.30ghz-avx2_r5`](./runs/20261217T153510Z_intel-xeon-2.30ghz-avx2_r5/) | `migrated` | Intel Xeon @ 2.30GHz (AVX2) | 17 | 1,264 | 5 | `1.17%` | 迁移自旧 `results/multi_run_5reps`（commit `44011cd`），支撑 `docs/benchmark_report_5reps.md` |
+| [`20261220T132756Z_intel-xeon-2.00ghz-avx512_r5`](./runs/20261220T132756Z_intel-xeon-2.00ghz-avx512_r5/) | `run_benchmarks.sh` | Intel(R) Xeon(R) CPU @ 2.00GHz (AVX-512) | 19 | 1,317 | 5 | `0.68%` | `LATEST`；全量 19 Suite 覆盖校验 PASS（总耗时 `574.891s`），`digest.md` 含相对 Haswell 5 轮 run 的 `--baseline` 跨运行对比 |
 
 > `summary.csv` 字段：`suite,name,family,variant,args,baseline_variant,time_unit,repetitions,cpu_median_ns,cpu_mean_ns,cpu_stddev_ns,cpu_cv_pct,real_median_ns,real_cv_pct,bytes_per_second_median,items_per_second_median,speedup_vs_baseline,label`。

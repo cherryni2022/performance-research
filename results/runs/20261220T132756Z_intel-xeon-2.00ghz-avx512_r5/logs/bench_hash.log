@@ -1,0 +1,316 @@
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+2026-12-20T13:28:43+00:00
+Running build/bench_hash
+Run on (4 X 2000 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x2)
+  L1 Instruction 32 KiB (x2)
+  L2 Unified 1024 KiB (x2)
+  L3 Unified 39424 KiB (x1)
+Load Average: 1.10, 1.79, 1.00
+simd_bench_arrow_user_simd_level: unset
+simd_bench_assertions: disabled(NDEBUG)
+simd_bench_compiled_isa: x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+simd_bench_compiler: 13.3.0
+***WARNING*** Library was built as DEBUG. Timings may be affected.
+------------------------------------------------------------------------------------------------------
+Benchmark                                            Time             CPU   Iterations UserCounters...
+------------------------------------------------------------------------------------------------------
+BM_BatchHashU64_MurmurScalar/4096                 7339 ns         7339 ns         9547 bytes_per_second=4.15828Gi/s items_per_second=558.115M/s
+BM_BatchHashU64_MurmurScalar/4096                 7507 ns         7507 ns         9547 bytes_per_second=4.06527Gi/s items_per_second=545.632M/s
+BM_BatchHashU64_MurmurScalar/4096                 7514 ns         7511 ns         9547 bytes_per_second=4.06288Gi/s items_per_second=545.31M/s
+BM_BatchHashU64_MurmurScalar/4096                 7501 ns         7501 ns         9547 bytes_per_second=4.0686Gi/s items_per_second=546.078M/s
+BM_BatchHashU64_MurmurScalar/4096                 7501 ns         7501 ns         9547 bytes_per_second=4.0684Gi/s items_per_second=546.052M/s
+BM_BatchHashU64_MurmurScalar/4096_mean            7473 ns         7472 ns            5 bytes_per_second=4.08469Gi/s items_per_second=548.237M/s
+BM_BatchHashU64_MurmurScalar/4096_median          7501 ns         7501 ns            5 bytes_per_second=4.0684Gi/s items_per_second=546.052M/s
+BM_BatchHashU64_MurmurScalar/4096_stddev          74.7 ns         74.4 ns            5 bytes_per_second=42.1974Mi/s items_per_second=5.5309M/s
+BM_BatchHashU64_MurmurScalar/4096_cv              1.00 %          1.00 %             5 bytes_per_second=1.01% items_per_second=1.01%
+BM_BatchHashU64_MurmurScalar/65536              124324 ns       124321 ns          550 bytes_per_second=3.9276Gi/s items_per_second=527.153M/s
+BM_BatchHashU64_MurmurScalar/65536              126919 ns       126194 ns          550 bytes_per_second=3.8693Gi/s items_per_second=519.328M/s
+BM_BatchHashU64_MurmurScalar/65536              123942 ns       123938 ns          550 bytes_per_second=3.93971Gi/s items_per_second=528.778M/s
+BM_BatchHashU64_MurmurScalar/65536              125852 ns       125848 ns          550 bytes_per_second=3.87994Gi/s items_per_second=520.757M/s
+BM_BatchHashU64_MurmurScalar/65536              125075 ns       124874 ns          550 bytes_per_second=3.91019Gi/s items_per_second=524.817M/s
+BM_BatchHashU64_MurmurScalar/65536_mean         125222 ns       125035 ns            5 bytes_per_second=3.90535Gi/s items_per_second=524.167M/s
+BM_BatchHashU64_MurmurScalar/65536_median       125075 ns       124874 ns            5 bytes_per_second=3.91019Gi/s items_per_second=524.817M/s
+BM_BatchHashU64_MurmurScalar/65536_stddev         1198 ns          967 ns            5 bytes_per_second=30.9078Mi/s items_per_second=4.05115M/s
+BM_BatchHashU64_MurmurScalar/65536_cv             0.96 %          0.77 %             5 bytes_per_second=0.77% items_per_second=0.77%
+BM_BatchHashU64_MurmurScalar/1048576           2112964 ns      2101007 ns           32 bytes_per_second=3.71846Gi/s items_per_second=499.083M/s
+BM_BatchHashU64_MurmurScalar/1048576           2124526 ns      2104069 ns           32 bytes_per_second=3.71304Gi/s items_per_second=498.356M/s
+BM_BatchHashU64_MurmurScalar/1048576           2125010 ns      2079641 ns           32 bytes_per_second=3.75666Gi/s items_per_second=504.21M/s
+BM_BatchHashU64_MurmurScalar/1048576           2362596 ns      2162290 ns           32 bytes_per_second=3.61307Gi/s items_per_second=484.938M/s
+BM_BatchHashU64_MurmurScalar/1048576           2207468 ns      2116381 ns           32 bytes_per_second=3.69144Gi/s items_per_second=495.457M/s
+BM_BatchHashU64_MurmurScalar/1048576_mean      2186513 ns      2112678 ns            5 bytes_per_second=3.69853Gi/s items_per_second=496.409M/s
+BM_BatchHashU64_MurmurScalar/1048576_median    2125010 ns      2104069 ns            5 bytes_per_second=3.71304Gi/s items_per_second=498.356M/s
+BM_BatchHashU64_MurmurScalar/1048576_stddev     105450 ns        30728 ns            5 bytes_per_second=54.5244Mi/s items_per_second=7.14662M/s
+BM_BatchHashU64_MurmurScalar/1048576_cv           4.82 %          1.45 %             5 bytes_per_second=1.44% items_per_second=1.44%
+BM_BatchHashU64_CRC32HW/4096                      3896 ns         3896 ns        17911 bytes_per_second=7.83315Gi/s items_per_second=1.05135G/s
+BM_BatchHashU64_CRC32HW/4096                      3963 ns         3908 ns        17911 bytes_per_second=7.80861Gi/s items_per_second=1.04805G/s
+BM_BatchHashU64_CRC32HW/4096                      3872 ns         3872 ns        17911 bytes_per_second=7.88192Gi/s items_per_second=1.05789G/s
+BM_BatchHashU64_CRC32HW/4096                      3938 ns         3910 ns        17911 bytes_per_second=7.80586Gi/s items_per_second=1.04769G/s
+BM_BatchHashU64_CRC32HW/4096                      3937 ns         3905 ns        17911 bytes_per_second=7.81496Gi/s items_per_second=1.04891G/s
+BM_BatchHashU64_CRC32HW/4096_mean                 3921 ns         3898 ns            5 bytes_per_second=7.8289Gi/s items_per_second=1.05078G/s
+BM_BatchHashU64_CRC32HW/4096_median               3937 ns         3905 ns            5 bytes_per_second=7.81496Gi/s items_per_second=1.04891G/s
+BM_BatchHashU64_CRC32HW/4096_stddev               36.4 ns         15.6 ns            5 bytes_per_second=32.2412Mi/s items_per_second=4.22592M/s
+BM_BatchHashU64_CRC32HW/4096_cv                   0.93 %          0.40 %             5 bytes_per_second=0.40% items_per_second=0.40%
+BM_BatchHashU64_CRC32HW/65536                    64390 ns        63895 ns         1087 bytes_per_second=7.64193Gi/s items_per_second=1.02568G/s
+BM_BatchHashU64_CRC32HW/65536                    63574 ns        63573 ns         1087 bytes_per_second=7.68063Gi/s items_per_second=1.03088G/s
+BM_BatchHashU64_CRC32HW/65536                    63412 ns        63411 ns         1087 bytes_per_second=7.70024Gi/s items_per_second=1.03351G/s
+BM_BatchHashU64_CRC32HW/65536                    63470 ns        63468 ns         1087 bytes_per_second=7.69335Gi/s items_per_second=1.03258G/s
+BM_BatchHashU64_CRC32HW/65536                    63330 ns        63227 ns         1087 bytes_per_second=7.72265Gi/s items_per_second=1.03652G/s
+BM_BatchHashU64_CRC32HW/65536_mean               63635 ns        63515 ns            5 bytes_per_second=7.68776Gi/s items_per_second=1.03183G/s
+BM_BatchHashU64_CRC32HW/65536_median             63470 ns        63468 ns            5 bytes_per_second=7.69335Gi/s items_per_second=1.03258G/s
+BM_BatchHashU64_CRC32HW/65536_stddev               431 ns          247 ns            5 bytes_per_second=30.5286Mi/s items_per_second=4.00145M/s
+BM_BatchHashU64_CRC32HW/65536_cv                  0.68 %          0.39 %             5 bytes_per_second=0.39% items_per_second=0.39%
+BM_BatchHashU64_CRC32HW/1048576                1223301 ns      1223281 ns           56 bytes_per_second=6.38651Gi/s items_per_second=857.183M/s
+BM_BatchHashU64_CRC32HW/1048576                1210101 ns      1209821 ns           56 bytes_per_second=6.45757Gi/s items_per_second=866.72M/s
+BM_BatchHashU64_CRC32HW/1048576                1265986 ns      1262349 ns           56 bytes_per_second=6.18886Gi/s items_per_second=830.655M/s
+BM_BatchHashU64_CRC32HW/1048576                1265571 ns      1263128 ns           56 bytes_per_second=6.18504Gi/s items_per_second=830.142M/s
+BM_BatchHashU64_CRC32HW/1048576                1266970 ns      1263242 ns           56 bytes_per_second=6.18448Gi/s items_per_second=830.067M/s
+BM_BatchHashU64_CRC32HW/1048576_mean           1246386 ns      1244364 ns            5 bytes_per_second=6.28049Gi/s items_per_second=842.953M/s
+BM_BatchHashU64_CRC32HW/1048576_median         1265571 ns      1262349 ns            5 bytes_per_second=6.18886Gi/s items_per_second=830.655M/s
+BM_BatchHashU64_CRC32HW/1048576_stddev           27502 ns        25834 ns            5 bytes_per_second=134.804Mi/s items_per_second=17.669M/s
+BM_BatchHashU64_CRC32HW/1048576_cv                2.21 %          2.08 %             5 bytes_per_second=2.10% items_per_second=2.10%
+BM_BatchHashU64_SIMD/4096                         3311 ns         3307 ns        20993 bytes_per_second=9.22822Gi/s items_per_second=1.23859G/s
+BM_BatchHashU64_SIMD/4096                         3321 ns         3321 ns        20993 bytes_per_second=9.18883Gi/s items_per_second=1.2333G/s
+BM_BatchHashU64_SIMD/4096                         3325 ns         3318 ns        20993 bytes_per_second=9.19808Gi/s items_per_second=1.23455G/s
+BM_BatchHashU64_SIMD/4096                         3315 ns         3315 ns        20993 bytes_per_second=9.20669Gi/s items_per_second=1.2357G/s
+BM_BatchHashU64_SIMD/4096                         3326 ns         3322 ns        20993 bytes_per_second=9.18648Gi/s items_per_second=1.23299G/s
+BM_BatchHashU64_SIMD/4096_mean                    3320 ns         3317 ns            5 bytes_per_second=9.20166Gi/s items_per_second=1.23503G/s
+BM_BatchHashU64_SIMD/4096_median                  3321 ns         3318 ns            5 bytes_per_second=9.19808Gi/s items_per_second=1.23455G/s
+BM_BatchHashU64_SIMD/4096_stddev                  6.60 ns         6.07 ns            5 bytes_per_second=17.2761Mi/s items_per_second=2.26441M/s
+BM_BatchHashU64_SIMD/4096_cv                      0.20 %          0.18 %             5 bytes_per_second=0.18% items_per_second=0.18%
+BM_BatchHashU64_SIMD/65536                       57911 ns        57815 ns         1157 bytes_per_second=8.44561Gi/s items_per_second=1.13355G/s
+BM_BatchHashU64_SIMD/65536                       57528 ns        57470 ns         1157 bytes_per_second=8.4963Gi/s items_per_second=1.14035G/s
+BM_BatchHashU64_SIMD/65536                       57372 ns        57312 ns         1157 bytes_per_second=8.51969Gi/s items_per_second=1.14349G/s
+BM_BatchHashU64_SIMD/65536                       57499 ns        57476 ns         1157 bytes_per_second=8.49543Gi/s items_per_second=1.14024G/s
+BM_BatchHashU64_SIMD/65536                       57141 ns        57019 ns         1157 bytes_per_second=8.56344Gi/s items_per_second=1.14937G/s
+BM_BatchHashU64_SIMD/65536_mean                  57490 ns        57418 ns            5 bytes_per_second=8.50409Gi/s items_per_second=1.1414G/s
+BM_BatchHashU64_SIMD/65536_median                57499 ns        57470 ns            5 bytes_per_second=8.4963Gi/s items_per_second=1.14035G/s
+BM_BatchHashU64_SIMD/65536_stddev                  281 ns          289 ns            5 bytes_per_second=43.8091Mi/s items_per_second=5.74214M/s
+BM_BatchHashU64_SIMD/65536_cv                     0.49 %          0.50 %             5 bytes_per_second=0.50% items_per_second=0.50%
+BM_BatchHashU64_SIMD/1048576                   1087850 ns      1087413 ns           63 bytes_per_second=7.18448Gi/s items_per_second=964.285M/s
+BM_BatchHashU64_SIMD/1048576                   1086512 ns      1086491 ns           63 bytes_per_second=7.19058Gi/s items_per_second=965.103M/s
+BM_BatchHashU64_SIMD/1048576                   1097043 ns      1097014 ns           63 bytes_per_second=7.12161Gi/s items_per_second=955.846M/s
+BM_BatchHashU64_SIMD/1048576                   1102173 ns      1102139 ns           63 bytes_per_second=7.08849Gi/s items_per_second=951.401M/s
+BM_BatchHashU64_SIMD/1048576                   1197055 ns      1197009 ns           63 bytes_per_second=6.52669Gi/s items_per_second=875.997M/s
+BM_BatchHashU64_SIMD/1048576_mean              1114126 ns      1114013 ns            5 bytes_per_second=7.02237Gi/s items_per_second=942.526M/s
+BM_BatchHashU64_SIMD/1048576_median            1097043 ns      1097014 ns            5 bytes_per_second=7.12161Gi/s items_per_second=955.846M/s
+BM_BatchHashU64_SIMD/1048576_stddev              46810 ns        46860 ns            5 bytes_per_second=287.13Mi/s items_per_second=37.6347M/s
+BM_BatchHashU64_SIMD/1048576_cv                   4.20 %          4.21 %             5 bytes_per_second=3.99% items_per_second=3.99%
+BM_BatchHashU32_Scalar/4096                       7573 ns         7566 ns         9226 bytes_per_second=2.01675Gi/s items_per_second=541.367M/s
+BM_BatchHashU32_Scalar/4096                       7538 ns         7533 ns         9226 bytes_per_second=2.02562Gi/s items_per_second=543.748M/s
+BM_BatchHashU32_Scalar/4096                       7502 ns         7502 ns         9226 bytes_per_second=2.03392Gi/s items_per_second=545.976M/s
+BM_BatchHashU32_Scalar/4096                       7505 ns         7504 ns         9226 bytes_per_second=2.03329Gi/s items_per_second=545.808M/s
+BM_BatchHashU32_Scalar/4096                       7518 ns         7499 ns         9226 bytes_per_second=2.03471Gi/s items_per_second=546.187M/s
+BM_BatchHashU32_Scalar/4096_mean                  7527 ns         7521 ns            5 bytes_per_second=2.02886Gi/s items_per_second=544.617M/s
+BM_BatchHashU32_Scalar/4096_median                7518 ns         7504 ns            5 bytes_per_second=2.03329Gi/s items_per_second=545.808M/s
+BM_BatchHashU32_Scalar/4096_stddev                29.3 ns         28.6 ns            5 bytes_per_second=7.8744Mi/s items_per_second=2.06423M/s
+BM_BatchHashU32_Scalar/4096_cv                    0.39 %          0.38 %             5 bytes_per_second=0.38% items_per_second=0.38%
+BM_BatchHashU32_Scalar/65536                    118612 ns       118610 ns          581 bytes_per_second=2.05834Gi/s items_per_second=552.532M/s
+BM_BatchHashU32_Scalar/65536                    118756 ns       118755 ns          581 bytes_per_second=2.05583Gi/s items_per_second=551.859M/s
+BM_BatchHashU32_Scalar/65536                    119075 ns       118892 ns          581 bytes_per_second=2.05347Gi/s items_per_second=551.223M/s
+BM_BatchHashU32_Scalar/65536                    119616 ns       119614 ns          581 bytes_per_second=2.04106Gi/s items_per_second=547.894M/s
+BM_BatchHashU32_Scalar/65536                    118714 ns       118452 ns          581 bytes_per_second=2.0611Gi/s items_per_second=553.272M/s
+BM_BatchHashU32_Scalar/65536_mean               118955 ns       118865 ns            5 bytes_per_second=2.05396Gi/s items_per_second=551.356M/s
+BM_BatchHashU32_Scalar/65536_median             118756 ns       118755 ns            5 bytes_per_second=2.05583Gi/s items_per_second=551.859M/s
+BM_BatchHashU32_Scalar/65536_stddev                408 ns          450 ns            5 bytes_per_second=7.9353Mi/s items_per_second=2.08019M/s
+BM_BatchHashU32_Scalar/65536_cv                   0.34 %          0.38 %             5 bytes_per_second=0.38% items_per_second=0.38%
+BM_BatchHashU32_Scalar/1048576                 1882338 ns      1878214 ns           37 bytes_per_second=2.07977Gi/s items_per_second=558.283M/s
+BM_BatchHashU32_Scalar/1048576                 1891343 ns      1891286 ns           37 bytes_per_second=2.06539Gi/s items_per_second=554.425M/s
+BM_BatchHashU32_Scalar/1048576                 1894919 ns      1894807 ns           37 bytes_per_second=2.06156Gi/s items_per_second=553.395M/s
+BM_BatchHashU32_Scalar/1048576                 1891651 ns      1891577 ns           37 bytes_per_second=2.06508Gi/s items_per_second=554.34M/s
+BM_BatchHashU32_Scalar/1048576                 1897931 ns      1897844 ns           37 bytes_per_second=2.05826Gi/s items_per_second=552.509M/s
+BM_BatchHashU32_Scalar/1048576_mean            1891636 ns      1890746 ns            5 bytes_per_second=2.06601Gi/s items_per_second=554.59M/s
+BM_BatchHashU32_Scalar/1048576_median          1891651 ns      1891577 ns            5 bytes_per_second=2.06508Gi/s items_per_second=554.34M/s
+BM_BatchHashU32_Scalar/1048576_stddev             5851 ns         7498 ns            5 bytes_per_second=8.42055Mi/s items_per_second=2.2074M/s
+BM_BatchHashU32_Scalar/1048576_cv                 0.31 %          0.40 %             5 bytes_per_second=0.40% items_per_second=0.40%
+BM_BatchHashU32_SIMD/4096                         1279 ns         1279 ns        53150 bytes_per_second=11.928Gi/s items_per_second=3.2019G/s
+BM_BatchHashU32_SIMD/4096                         1289 ns         1284 ns        53150 bytes_per_second=11.8834Gi/s items_per_second=3.18994G/s
+BM_BatchHashU32_SIMD/4096                         1327 ns         1327 ns        53150 bytes_per_second=11.5019Gi/s items_per_second=3.08751G/s
+BM_BatchHashU32_SIMD/4096                         1330 ns         1330 ns        53150 bytes_per_second=11.477Gi/s items_per_second=3.08083G/s
+BM_BatchHashU32_SIMD/4096                         1327 ns         1327 ns        53150 bytes_per_second=11.495Gi/s items_per_second=3.08567G/s
+BM_BatchHashU32_SIMD/4096_mean                    1310 ns         1309 ns            5 bytes_per_second=11.6571Gi/s items_per_second=3.12917G/s
+BM_BatchHashU32_SIMD/4096_median                  1327 ns         1327 ns            5 bytes_per_second=11.5019Gi/s items_per_second=3.08751G/s
+BM_BatchHashU32_SIMD/4096_stddev                  24.4 ns         25.4 ns            5 bytes_per_second=233.184Mi/s items_per_second=61.1278M/s
+BM_BatchHashU32_SIMD/4096_cv                      1.86 %          1.94 %             5 bytes_per_second=1.95% items_per_second=1.95%
+BM_BatchHashU32_SIMD/65536                       24402 ns        24403 ns         2844 bytes_per_second=10.0047Gi/s items_per_second=2.68562G/s
+BM_BatchHashU32_SIMD/65536                       23855 ns        23855 ns         2844 bytes_per_second=10.2345Gi/s items_per_second=2.74731G/s
+BM_BatchHashU32_SIMD/65536                       23770 ns        23769 ns         2844 bytes_per_second=10.2712Gi/s items_per_second=2.75716G/s
+BM_BatchHashU32_SIMD/65536                       23842 ns        23842 ns         2844 bytes_per_second=10.2401Gi/s items_per_second=2.7488G/s
+BM_BatchHashU32_SIMD/65536                       24551 ns        24437 ns         2844 bytes_per_second=9.99052Gi/s items_per_second=2.68181G/s
+BM_BatchHashU32_SIMD/65536_mean                  24084 ns        24061 ns            5 bytes_per_second=10.1482Gi/s items_per_second=2.72414G/s
+BM_BatchHashU32_SIMD/65536_median                23855 ns        23855 ns            5 bytes_per_second=10.2345Gi/s items_per_second=2.74731G/s
+BM_BatchHashU32_SIMD/65536_stddev                  364 ns          329 ns            5 bytes_per_second=141.594Mi/s items_per_second=37.1179M/s
+BM_BatchHashU32_SIMD/65536_cv                     1.51 %          1.37 %             5 bytes_per_second=1.36% items_per_second=1.36%
+BM_BatchHashU32_SIMD/1048576                    489163 ns       487889 ns          146 bytes_per_second=8.00644Gi/s items_per_second=2.14921G/s
+BM_BatchHashU32_SIMD/1048576                    489663 ns       489646 ns          146 bytes_per_second=7.97771Gi/s items_per_second=2.1415G/s
+BM_BatchHashU32_SIMD/1048576                    495671 ns       495248 ns          146 bytes_per_second=7.88746Gi/s items_per_second=2.11727G/s
+BM_BatchHashU32_SIMD/1048576                    498572 ns       498545 ns          146 bytes_per_second=7.83531Gi/s items_per_second=2.10327G/s
+BM_BatchHashU32_SIMD/1048576                    498561 ns       498537 ns          146 bytes_per_second=7.83543Gi/s items_per_second=2.10331G/s
+BM_BatchHashU32_SIMD/1048576_mean               494326 ns       493973 ns            5 bytes_per_second=7.90847Gi/s items_per_second=2.12291G/s
+BM_BatchHashU32_SIMD/1048576_median             495671 ns       495248 ns            5 bytes_per_second=7.88746Gi/s items_per_second=2.11727G/s
+BM_BatchHashU32_SIMD/1048576_stddev               4642 ns         4977 ns            5 bytes_per_second=81.7938Mi/s items_per_second=21.4418M/s
+BM_BatchHashU32_SIMD/1048576_cv                   0.94 %          1.01 %             5 bytes_per_second=1.01% items_per_second=1.01%
+BM_HashBytes_Scalar/256                           61.9 ns         61.7 ns      1139338 bytes_per_second=3.86115Gi/s
+BM_HashBytes_Scalar/256                           61.8 ns         61.7 ns      1139338 bytes_per_second=3.8644Gi/s
+BM_HashBytes_Scalar/256                           61.7 ns         61.6 ns      1139338 bytes_per_second=3.86762Gi/s
+BM_HashBytes_Scalar/256                           62.2 ns         62.2 ns      1139338 bytes_per_second=3.83557Gi/s
+BM_HashBytes_Scalar/256                           64.2 ns         64.1 ns      1139338 bytes_per_second=3.72061Gi/s
+BM_HashBytes_Scalar/256_mean                      62.3 ns         62.3 ns            5 bytes_per_second=3.82987Gi/s
+BM_HashBytes_Scalar/256_median                    61.9 ns         61.7 ns            5 bytes_per_second=3.86115Gi/s
+BM_HashBytes_Scalar/256_stddev                    1.06 ns         1.03 ns            5 bytes_per_second=63.8788Mi/s
+BM_HashBytes_Scalar/256_cv                        1.70 %          1.66 %             5 bytes_per_second=1.63%
+BM_HashBytes_Scalar/4096                          1189 ns         1185 ns        58680 bytes_per_second=3.2185Gi/s
+BM_HashBytes_Scalar/4096                          1175 ns         1174 ns        58680 bytes_per_second=3.24877Gi/s
+BM_HashBytes_Scalar/4096                          1177 ns         1175 ns        58680 bytes_per_second=3.24592Gi/s
+BM_HashBytes_Scalar/4096                          1173 ns         1173 ns        58680 bytes_per_second=3.25119Gi/s
+BM_HashBytes_Scalar/4096                          1178 ns         1175 ns        58680 bytes_per_second=3.24636Gi/s
+BM_HashBytes_Scalar/4096_mean                     1179 ns         1177 ns            5 bytes_per_second=3.24215Gi/s
+BM_HashBytes_Scalar/4096_median                   1177 ns         1175 ns            5 bytes_per_second=3.24636Gi/s
+BM_HashBytes_Scalar/4096_stddev                   6.26 ns         4.88 ns            5 bytes_per_second=13.7095Mi/s
+BM_HashBytes_Scalar/4096_cv                       0.53 %          0.42 %             5 bytes_per_second=0.41%
+BM_HashBytes_Scalar/65536                        19017 ns        18998 ns         3681 bytes_per_second=3.21277Gi/s
+BM_HashBytes_Scalar/65536                        19159 ns        19021 ns         3681 bytes_per_second=3.20891Gi/s
+BM_HashBytes_Scalar/65536                        19001 ns        18984 ns         3681 bytes_per_second=3.2151Gi/s
+BM_HashBytes_Scalar/65536                        19091 ns        19029 ns         3681 bytes_per_second=3.20747Gi/s
+BM_HashBytes_Scalar/65536                        18967 ns        18967 ns         3681 bytes_per_second=3.21805Gi/s
+BM_HashBytes_Scalar/65536_mean                   19047 ns        19000 ns            5 bytes_per_second=3.21246Gi/s
+BM_HashBytes_Scalar/65536_median                 19017 ns        18998 ns            5 bytes_per_second=3.21277Gi/s
+BM_HashBytes_Scalar/65536_stddev                  77.3 ns         25.7 ns            5 bytes_per_second=4.45656Mi/s
+BM_HashBytes_Scalar/65536_cv                      0.41 %          0.14 %             5 bytes_per_second=0.14%
+BM_HashBytes_CRC32HW/256                          13.2 ns         13.2 ns      5204278 bytes_per_second=18.0456Gi/s
+BM_HashBytes_CRC32HW/256                          13.2 ns         13.2 ns      5204278 bytes_per_second=18.0663Gi/s
+BM_HashBytes_CRC32HW/256                          13.2 ns         13.2 ns      5204278 bytes_per_second=18.026Gi/s
+BM_HashBytes_CRC32HW/256                          13.3 ns         13.2 ns      5204278 bytes_per_second=18.0181Gi/s
+BM_HashBytes_CRC32HW/256                          13.2 ns         13.2 ns      5204278 bytes_per_second=18.0774Gi/s
+BM_HashBytes_CRC32HW/256_mean                     13.2 ns         13.2 ns            5 bytes_per_second=18.0467Gi/s
+BM_HashBytes_CRC32HW/256_median                   13.2 ns         13.2 ns            5 bytes_per_second=18.0456Gi/s
+BM_HashBytes_CRC32HW/256_stddev                  0.029 ns        0.019 ns            5 bytes_per_second=25.9844Mi/s
+BM_HashBytes_CRC32HW/256_cv                       0.22 %          0.14 %             5 bytes_per_second=0.14%
+BM_HashBytes_CRC32HW/4096                          204 ns          204 ns       342415 bytes_per_second=18.7299Gi/s
+BM_HashBytes_CRC32HW/4096                          204 ns          204 ns       342415 bytes_per_second=18.7365Gi/s
+BM_HashBytes_CRC32HW/4096                          204 ns          204 ns       342415 bytes_per_second=18.7035Gi/s
+BM_HashBytes_CRC32HW/4096                          205 ns          204 ns       342415 bytes_per_second=18.6593Gi/s
+BM_HashBytes_CRC32HW/4096                          206 ns          205 ns       342415 bytes_per_second=18.6148Gi/s
+BM_HashBytes_CRC32HW/4096_mean                     204 ns          204 ns            5 bytes_per_second=18.6888Gi/s
+BM_HashBytes_CRC32HW/4096_median                   204 ns          204 ns            5 bytes_per_second=18.7035Gi/s
+BM_HashBytes_CRC32HW/4096_stddev                 0.901 ns        0.561 ns            5 bytes_per_second=52.5178Mi/s
+BM_HashBytes_CRC32HW/4096_cv                      0.44 %          0.27 %             5 bytes_per_second=0.27%
+BM_HashBytes_CRC32HW/65536                        3177 ns         3167 ns        22137 bytes_per_second=19.2718Gi/s
+BM_HashBytes_CRC32HW/65536                        3172 ns         3164 ns        22137 bytes_per_second=19.2888Gi/s
+BM_HashBytes_CRC32HW/65536                        3171 ns         3166 ns        22137 bytes_per_second=19.2807Gi/s
+BM_HashBytes_CRC32HW/65536                        3171 ns         3168 ns        22137 bytes_per_second=19.2687Gi/s
+BM_HashBytes_CRC32HW/65536                        3307 ns         3305 ns        22137 bytes_per_second=18.4654Gi/s
+BM_HashBytes_CRC32HW/65536_mean                   3200 ns         3194 ns            5 bytes_per_second=19.1151Gi/s
+BM_HashBytes_CRC32HW/65536_median                 3172 ns         3167 ns            5 bytes_per_second=19.2718Gi/s
+BM_HashBytes_CRC32HW/65536_stddev                 60.0 ns         62.3 ns            5 bytes_per_second=371.986Mi/s
+BM_HashBytes_CRC32HW/65536_cv                     1.88 %          1.95 %             5 bytes_per_second=1.90%
+BM_HashBytes_SIMDStripe/256                       23.2 ns         23.2 ns      3022458 bytes_per_second=10.2883Gi/s
+BM_HashBytes_SIMDStripe/256                       23.1 ns         23.0 ns      3022458 bytes_per_second=10.3512Gi/s
+BM_HashBytes_SIMDStripe/256                       23.0 ns         22.9 ns      3022458 bytes_per_second=10.4094Gi/s
+BM_HashBytes_SIMDStripe/256                       22.9 ns         22.9 ns      3022458 bytes_per_second=10.4145Gi/s
+BM_HashBytes_SIMDStripe/256                       22.9 ns         22.9 ns      3022458 bytes_per_second=10.4223Gi/s
+BM_HashBytes_SIMDStripe/256_mean                  23.0 ns         23.0 ns            5 bytes_per_second=10.3771Gi/s
+BM_HashBytes_SIMDStripe/256_median                23.0 ns         22.9 ns            5 bytes_per_second=10.4094Gi/s
+BM_HashBytes_SIMDStripe/256_stddev               0.113 ns        0.127 ns            5 bytes_per_second=58.4961Mi/s
+BM_HashBytes_SIMDStripe/256_cv                    0.49 %          0.55 %             5 bytes_per_second=0.55%
+BM_HashBytes_SIMDStripe/4096                       171 ns          171 ns       406657 bytes_per_second=22.3111Gi/s
+BM_HashBytes_SIMDStripe/4096                       179 ns          178 ns       406657 bytes_per_second=21.3865Gi/s
+BM_HashBytes_SIMDStripe/4096                       166 ns          166 ns       406657 bytes_per_second=23.011Gi/s
+BM_HashBytes_SIMDStripe/4096                       181 ns          181 ns       406657 bytes_per_second=21.0557Gi/s
+BM_HashBytes_SIMDStripe/4096                       181 ns          181 ns       406657 bytes_per_second=21.0633Gi/s
+BM_HashBytes_SIMDStripe/4096_mean                  176 ns          175 ns            5 bytes_per_second=21.7655Gi/s
+BM_HashBytes_SIMDStripe/4096_median                179 ns          178 ns            5 bytes_per_second=21.3865Gi/s
+BM_HashBytes_SIMDStripe/4096_stddev               6.91 ns         6.83 ns            5 bytes_per_second=885.292Mi/s
+BM_HashBytes_SIMDStripe/4096_cv                   3.93 %          3.89 %             5 bytes_per_second=3.97%
+BM_HashBytes_SIMDStripe/65536                     3194 ns         3190 ns        21954 bytes_per_second=19.1317Gi/s
+BM_HashBytes_SIMDStripe/65536                     3169 ns         3169 ns        21954 bytes_per_second=19.2593Gi/s
+BM_HashBytes_SIMDStripe/65536                     2802 ns         2801 ns        21954 bytes_per_second=21.7874Gi/s
+BM_HashBytes_SIMDStripe/65536                     3173 ns         3173 ns        21954 bytes_per_second=19.237Gi/s
+BM_HashBytes_SIMDStripe/65536                     3176 ns         3173 ns        21954 bytes_per_second=19.2351Gi/s
+BM_HashBytes_SIMDStripe/65536_mean                3103 ns         3101 ns            5 bytes_per_second=19.7301Gi/s
+BM_HashBytes_SIMDStripe/65536_median              3173 ns         3173 ns            5 bytes_per_second=19.237Gi/s
+BM_HashBytes_SIMDStripe/65536_stddev               168 ns          168 ns            5 bytes_per_second=1.15112Gi/s
+BM_HashBytes_SIMDStripe/65536_cv                  5.43 %          5.41 %             5 bytes_per_second=5.83%
+BM_HashBytes_XXH3/256                             34.3 ns         34.3 ns      2046727 bytes_per_second=6.95486Gi/s
+BM_HashBytes_XXH3/256                             34.3 ns         34.2 ns      2046727 bytes_per_second=6.96444Gi/s
+BM_HashBytes_XXH3/256                             34.2 ns         34.2 ns      2046727 bytes_per_second=6.96659Gi/s
+BM_HashBytes_XXH3/256                             34.4 ns         34.3 ns      2046727 bytes_per_second=6.95484Gi/s
+BM_HashBytes_XXH3/256                             34.3 ns         34.2 ns      2046727 bytes_per_second=6.96184Gi/s
+BM_HashBytes_XXH3/256_mean                        34.3 ns         34.3 ns            5 bytes_per_second=6.96051Gi/s
+BM_HashBytes_XXH3/256_median                      34.3 ns         34.2 ns            5 bytes_per_second=6.96184Gi/s
+BM_HashBytes_XXH3/256_stddev                     0.060 ns        0.027 ns            5 bytes_per_second=5.56718Mi/s
+BM_HashBytes_XXH3/256_cv                          0.18 %          0.08 %             5 bytes_per_second=0.08%
+BM_HashBytes_XXH3/4096                             514 ns          514 ns       136315 bytes_per_second=7.42407Gi/s
+BM_HashBytes_XXH3/4096                             514 ns          514 ns       136315 bytes_per_second=7.42139Gi/s
+BM_HashBytes_XXH3/4096                             519 ns          517 ns       136315 bytes_per_second=7.37429Gi/s
+BM_HashBytes_XXH3/4096                             513 ns          513 ns       136315 bytes_per_second=7.42992Gi/s
+BM_HashBytes_XXH3/4096                             513 ns          513 ns       136315 bytes_per_second=7.4309Gi/s
+BM_HashBytes_XXH3/4096_mean                        515 ns          514 ns            5 bytes_per_second=7.41612Gi/s
+BM_HashBytes_XXH3/4096_median                      514 ns          514 ns            5 bytes_per_second=7.42407Gi/s
+BM_HashBytes_XXH3/4096_stddev                     2.41 ns         1.65 ns            5 bytes_per_second=24.2848Mi/s
+BM_HashBytes_XXH3/4096_cv                         0.47 %          0.32 %             5 bytes_per_second=0.32%
+BM_HashBytes_XXH3/65536                           8756 ns         8756 ns         7989 bytes_per_second=6.97057Gi/s
+BM_HashBytes_XXH3/65536                           8751 ns         8741 ns         7989 bytes_per_second=6.98248Gi/s
+BM_HashBytes_XXH3/65536                           8797 ns         8780 ns         7989 bytes_per_second=6.952Gi/s
+BM_HashBytes_XXH3/65536                           8762 ns         8762 ns         7989 bytes_per_second=6.96608Gi/s
+BM_HashBytes_XXH3/65536                           8807 ns         8806 ns         7989 bytes_per_second=6.93089Gi/s
+BM_HashBytes_XXH3/65536_mean                      8775 ns         8769 ns            5 bytes_per_second=6.9604Gi/s
+BM_HashBytes_XXH3/65536_median                    8762 ns         8762 ns            5 bytes_per_second=6.96608Gi/s
+BM_HashBytes_XXH3/65536_stddev                    25.4 ns         24.9 ns            5 bytes_per_second=20.252Mi/s
+BM_HashBytes_XXH3/65536_cv                        0.29 %          0.28 %             5 bytes_per_second=0.28%
+BM_BlockedBloom_Scalar/100000/1                4471031 ns      4470775 ns           16 items_per_second=58.635M/s
+BM_BlockedBloom_Scalar/100000/1                4463738 ns      4463606 ns           16 items_per_second=58.7292M/s
+BM_BlockedBloom_Scalar/100000/1                4441985 ns      4441817 ns           16 items_per_second=59.0173M/s
+BM_BlockedBloom_Scalar/100000/1                4453138 ns      4452933 ns           16 items_per_second=58.87M/s
+BM_BlockedBloom_Scalar/100000/1                4463964 ns      4463757 ns           16 items_per_second=58.7272M/s
+BM_BlockedBloom_Scalar/100000/1_mean           4458771 ns      4458578 ns            5 items_per_second=58.7957M/s
+BM_BlockedBloom_Scalar/100000/1_median         4463738 ns      4463606 ns            5 items_per_second=58.7292M/s
+BM_BlockedBloom_Scalar/100000/1_stddev           11352 ns        11332 ns            5 items_per_second=149.621k/s
+BM_BlockedBloom_Scalar/100000/1_cv                0.25 %          0.25 %             5 items_per_second=0.25%
+BM_BlockedBloom_Scalar/100000/50               3275367 ns      3275276 ns           21 items_per_second=80.0372M/s
+BM_BlockedBloom_Scalar/100000/50               3265393 ns      3265231 ns           21 items_per_second=80.2834M/s
+BM_BlockedBloom_Scalar/100000/50               3261922 ns      3261755 ns           21 items_per_second=80.369M/s
+BM_BlockedBloom_Scalar/100000/50               3273660 ns      3273442 ns           21 items_per_second=80.0821M/s
+BM_BlockedBloom_Scalar/100000/50               3314820 ns      3313944 ns           21 items_per_second=79.1033M/s
+BM_BlockedBloom_Scalar/100000/50_mean          3278233 ns      3277930 ns            5 items_per_second=79.975M/s
+BM_BlockedBloom_Scalar/100000/50_median        3273660 ns      3273442 ns            5 items_per_second=80.0821M/s
+BM_BlockedBloom_Scalar/100000/50_stddev          21205 ns        20899 ns            5 items_per_second=506.342k/s
+BM_BlockedBloom_Scalar/100000/50_cv               0.65 %          0.64 %             5 items_per_second=0.63%
+BM_BlockedBloom_Scalar/100000/100              1978024 ns      1977937 ns           35 items_per_second=132.534M/s
+BM_BlockedBloom_Scalar/100000/100              1957345 ns      1957238 ns           35 items_per_second=133.936M/s
+BM_BlockedBloom_Scalar/100000/100              1923451 ns      1923378 ns           35 items_per_second=136.294M/s
+BM_BlockedBloom_Scalar/100000/100              1977413 ns      1970877 ns           35 items_per_second=133.009M/s
+BM_BlockedBloom_Scalar/100000/100              1946618 ns      1946535 ns           35 items_per_second=134.672M/s
+BM_BlockedBloom_Scalar/100000/100_mean         1956570 ns      1955193 ns            5 items_per_second=134.089M/s
+BM_BlockedBloom_Scalar/100000/100_median       1957345 ns      1957238 ns            5 items_per_second=133.936M/s
+BM_BlockedBloom_Scalar/100000/100_stddev         22865 ns        21533 ns            5 items_per_second=1.48394M/s
+BM_BlockedBloom_Scalar/100000/100_cv              1.17 %          1.10 %             5 items_per_second=1.11%
+BM_BlockedBloom_SIMD/100000/1                   802986 ns       802078 ns           87 items_per_second=326.831M/s
+BM_BlockedBloom_SIMD/100000/1                   800243 ns       800201 ns           87 items_per_second=327.598M/s
+BM_BlockedBloom_SIMD/100000/1                   748821 ns       748072 ns           87 items_per_second=350.426M/s
+BM_BlockedBloom_SIMD/100000/1                   808878 ns       808846 ns           87 items_per_second=324.096M/s
+BM_BlockedBloom_SIMD/100000/1                   804584 ns       804556 ns           87 items_per_second=325.825M/s
+BM_BlockedBloom_SIMD/100000/1_mean              793102 ns       792751 ns            5 items_per_second=330.955M/s
+BM_BlockedBloom_SIMD/100000/1_median            802986 ns       802078 ns            5 items_per_second=326.831M/s
+BM_BlockedBloom_SIMD/100000/1_stddev             24951 ns        25185 ns            5 items_per_second=10.9632M/s
+BM_BlockedBloom_SIMD/100000/1_cv                  3.15 %          3.18 %             5 items_per_second=3.31%
+BM_BlockedBloom_SIMD/100000/50                  801007 ns       800970 ns           87 items_per_second=327.283M/s
+BM_BlockedBloom_SIMD/100000/50                  805689 ns       805506 ns           87 items_per_second=325.44M/s
+BM_BlockedBloom_SIMD/100000/50                  756336 ns       755573 ns           87 items_per_second=346.947M/s
+BM_BlockedBloom_SIMD/100000/50                  819265 ns       818873 ns           87 items_per_second=320.128M/s
+BM_BlockedBloom_SIMD/100000/50                  816999 ns       816761 ns           87 items_per_second=320.955M/s
+BM_BlockedBloom_SIMD/100000/50_mean             799859 ns       799537 ns            5 items_per_second=328.151M/s
+BM_BlockedBloom_SIMD/100000/50_median           805689 ns       805506 ns            5 items_per_second=325.44M/s
+BM_BlockedBloom_SIMD/100000/50_stddev            25495 ns        25696 ns            5 items_per_second=10.9264M/s
+BM_BlockedBloom_SIMD/100000/50_cv                 3.19 %          3.21 %             5 items_per_second=3.33%
+BM_BlockedBloom_SIMD/100000/100                 807040 ns       807004 ns           86 items_per_second=324.836M/s
+BM_BlockedBloom_SIMD/100000/100                 808360 ns       807047 ns           86 items_per_second=324.819M/s
+BM_BlockedBloom_SIMD/100000/100                 754171 ns       754144 ns           86 items_per_second=347.605M/s
+BM_BlockedBloom_SIMD/100000/100                 808452 ns       808424 ns           86 items_per_second=324.265M/s
+BM_BlockedBloom_SIMD/100000/100                 822562 ns       810203 ns           86 items_per_second=323.553M/s
+BM_BlockedBloom_SIMD/100000/100_mean            800117 ns       797364 ns            5 items_per_second=329.016M/s
+BM_BlockedBloom_SIMD/100000/100_median          808360 ns       807047 ns            5 items_per_second=324.819M/s
+BM_BlockedBloom_SIMD/100000/100_stddev           26458 ns        24196 ns            5 items_per_second=10.4048M/s
+BM_BlockedBloom_SIMD/100000/100_cv                3.31 %          3.03 %             5 items_per_second=3.16%

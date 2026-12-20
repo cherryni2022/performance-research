@@ -558,6 +558,8 @@ flowchart LR
 
 完整数据表格（全部 1,264 用例分布、离群尖峰逐轮原始值、Arrow 25 项完整中位数对照与五大实测证伪误区）请阅读 **[`docs/benchmark_report_5reps.md`](./docs/benchmark_report_5reps.md)**。
 
+> **补充归档（不同硬件，独立保存）**：后续已在统一 19-Suite 流水线下完成新一轮 5 轮压测并独立归档于 [`results/runs/20261220T132756Z_intel-xeon-2.00ghz-avx512_r5/`](./results/runs/20261220T132756Z_intel-xeon-2.00ghz-avx512_r5/)（`digest.md` / `manifest.json` / `summary.csv`）：`Intel(R) Xeon(R) CPU @ 2.00GHz`（AVX-512），`files=19`、`cases=1317`、`cpu_cv_median=0.68%`；不与上述 Haswell 2.30GHz 表格混用。
+
 ---
 
 ## 6. SIMD 工程落地最佳实践与避坑指南

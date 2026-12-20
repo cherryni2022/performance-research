@@ -1,0 +1,353 @@
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+ARROW_USER_SIMD_LEVEL=NONE
+2026-12-20T13:36:30+00:00
+Running build/bench_hash_libs
+Run on (4 X 2000 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x2)
+  L1 Instruction 32 KiB (x2)
+  L2 Unified 1024 KiB (x2)
+  L3 Unified 39424 KiB (x1)
+Load Average: 1.02, 1.18, 1.00
+simd_bench_arrow_user_simd_level: NONE
+simd_bench_assertions: disabled(NDEBUG)
+simd_bench_compiled_isa: x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+simd_bench_compiler: 13.3.0
+***WARNING*** Library was built as DEBUG. Timings may be affected.
+---------------------------------------------------------------------------------------------------------------
+Benchmark                                                     Time             CPU   Iterations UserCounters...
+---------------------------------------------------------------------------------------------------------------
+BM_HashLib_Arrow_ComputeStringHash/16                      1.21 ns         1.19 ns     58011745 bytes_per_second=12.5025Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/16                      1.20 ns         1.17 ns     58011745 bytes_per_second=12.7032Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/16                      1.18 ns         1.17 ns     58011745 bytes_per_second=12.7244Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/16                      1.18 ns         1.17 ns     58011745 bytes_per_second=12.772Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/16                      1.19 ns         1.17 ns     58011745 bytes_per_second=12.7098Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/16_mean                 1.19 ns         1.18 ns            5 bytes_per_second=12.6824Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/16_median               1.19 ns         1.17 ns            5 bytes_per_second=12.7098Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/16_stddev              0.014 ns        0.010 ns            5 bytes_per_second=106.591Mi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/16_cv                   1.19 %          0.83 %             5 bytes_per_second=0.82% arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/64                      8.98 ns         8.96 ns      7854802 bytes_per_second=6.65498Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/64                      9.01 ns         8.94 ns      7854802 bytes_per_second=6.66541Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/64                      9.22 ns         8.95 ns      7854802 bytes_per_second=6.66282Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/64                      9.73 ns         9.01 ns      7854802 bytes_per_second=6.61212Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/64                      9.40 ns         8.99 ns      7854802 bytes_per_second=6.63159Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/64_mean                 9.27 ns         8.97 ns            5 bytes_per_second=6.64539Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/64_median               9.22 ns         8.96 ns            5 bytes_per_second=6.65498Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/64_stddev              0.309 ns        0.031 ns            5 bytes_per_second=23.4285Mi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/64_cv                   3.33 %          0.34 %             5 bytes_per_second=0.34% arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/256                     22.5 ns         20.7 ns      3325830 bytes_per_second=11.5211Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/256                     20.6 ns         20.5 ns      3325830 bytes_per_second=11.6237Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/256                     20.5 ns         20.5 ns      3325830 bytes_per_second=11.6543Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/256                     20.5 ns         20.5 ns      3325830 bytes_per_second=11.655Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/256                     21.0 ns         20.6 ns      3325830 bytes_per_second=11.6016Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/256_mean                21.0 ns         20.5 ns            5 bytes_per_second=11.6111Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/256_median              20.6 ns         20.5 ns            5 bytes_per_second=11.6237Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/256_stddev             0.875 ns        0.098 ns            5 bytes_per_second=56.4409Mi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/256_cv                  4.16 %          0.48 %             5 bytes_per_second=0.47% arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1024                    52.0 ns         50.3 ns      1399222 bytes_per_second=18.9501Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1024                    49.7 ns         49.4 ns      1399222 bytes_per_second=19.2896Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1024                    54.6 ns         53.8 ns      1399222 bytes_per_second=17.7203Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1024                    55.1 ns         54.7 ns      1399222 bytes_per_second=17.4276Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1024                    58.6 ns         58.0 ns      1399222 bytes_per_second=16.4546Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1024_mean               54.0 ns         53.3 ns            5 bytes_per_second=17.9684Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1024_median             54.6 ns         53.8 ns            5 bytes_per_second=17.7203Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1024_stddev             3.36 ns         3.45 ns            5 bytes_per_second=1.15705Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1024_cv                 6.22 %          6.49 %             5 bytes_per_second=6.44% arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/4096                     185 ns          182 ns       397668 bytes_per_second=20.9619Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/4096                     180 ns          179 ns       397668 bytes_per_second=21.3641Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/4096                     188 ns          182 ns       397668 bytes_per_second=20.9857Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/4096                     171 ns          169 ns       397668 bytes_per_second=22.6159Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/4096                     171 ns          168 ns       397668 bytes_per_second=22.6674Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/4096_mean                179 ns          176 ns            5 bytes_per_second=21.719Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/4096_median              180 ns          179 ns            5 bytes_per_second=21.3641Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/4096_stddev             7.77 ns         6.87 ns            5 bytes_per_second=878.012Mi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/4096_cv                 4.34 %          3.91 %             5 bytes_per_second=3.95% arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/65536                   2866 ns         2758 ns        27487 bytes_per_second=22.1341Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/65536                   2790 ns         2775 ns        27487 bytes_per_second=21.9929Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/65536                   2755 ns         2741 ns        27487 bytes_per_second=22.2641Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/65536                   2634 ns         2606 ns        27487 bytes_per_second=23.4166Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/65536                   2707 ns         2697 ns        27487 bytes_per_second=22.6333Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/65536_mean              2750 ns         2715 ns            5 bytes_per_second=22.4882Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/65536_median            2755 ns         2741 ns            5 bytes_per_second=22.2641Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/65536_stddev            87.1 ns         67.5 ns            5 bytes_per_second=584.671Mi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/65536_cv                3.17 %          2.49 %             5 bytes_per_second=2.54% arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1048576                51291 ns        48829 ns         1476 bytes_per_second=19.9998Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1048576                45825 ns        45589 ns         1476 bytes_per_second=21.421Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1048576                46575 ns        46415 ns         1476 bytes_per_second=21.0398Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1048576                45263 ns        43972 ns         1476 bytes_per_second=22.2088Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1048576                49222 ns        48707 ns         1476 bytes_per_second=20.0497Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1048576_mean           47635 ns        46702 ns            5 bytes_per_second=20.9438Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1048576_median         46575 ns        46415 ns            5 bytes_per_second=21.0398Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1048576_stddev          2545 ns         2081 ns            5 bytes_per_second=961.663Mi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1048576_cv              5.34 %          4.46 %             5 bytes_per_second=4.48% arrow_util_hashing
+BM_BatchFixed_Arrow_Hashing32_Scalar/8                    47501 ns        47329 ns         1543 bytes_per_second=10.3168Gi/s items_per_second=1.3847G/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/8                    45848 ns        45552 ns         1543 bytes_per_second=10.7192Gi/s items_per_second=1.43871G/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/8                    45661 ns        45543 ns         1543 bytes_per_second=10.7212Gi/s items_per_second=1.43898G/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/8                    45613 ns        45451 ns         1543 bytes_per_second=10.7431Gi/s items_per_second=1.44191G/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/8                    49015 ns        46512 ns         1543 bytes_per_second=10.498Gi/s items_per_second=1.40901G/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/8_mean               46728 ns        46077 ns            5 bytes_per_second=10.5997Gi/s items_per_second=1.42266G/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/8_median             45848 ns        45552 ns            5 bytes_per_second=10.7192Gi/s items_per_second=1.43871G/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/8_stddev              1499 ns          823 ns            5 bytes_per_second=191.567Mi/s items_per_second=25.109M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/8_cv                  3.21 %          1.79 %             5 bytes_per_second=1.76% items_per_second=1.76% flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/16                  504821 ns       450672 ns          159 bytes_per_second=2.1669Gi/s items_per_second=145.418M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/16                  514245 ns       459953 ns          159 bytes_per_second=2.12318Gi/s items_per_second=142.484M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/16                  446025 ns       442367 ns          159 bytes_per_second=2.20759Gi/s items_per_second=148.149M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/16                  441452 ns       436762 ns          159 bytes_per_second=2.23591Gi/s items_per_second=150.05M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/16                  439887 ns       438059 ns          159 bytes_per_second=2.22929Gi/s items_per_second=149.605M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/16_mean             469286 ns       445562 ns            5 bytes_per_second=2.19258Gi/s items_per_second=147.141M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/16_median           446025 ns       442367 ns            5 bytes_per_second=2.20759Gi/s items_per_second=148.149M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/16_stddev            36960 ns         9710 ns            5 bytes_per_second=48.3745Mi/s items_per_second=3.17027M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/16_cv                 7.88 %          2.18 %             5 bytes_per_second=2.15% items_per_second=2.15% flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/24                  726110 ns       725028 ns           97 bytes_per_second=2.0204Gi/s items_per_second=90.391M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/24                  734681 ns       731772 ns           97 bytes_per_second=2.00178Gi/s items_per_second=89.5579M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/24                  752319 ns       750150 ns           97 bytes_per_second=1.95274Gi/s items_per_second=87.3639M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/24                  718741 ns       718720 ns           97 bytes_per_second=2.03813Gi/s items_per_second=91.1843M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/24                  741218 ns       738174 ns           97 bytes_per_second=1.98442Gi/s items_per_second=88.7812M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/24_mean             734614 ns       732769 ns            5 bytes_per_second=1.99949Gi/s items_per_second=89.4557M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/24_median           734681 ns       731772 ns            5 bytes_per_second=2.00178Gi/s items_per_second=89.5579M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/24_stddev            13052 ns        12141 ns            5 bytes_per_second=33.7629Mi/s items_per_second=1.47512M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/24_cv                 1.78 %          1.66 %             5 bytes_per_second=1.65% items_per_second=1.65% flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/32                  751985 ns       747051 ns           97 bytes_per_second=2.61445Gi/s items_per_second=87.7263M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/32                  719472 ns       719458 ns           97 bytes_per_second=2.71472Gi/s items_per_second=91.0908M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/32                  724338 ns       724326 ns           97 bytes_per_second=2.69647Gi/s items_per_second=90.4787M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/32                  751925 ns       748275 ns           97 bytes_per_second=2.61017Gi/s items_per_second=87.5828M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/32                  718209 ns       718199 ns           97 bytes_per_second=2.71948Gi/s items_per_second=91.2505M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/32_mean             733186 ns       731462 ns            5 bytes_per_second=2.67106Gi/s items_per_second=89.6258M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/32_median           724338 ns       724326 ns            5 bytes_per_second=2.69647Gi/s items_per_second=90.4787M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/32_stddev            17286 ns        14972 ns            5 bytes_per_second=55.6373Mi/s items_per_second=1.82312M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/32_cv                 2.36 %          2.05 %             5 bytes_per_second=2.03% items_per_second=2.03% flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/64                 1109071 ns      1037269 ns           65 bytes_per_second=3.7659Gi/s items_per_second=63.1813M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/64                 1046858 ns      1038408 ns           65 bytes_per_second=3.76177Gi/s items_per_second=63.112M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/64                 1001889 ns      1001863 ns           65 bytes_per_second=3.89899Gi/s items_per_second=65.4142M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/64                 1001261 ns      1001202 ns           65 bytes_per_second=3.90156Gi/s items_per_second=65.4573M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/64                 1017317 ns      1017070 ns           65 bytes_per_second=3.84069Gi/s items_per_second=64.436M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/64_mean            1035279 ns      1019162 ns            5 bytes_per_second=3.83378Gi/s items_per_second=64.3202M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/64_median          1017317 ns      1017070 ns            5 bytes_per_second=3.84069Gi/s items_per_second=64.436M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/64_stddev            45205 ns        18197 ns            5 bytes_per_second=69.9918Mi/s items_per_second=1.14675M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/64_cv                 4.37 %          1.79 %             5 bytes_per_second=1.78% items_per_second=1.78% flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/512                8583394 ns      8583152 ns            8 bytes_per_second=3.64085Gi/s items_per_second=7.63542M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/512                8507166 ns      8469619 ns            8 bytes_per_second=3.68966Gi/s items_per_second=7.73777M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/512                8727519 ns      8647055 ns            8 bytes_per_second=3.61395Gi/s items_per_second=7.579M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/512                8527342 ns      8525049 ns            8 bytes_per_second=3.66567Gi/s items_per_second=7.68746M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/512                8496396 ns      8481327 ns            8 bytes_per_second=3.68456Gi/s items_per_second=7.72709M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/512_mean           8568363 ns      8541240 ns            5 bytes_per_second=3.65894Gi/s items_per_second=7.67335M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/512_median         8527342 ns      8525049 ns            5 bytes_per_second=3.66567Gi/s items_per_second=7.68746M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/512_stddev           95083 ns        74052 ns            5 bytes_per_second=32.3695Mi/s items_per_second=66.2927k/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/512_cv                1.11 %          0.87 %             5 bytes_per_second=0.86% items_per_second=0.86% flags=0
+BM_BatchFixed_Arrow_Hashing32_SIMD/8                      46052 ns        45343 ns         1582 bytes_per_second=10.7687Gi/s items_per_second=1.44535G/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/8                      43807 ns        43807 ns         1582 bytes_per_second=11.1463Gi/s items_per_second=1.49603G/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/8                      44073 ns        43974 ns         1582 bytes_per_second=11.1039Gi/s items_per_second=1.49033G/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/8                      45194 ns        45142 ns         1582 bytes_per_second=10.8166Gi/s items_per_second=1.45178G/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/8                      43721 ns        43631 ns         1582 bytes_per_second=11.1911Gi/s items_per_second=1.50204G/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/8_mean                 44569 ns        44379 ns            5 bytes_per_second=11.0053Gi/s items_per_second=1.47711G/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/8_median               44073 ns        43974 ns            5 bytes_per_second=11.1039Gi/s items_per_second=1.49033G/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/8_stddev                1017 ns          800 ns            5 bytes_per_second=202.01Mi/s items_per_second=26.4779M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/8_cv                    2.28 %          1.80 %             5 bytes_per_second=1.79% items_per_second=1.79% scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/16                    466476 ns       450807 ns          159 bytes_per_second=2.16625Gi/s items_per_second=145.375M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/16                    573336 ns       512691 ns          159 bytes_per_second=1.90478Gi/s items_per_second=127.828M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/16                    449456 ns       443847 ns          159 bytes_per_second=2.20022Gi/s items_per_second=147.654M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/16                    509597 ns       477260 ns          159 bytes_per_second=2.04618Gi/s items_per_second=137.317M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/16                    434068 ns       433038 ns          159 bytes_per_second=2.25514Gi/s items_per_second=151.34M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/16_mean               486587 ns       463529 ns            5 bytes_per_second=2.11452Gi/s items_per_second=141.903M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/16_median             466476 ns       450807 ns            5 bytes_per_second=2.16625Gi/s items_per_second=145.375M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/16_stddev              56116 ns        31955 ns            5 bytes_per_second=143.413Mi/s items_per_second=9.3987M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/16_cv                  11.53 %          6.89 %             5 bytes_per_second=6.62% items_per_second=6.62% scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/24                    746885 ns       725241 ns           97 bytes_per_second=2.0198Gi/s items_per_second=90.3644M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/24                    747195 ns       727686 ns           97 bytes_per_second=2.01302Gi/s items_per_second=90.0609M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/24                    721899 ns       721884 ns           97 bytes_per_second=2.0292Gi/s items_per_second=90.7847M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/24                    749389 ns       727521 ns           97 bytes_per_second=2.01347Gi/s items_per_second=90.0812M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/24                    735764 ns       730389 ns           97 bytes_per_second=2.00557Gi/s items_per_second=89.7276M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/24_mean               740226 ns       726544 ns            5 bytes_per_second=2.01621Gi/s items_per_second=90.2038M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/24_median             746885 ns       727521 ns            5 bytes_per_second=2.01347Gi/s items_per_second=90.0812M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/24_stddev              11540 ns         3180 ns            5 bytes_per_second=9.05074Mi/s items_per_second=395.433k/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/24_cv                   1.56 %          0.44 %             5 bytes_per_second=0.44% items_per_second=0.44% scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/32                    724873 ns       724526 ns           95 bytes_per_second=2.69573Gi/s items_per_second=90.4536M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/32                    774842 ns       745221 ns           95 bytes_per_second=2.62087Gi/s items_per_second=87.9417M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/32                    753274 ns       729598 ns           95 bytes_per_second=2.67699Gi/s items_per_second=89.8248M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/32                    726251 ns       722888 ns           95 bytes_per_second=2.70184Gi/s items_per_second=90.6586M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/32                    780113 ns       748727 ns           95 bytes_per_second=2.60859Gi/s items_per_second=87.5299M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/32_mean               751871 ns       734192 ns            5 bytes_per_second=2.6608Gi/s items_per_second=89.2817M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/32_median             753274 ns       729598 ns            5 bytes_per_second=2.67699Gi/s items_per_second=89.8248M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/32_stddev              26041 ns        11992 ns            5 bytes_per_second=44.2995Mi/s items_per_second=1.4516M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/32_cv                   3.46 %          1.63 %             5 bytes_per_second=1.63% items_per_second=1.63% scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/64                   1026310 ns      1012667 ns           66 bytes_per_second=3.85739Gi/s items_per_second=64.7162M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/64                   1163353 ns      1105779 ns           66 bytes_per_second=3.53258Gi/s items_per_second=59.2668M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/64                   1128746 ns      1052966 ns           66 bytes_per_second=3.70976Gi/s items_per_second=62.2394M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/64                   1065478 ns      1034364 ns           66 bytes_per_second=3.77647Gi/s items_per_second=63.3587M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/64                   1209640 ns      1117120 ns           66 bytes_per_second=3.49672Gi/s items_per_second=58.6651M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/64_mean              1118705 ns      1064579 ns            5 bytes_per_second=3.67458Gi/s items_per_second=61.6493M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/64_median            1128746 ns      1052966 ns            5 bytes_per_second=3.70976Gi/s items_per_second=62.2394M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/64_stddev              73711 ns        45279 ns            5 bytes_per_second=159.329Mi/s items_per_second=2.61045M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/64_cv                   6.59 %          4.25 %             5 bytes_per_second=4.23% items_per_second=4.23% scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/512                  8577673 ns      8577374 ns            8 bytes_per_second=3.64331Gi/s items_per_second=7.64057M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/512                  8805110 ns      8746664 ns            8 bytes_per_second=3.57279Gi/s items_per_second=7.49269M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/512                  9058478 ns      8752295 ns            8 bytes_per_second=3.57049Gi/s items_per_second=7.48786M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/512                  8792459 ns      8655578 ns            8 bytes_per_second=3.61039Gi/s items_per_second=7.57153M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/512                  8520614 ns      8513533 ns            8 bytes_per_second=3.67063Gi/s items_per_second=7.69786M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/512_mean             8750867 ns      8649089 ns            5 bytes_per_second=3.61352Gi/s items_per_second=7.5781M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/512_median           8792459 ns      8655578 ns            5 bytes_per_second=3.61039Gi/s items_per_second=7.57153M/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/512_stddev            213489 ns       104562 ns            5 bytes_per_second=44.8357Mi/s items_per_second=91.8235k/s scalar
+BM_BatchFixed_Arrow_Hashing32_SIMD/512_cv                  2.44 %          1.21 %             5 bytes_per_second=1.21% items_per_second=1.21% scalar
+BM_BatchFixed_Arrow_Hashing64_Scalar/8                    68895 ns        68894 ns         1029 bytes_per_second=7.08739Gi/s items_per_second=951.253M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/8                    68623 ns        68622 ns         1029 bytes_per_second=7.11549Gi/s items_per_second=955.025M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/8                    68894 ns        68894 ns         1029 bytes_per_second=7.08747Gi/s items_per_second=951.264M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/8                    68694 ns        68530 ns         1029 bytes_per_second=7.12512Gi/s items_per_second=956.317M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/8                    68157 ns        68156 ns         1029 bytes_per_second=7.16414Gi/s items_per_second=961.554M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/8_mean               68653 ns        68619 ns            5 bytes_per_second=7.11592Gi/s items_per_second=955.083M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/8_median             68694 ns        68622 ns            5 bytes_per_second=7.11549Gi/s items_per_second=955.025M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/8_stddev               302 ns          306 ns            5 bytes_per_second=32.5165Mi/s items_per_second=4.262M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/8_cv                  0.44 %          0.45 %             5 bytes_per_second=0.45% items_per_second=0.45% scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/16                  750482 ns       750487 ns           93 bytes_per_second=1.30124Gi/s items_per_second=87.3246M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/16                  746088 ns       746074 ns           93 bytes_per_second=1.30894Gi/s items_per_second=87.8412M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/16                  750193 ns       750156 ns           93 bytes_per_second=1.30181Gi/s items_per_second=87.3631M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/16                  749408 ns       749405 ns           93 bytes_per_second=1.30312Gi/s items_per_second=87.4507M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/16                  747047 ns       746846 ns           93 bytes_per_second=1.30758Gi/s items_per_second=87.7504M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/16_mean             748643 ns       748594 ns            5 bytes_per_second=1.30454Gi/s items_per_second=87.546M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/16_median           749408 ns       749405 ns            5 bytes_per_second=1.30312Gi/s items_per_second=87.4507M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/16_stddev             1965 ns         2006 ns            5 bytes_per_second=3.58193Mi/s items_per_second=234.745k/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/16_cv                 0.26 %          0.27 %             5 bytes_per_second=0.27% items_per_second=0.27% scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/24                  746751 ns       746720 ns           94 bytes_per_second=1.9617Gi/s items_per_second=87.7652M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/24                  748137 ns       748105 ns           94 bytes_per_second=1.95807Gi/s items_per_second=87.6027M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/24                  751790 ns       750847 ns           94 bytes_per_second=1.95092Gi/s items_per_second=87.2827M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/24                  780400 ns       777902 ns           94 bytes_per_second=1.88307Gi/s items_per_second=84.2471M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/24                  747156 ns       745561 ns           94 bytes_per_second=1.96475Gi/s items_per_second=87.9016M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/24_mean             754847 ns       753827 ns            5 bytes_per_second=1.9437Gi/s items_per_second=86.9599M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/24_median           748137 ns       748105 ns            5 bytes_per_second=1.95807Gi/s items_per_second=87.6027M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/24_stddev            14422 ns        13602 ns            5 bytes_per_second=35.1093Mi/s items_per_second=1.53395M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/24_cv                 1.91 %          1.80 %             5 bytes_per_second=1.76% items_per_second=1.76% scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/32                  763085 ns       754028 ns           94 bytes_per_second=2.59026Gi/s items_per_second=86.9146M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/32                  760176 ns       755631 ns           94 bytes_per_second=2.58476Gi/s items_per_second=86.7301M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/32                  783218 ns       758472 ns           94 bytes_per_second=2.57508Gi/s items_per_second=86.4053M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/32                  754973 ns       753778 ns           94 bytes_per_second=2.59112Gi/s items_per_second=86.9434M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/32                  755171 ns       753424 ns           94 bytes_per_second=2.59233Gi/s items_per_second=86.9842M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/32_mean             763325 ns       755066 ns            5 bytes_per_second=2.58671Gi/s items_per_second=86.7955M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/32_median           760176 ns       754028 ns            5 bytes_per_second=2.59026Gi/s items_per_second=86.9146M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/32_stddev            11640 ns         2083 ns            5 bytes_per_second=7.28904Mi/s items_per_second=238.847k/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/32_cv                 1.52 %          0.28 %             5 bytes_per_second=0.28% items_per_second=0.28% scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/64                 1040501 ns      1039365 ns           67 bytes_per_second=3.7583Gi/s items_per_second=63.0539M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/64                 1070226 ns      1044872 ns           67 bytes_per_second=3.7385Gi/s items_per_second=62.7215M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/64                 1052547 ns      1046389 ns           67 bytes_per_second=3.73308Gi/s items_per_second=62.6306M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/64                 1042627 ns      1037755 ns           67 bytes_per_second=3.76413Gi/s items_per_second=63.1517M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/64                 1042734 ns      1042707 ns           67 bytes_per_second=3.74626Gi/s items_per_second=62.8518M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/64_mean            1049727 ns      1042218 ns            5 bytes_per_second=3.74805Gi/s items_per_second=62.8819M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/64_median          1042734 ns      1042707 ns            5 bytes_per_second=3.74626Gi/s items_per_second=62.8518M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/64_stddev            12375 ns         3631 ns            5 bytes_per_second=13.3765Mi/s items_per_second=219.161k/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/64_cv                 1.18 %          0.35 %             5 bytes_per_second=0.35% items_per_second=0.35% scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/512                6521536 ns      6511909 ns           10 bytes_per_second=4.7989Gi/s items_per_second=10.064M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/512                6641949 ns      6634363 ns           10 bytes_per_second=4.71032Gi/s items_per_second=9.87827M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/512                6709429 ns      6651176 ns           10 bytes_per_second=4.69842Gi/s items_per_second=9.8533M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/512                6680828 ns      6569069 ns           10 bytes_per_second=4.75714Gi/s items_per_second=9.97645M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/512                6522269 ns      6447068 ns           10 bytes_per_second=4.84716Gi/s items_per_second=10.1652M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/512_mean           6615202 ns      6562717 ns            5 bytes_per_second=4.76239Gi/s items_per_second=9.98746M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/512_median         6641949 ns      6569069 ns            5 bytes_per_second=4.75714Gi/s items_per_second=9.97645M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/512_stddev           88474 ns        85080 ns            5 bytes_per_second=63.4355Mi/s items_per_second=129.916k/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/512_cv                1.34 %          1.30 %             5 bytes_per_second=1.30% items_per_second=1.30% scalar_only
+BM_BatchVarLen_Arrow_Hashing32_Scalar/8/32              1479481 ns      1428679 ns           49 bytes_per_second=874.529Mi/s items_per_second=45.8718M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/8/32              1423839 ns      1415682 ns           49 bytes_per_second=882.558Mi/s items_per_second=46.2929M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/8/32              1443059 ns      1436718 ns           49 bytes_per_second=869.636Mi/s items_per_second=45.6151M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/8/32              1424937 ns      1418486 ns           49 bytes_per_second=880.813Mi/s items_per_second=46.2014M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/8/32              1517889 ns      1430995 ns           49 bytes_per_second=873.114Mi/s items_per_second=45.7975M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/8/32_mean         1457841 ns      1426112 ns            5 bytes_per_second=876.13Mi/s items_per_second=45.9557M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/8/32_median       1443059 ns      1428679 ns            5 bytes_per_second=874.529Mi/s items_per_second=45.8718M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/8/32_stddev         40408 ns         8801 ns            5 bytes_per_second=5.41037Mi/s items_per_second=283.791k/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/8/32_cv              2.77 %          0.62 %             5 bytes_per_second=0.62% items_per_second=0.62% flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/32/96             2068253 ns      2068151 ns           33 bytes_per_second=1.88788Gi/s items_per_second=31.6882M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/32/96             2066594 ns      2066506 ns           33 bytes_per_second=1.88938Gi/s items_per_second=31.7134M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/32/96             2062515 ns      2062405 ns           33 bytes_per_second=1.89314Gi/s items_per_second=31.7765M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/32/96             2269860 ns      2122420 ns           33 bytes_per_second=1.83961Gi/s items_per_second=30.878M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/32/96             2144032 ns      2094287 ns           33 bytes_per_second=1.86432Gi/s items_per_second=31.2928M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/32/96_mean        2122251 ns      2082754 ns            5 bytes_per_second=1.87486Gi/s items_per_second=31.4698M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/32/96_median      2068253 ns      2068151 ns            5 bytes_per_second=1.88788Gi/s items_per_second=31.6882M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/32/96_stddev        89226 ns        25484 ns            5 bytes_per_second=23.2853Mi/s items_per_second=381.686k/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/32/96_cv             4.20 %          1.22 %             5 bytes_per_second=1.21% items_per_second=1.21% flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/64/256            3697178 ns      3697084 ns           19 bytes_per_second=2.64003Gi/s items_per_second=17.7264M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/64/256            4047863 ns      3855734 ns           19 bytes_per_second=2.5314Gi/s items_per_second=16.997M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/64/256            3707870 ns      3705720 ns           19 bytes_per_second=2.63388Gi/s items_per_second=17.6851M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/64/256            3579925 ns      3560738 ns           19 bytes_per_second=2.74112Gi/s items_per_second=18.4052M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/64/256            3598864 ns      3570497 ns           19 bytes_per_second=2.73363Gi/s items_per_second=18.3549M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/64/256_mean       3726340 ns      3677954 ns            5 bytes_per_second=2.65601Gi/s items_per_second=17.8337M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/64/256_median     3697178 ns      3697084 ns            5 bytes_per_second=2.64003Gi/s items_per_second=17.7264M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/64/256_stddev      188584 ns       120446 ns            5 bytes_per_second=87.9996Mi/s items_per_second=577.022k/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/64/256_cv            5.06 %          3.27 %             5 bytes_per_second=3.24% items_per_second=3.24% flags=0
+BM_BatchVarLen_Arrow_Hashing32_SIMD/8/32                1415628 ns      1407972 ns           49 bytes_per_second=887.391Mi/s items_per_second=46.5464M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/8/32                1408427 ns      1401542 ns           49 bytes_per_second=891.462Mi/s items_per_second=46.7599M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/8/32                1433473 ns      1410782 ns           49 bytes_per_second=885.623Mi/s items_per_second=46.4537M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/8/32                1411543 ns      1403306 ns           49 bytes_per_second=890.341Mi/s items_per_second=46.7012M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/8/32                1412626 ns      1409963 ns           49 bytes_per_second=886.138Mi/s items_per_second=46.4807M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/8/32_mean           1416339 ns      1406713 ns            5 bytes_per_second=888.191Mi/s items_per_second=46.5884M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/8/32_median         1412626 ns      1407972 ns            5 bytes_per_second=887.391Mi/s items_per_second=46.5464M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/8/32_stddev            9918 ns         4094 ns            5 bytes_per_second=2.58724Mi/s items_per_second=135.709k/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/8/32_cv                0.70 %          0.29 %             5 bytes_per_second=0.29% items_per_second=0.29% scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/32/96               2045519 ns      2045455 ns           34 bytes_per_second=1.90882Gi/s items_per_second=32.0398M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/32/96               2061405 ns      2057299 ns           34 bytes_per_second=1.89784Gi/s items_per_second=31.8554M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/32/96               2069026 ns      2068937 ns           34 bytes_per_second=1.88716Gi/s items_per_second=31.6762M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/32/96               2099293 ns      2072582 ns           34 bytes_per_second=1.88384Gi/s items_per_second=31.6205M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/32/96               2075704 ns      2075598 ns           34 bytes_per_second=1.8811Gi/s items_per_second=31.5745M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/32/96_mean          2070189 ns      2063974 ns            5 bytes_per_second=1.89175Gi/s items_per_second=31.7533M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/32/96_median        2069026 ns      2068937 ns            5 bytes_per_second=1.88716Gi/s items_per_second=31.6762M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/32/96_stddev          19777 ns        12464 ns            5 bytes_per_second=11.7377Mi/s items_per_second=192.401k/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/32/96_cv               0.96 %          0.60 %             5 bytes_per_second=0.61% items_per_second=0.61% scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/64/256              3639651 ns      3639599 ns           19 bytes_per_second=2.68173Gi/s items_per_second=18.0064M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/64/256              3618248 ns      3618105 ns           19 bytes_per_second=2.69766Gi/s items_per_second=18.1134M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/64/256              3535959 ns      3535823 ns           19 bytes_per_second=2.76044Gi/s items_per_second=18.5349M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/64/256              3551518 ns      3551324 ns           19 bytes_per_second=2.74839Gi/s items_per_second=18.454M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/64/256              3561174 ns      3561016 ns           19 bytes_per_second=2.74091Gi/s items_per_second=18.4037M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/64/256_mean         3581310 ns      3581173 ns            5 bytes_per_second=2.72582Gi/s items_per_second=18.3025M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/64/256_median       3561174 ns      3561016 ns            5 bytes_per_second=2.74091Gi/s items_per_second=18.4037M/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/64/256_stddev         45050 ns        45087 ns            5 bytes_per_second=34.9976Mi/s items_per_second=229.483k/s scalar
+BM_BatchVarLen_Arrow_Hashing32_SIMD/64/256_cv              1.26 %          1.26 %             5 bytes_per_second=1.25% items_per_second=1.25% scalar
+BM_BatchVarLen_Arrow_Hashing64_Scalar/8/32              1725888 ns      1724779 ns           41 bytes_per_second=724.395Mi/s items_per_second=37.9968M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/8/32              1727184 ns      1722278 ns           41 bytes_per_second=725.447Mi/s items_per_second=38.0519M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/8/32              1737015 ns      1737000 ns           41 bytes_per_second=719.298Mi/s items_per_second=37.7294M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/8/32              1754262 ns      1754225 ns           41 bytes_per_second=712.236Mi/s items_per_second=37.359M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/8/32              1732152 ns      1732056 ns           41 bytes_per_second=721.352Mi/s items_per_second=37.8371M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/8/32_mean         1735300 ns      1734068 ns            5 bytes_per_second=720.545Mi/s items_per_second=37.7948M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/8/32_median       1732152 ns      1732056 ns            5 bytes_per_second=721.352Mi/s items_per_second=37.8371M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/8/32_stddev         11477 ns        12691 ns            5 bytes_per_second=5.24649Mi/s items_per_second=275.195k/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/8/32_cv              0.66 %          0.73 %             5 bytes_per_second=0.73% items_per_second=0.73% scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/32/96             2355138 ns      2355032 ns           29 bytes_per_second=1.6579Gi/s items_per_second=27.8281M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/32/96             2348701 ns      2348625 ns           29 bytes_per_second=1.66243Gi/s items_per_second=27.904M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/32/96             2358909 ns      2358829 ns           29 bytes_per_second=1.65523Gi/s items_per_second=27.7833M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/32/96             2353401 ns      2354317 ns           29 bytes_per_second=1.65841Gi/s items_per_second=27.8365M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/32/96             2347745 ns      2347679 ns           29 bytes_per_second=1.6631Gi/s items_per_second=27.9152M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/32/96_mean        2352779 ns      2352896 ns            5 bytes_per_second=1.65941Gi/s items_per_second=27.8534M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/32/96_median      2353401 ns      2354317 ns            5 bytes_per_second=1.65841Gi/s items_per_second=27.8365M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/32/96_stddev         4623 ns         4670 ns            5 bytes_per_second=3.37295Mi/s items_per_second=55.2883k/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/32/96_cv             0.20 %          0.20 %             5 bytes_per_second=0.20% items_per_second=0.20% scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/64/256            3351261 ns      3350115 ns           20 bytes_per_second=2.91346Gi/s items_per_second=19.5623M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/64/256            3335916 ns      3327482 ns           20 bytes_per_second=2.93327Gi/s items_per_second=19.6954M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/64/256            3435842 ns      3435585 ns           20 bytes_per_second=2.84098Gi/s items_per_second=19.0756M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/64/256            3482279 ns      3482166 ns           20 bytes_per_second=2.80297Gi/s items_per_second=18.8205M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/64/256            3330859 ns      3330795 ns           20 bytes_per_second=2.93036Gi/s items_per_second=19.6758M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/64/256_mean       3387231 ns      3385229 ns            5 bytes_per_second=2.88421Gi/s items_per_second=19.3659M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/64/256_median     3351261 ns      3350115 ns            5 bytes_per_second=2.91346Gi/s items_per_second=19.5623M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/64/256_stddev       68011 ns        69755 ns            5 bytes_per_second=60.2787Mi/s items_per_second=395.253k/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/64/256_cv            2.01 %          2.06 %             5 bytes_per_second=2.04% items_per_second=2.04% scalar_only
+BM_BatchVarLen_Arrow_ComputeStringHash/8/32              719638 ns       719644 ns           98 bytes_per_second=1.69547Gi/s items_per_second=91.0672M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/8/32              724570 ns       724560 ns           98 bytes_per_second=1.68397Gi/s items_per_second=90.4494M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/8/32              722898 ns       722881 ns           98 bytes_per_second=1.68788Gi/s items_per_second=90.6594M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/8/32              738780 ns       723399 ns           98 bytes_per_second=1.68667Gi/s items_per_second=90.5946M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/8/32              719466 ns       719458 ns           98 bytes_per_second=1.69591Gi/s items_per_second=91.0908M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/8/32_mean         725071 ns       721988 ns            5 bytes_per_second=1.68998Gi/s items_per_second=90.7723M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/8/32_median       722898 ns       722881 ns            5 bytes_per_second=1.68788Gi/s items_per_second=90.6594M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/8/32_stddev         7966 ns         2307 ns            5 bytes_per_second=5.53358Mi/s items_per_second=290.253k/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/8/32_cv             1.10 %          0.32 %             5 bytes_per_second=0.32% items_per_second=0.32% arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/32/96            1154687 ns      1154667 ns           61 bytes_per_second=3.38142Gi/s items_per_second=56.7575M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/32/96            1150117 ns      1149815 ns           61 bytes_per_second=3.39569Gi/s items_per_second=56.997M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/32/96            1150824 ns      1148007 ns           61 bytes_per_second=3.40104Gi/s items_per_second=57.0868M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/32/96            1151942 ns      1151903 ns           61 bytes_per_second=3.38953Gi/s items_per_second=56.8937M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/32/96            1148499 ns      1148474 ns           61 bytes_per_second=3.39965Gi/s items_per_second=57.0636M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/32/96_mean       1151214 ns      1150573 ns            5 bytes_per_second=3.39347Gi/s items_per_second=56.9597M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/32/96_median     1150824 ns      1149815 ns            5 bytes_per_second=3.39569Gi/s items_per_second=56.997M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/32/96_stddev        2309 ns         2743 ns            5 bytes_per_second=8.27334Mi/s items_per_second=135.614k/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/32/96_cv            0.20 %          0.24 %             5 bytes_per_second=0.24% items_per_second=0.24% arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/64/256           2241090 ns      2242110 ns           30 bytes_per_second=4.35323Gi/s items_per_second=29.2296M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/64/256           2228618 ns      2227936 ns           30 bytes_per_second=4.38092Gi/s items_per_second=29.4156M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/64/256           2227416 ns      2227331 ns           30 bytes_per_second=4.38211Gi/s items_per_second=29.4236M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/64/256           2221957 ns      2221900 ns           30 bytes_per_second=4.39282Gi/s items_per_second=29.4955M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/64/256           2246698 ns      2246616 ns           30 bytes_per_second=4.3445Gi/s items_per_second=29.171M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/64/256_mean      2233156 ns      2233179 ns            5 bytes_per_second=4.37072Gi/s items_per_second=29.347M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/64/256_median    2228618 ns      2227936 ns            5 bytes_per_second=4.38092Gi/s items_per_second=29.4156M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/64/256_stddev      10311 ns        10597 ns            5 bytes_per_second=21.2099Mi/s items_per_second=139.076k/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/64/256_cv           0.46 %          0.47 %             5 bytes_per_second=0.47% items_per_second=0.47% arrow_util

@@ -1,0 +1,164 @@
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+ARROW_USER_SIMD_LEVEL=NONE
+2026-12-20T13:36:23+00:00
+Running build/bench_text_parsing
+Run on (4 X 2000 MHz CPU s)
+CPU Caches:
+  L1 Data 32 KiB (x2)
+  L1 Instruction 32 KiB (x2)
+  L2 Unified 1024 KiB (x2)
+  L3 Unified 39424 KiB (x1)
+Load Average: 1.02, 1.18, 1.00
+simd_bench_arrow_user_simd_level: NONE
+simd_bench_assertions: disabled(NDEBUG)
+simd_bench_compiled_isa: x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+simd_bench_compiler: 13.3.0
+***WARNING*** Library was built as DEBUG. Timings may be affected.
+------------------------------------------------------------------------------------------------------
+Benchmark                                            Time             CPU   Iterations UserCounters...
+------------------------------------------------------------------------------------------------------
+BM_CSV_Arrow_BlockParser/262144/0/0             635309 ns       626345 ns          113 bytes_per_second=399.176Mi/s numeric
+BM_CSV_Arrow_BlockParser/262144/0/0             632135 ns       626758 ns          113 bytes_per_second=398.913Mi/s numeric
+BM_CSV_Arrow_BlockParser/262144/0/0             635286 ns       629269 ns          113 bytes_per_second=397.322Mi/s numeric
+BM_CSV_Arrow_BlockParser/262144/0/0             723383 ns       705086 ns          113 bytes_per_second=354.598Mi/s numeric
+BM_CSV_Arrow_BlockParser/262144/0/0             626506 ns       620649 ns          113 bytes_per_second=402.839Mi/s numeric
+BM_CSV_Arrow_BlockParser/262144/0/0_mean        650524 ns       641621 ns            5 bytes_per_second=390.569Mi/s numeric
+BM_CSV_Arrow_BlockParser/262144/0/0_median      635286 ns       626758 ns            5 bytes_per_second=398.913Mi/s numeric
+BM_CSV_Arrow_BlockParser/262144/0/0_stddev       40887 ns        35618 ns            5 bytes_per_second=20.2102Mi/s numeric
+BM_CSV_Arrow_BlockParser/262144/0/0_cv            6.29 %          5.55 %             5 bytes_per_second=5.17% numeric
+BM_CSV_Arrow_BlockParser/262144/0/1             623754 ns       615615 ns          115 bytes_per_second=406.134Mi/s numeric_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/0/1             686277 ns       655509 ns          115 bytes_per_second=381.416Mi/s numeric_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/0/1             613961 ns       612873 ns          115 bytes_per_second=407.95Mi/s numeric_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/0/1             614609 ns       614587 ns          115 bytes_per_second=406.813Mi/s numeric_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/0/1             630066 ns       629095 ns          115 bytes_per_second=397.431Mi/s numeric_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/0/1_mean        633733 ns       625536 ns            5 bytes_per_second=399.949Mi/s numeric_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/0/1_median      623754 ns       615615 ns            5 bytes_per_second=406.134Mi/s numeric_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/0/1_stddev       30127 ns        17956 ns            5 bytes_per_second=11.1712Mi/s numeric_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/0/1_cv            4.75 %          2.87 %             5 bytes_per_second=2.79% numeric_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/1/0             526946 ns       524436 ns          132 bytes_per_second=476.836Mi/s quoted
+BM_CSV_Arrow_BlockParser/262144/1/0             525039 ns       521927 ns          132 bytes_per_second=479.128Mi/s quoted
+BM_CSV_Arrow_BlockParser/262144/1/0             524918 ns       522223 ns          132 bytes_per_second=478.856Mi/s quoted
+BM_CSV_Arrow_BlockParser/262144/1/0             534561 ns       532266 ns          132 bytes_per_second=469.821Mi/s quoted
+BM_CSV_Arrow_BlockParser/262144/1/0             525007 ns       522515 ns          132 bytes_per_second=478.588Mi/s quoted
+BM_CSV_Arrow_BlockParser/262144/1/0_mean        527294 ns       524673 ns            5 bytes_per_second=476.646Mi/s quoted
+BM_CSV_Arrow_BlockParser/262144/1/0_median      525039 ns       522515 ns            5 bytes_per_second=478.588Mi/s quoted
+BM_CSV_Arrow_BlockParser/262144/1/0_stddev        4150 ns         4356 ns            5 bytes_per_second=3.91881Mi/s quoted
+BM_CSV_Arrow_BlockParser/262144/1/0_cv            0.79 %          0.83 %             5 bytes_per_second=0.82% quoted
+BM_CSV_Arrow_BlockParser/262144/1/1             531636 ns       523041 ns          135 bytes_per_second=478.107Mi/s quoted_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/1/1             523344 ns       517817 ns          135 bytes_per_second=482.93Mi/s quoted_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/1/1             526045 ns       521083 ns          135 bytes_per_second=479.904Mi/s quoted_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/1/1             522690 ns       517898 ns          135 bytes_per_second=482.855Mi/s quoted_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/1/1             526847 ns       518769 ns          135 bytes_per_second=482.044Mi/s quoted_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/1/1_mean        526112 ns       519722 ns            5 bytes_per_second=481.168Mi/s quoted_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/1/1_median      526045 ns       518769 ns            5 bytes_per_second=482.044Mi/s quoted_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/1/1_stddev        3551 ns         2276 ns            5 bytes_per_second=2.10267Mi/s quoted_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/1/1_cv            0.67 %          0.44 %             5 bytes_per_second=0.44% quoted_nul_fallback
+BM_CSV_Arrow_BlockParser/2097152/0/0           5118499 ns      5100753 ns           13 bytes_per_second=392.104Mi/s numeric
+BM_CSV_Arrow_BlockParser/2097152/0/0           5320504 ns      5265869 ns           13 bytes_per_second=379.809Mi/s numeric
+BM_CSV_Arrow_BlockParser/2097152/0/0           5145138 ns      5095885 ns           13 bytes_per_second=392.478Mi/s numeric
+BM_CSV_Arrow_BlockParser/2097152/0/0           5100821 ns      5083024 ns           13 bytes_per_second=393.471Mi/s numeric
+BM_CSV_Arrow_BlockParser/2097152/0/0           5230393 ns      5118861 ns           13 bytes_per_second=390.717Mi/s numeric
+BM_CSV_Arrow_BlockParser/2097152/0/0_mean      5183071 ns      5132879 ns            5 bytes_per_second=389.716Mi/s numeric
+BM_CSV_Arrow_BlockParser/2097152/0/0_median    5145138 ns      5100753 ns            5 bytes_per_second=392.104Mi/s numeric
+BM_CSV_Arrow_BlockParser/2097152/0/0_stddev      91516 ns        75447 ns            5 bytes_per_second=5.62549Mi/s numeric
+BM_CSV_Arrow_BlockParser/2097152/0/0_cv           1.77 %          1.47 %             5 bytes_per_second=1.44% numeric
+BM_CSV_Arrow_BlockParser/2097152/1/0           3676222 ns      3645658 ns           19 bytes_per_second=548.614Mi/s quoted
+BM_CSV_Arrow_BlockParser/2097152/1/0           3784455 ns      3653776 ns           19 bytes_per_second=547.395Mi/s quoted
+BM_CSV_Arrow_BlockParser/2097152/1/0           3701792 ns      3658756 ns           19 bytes_per_second=546.65Mi/s quoted
+BM_CSV_Arrow_BlockParser/2097152/1/0           3759035 ns      3719807 ns           19 bytes_per_second=537.678Mi/s quoted
+BM_CSV_Arrow_BlockParser/2097152/1/0           3701289 ns      3669030 ns           19 bytes_per_second=545.119Mi/s quoted
+BM_CSV_Arrow_BlockParser/2097152/1/0_mean      3724559 ns      3669406 ns            5 bytes_per_second=545.091Mi/s quoted
+BM_CSV_Arrow_BlockParser/2097152/1/0_median    3701792 ns      3658756 ns            5 bytes_per_second=546.65Mi/s quoted
+BM_CSV_Arrow_BlockParser/2097152/1/0_stddev      45201 ns        29420 ns            5 bytes_per_second=4.33303Mi/s quoted
+BM_CSV_Arrow_BlockParser/2097152/1/0_cv           1.21 %          0.80 %             5 bytes_per_second=0.79% quoted
+BM_CSV_Arrow_TableReader/262144/0              1679787 ns      1542277 ns           45 bytes_per_second=162.112Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/262144/0              1662379 ns      1535905 ns           45 bytes_per_second=162.785Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/262144/0              1761093 ns      1558572 ns           45 bytes_per_second=160.417Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/262144/0              1669969 ns      1539835 ns           45 bytes_per_second=162.369Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/262144/0              1781861 ns      1552542 ns           45 bytes_per_second=161.04Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/262144/0_mean         1711018 ns      1545826 ns            5 bytes_per_second=161.745Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/262144/0_median       1679787 ns      1542277 ns            5 bytes_per_second=162.112Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/262144/0_stddev         56019 ns         9414 ns            5 bytes_per_second=1006.57Ki/s numeric_typed
+BM_CSV_Arrow_TableReader/262144/0_cv              3.27 %          0.61 %             5 bytes_per_second=0.61% numeric_typed
+BM_CSV_Arrow_TableReader/262144/1              1146825 ns      1004235 ns           70 bytes_per_second=249.015Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/262144/1              1108769 ns       981048 ns           70 bytes_per_second=254.9Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/262144/1              1077652 ns       969148 ns           70 bytes_per_second=258.031Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/262144/1              1094074 ns       974150 ns           70 bytes_per_second=256.706Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/262144/1              1118277 ns       991492 ns           70 bytes_per_second=252.216Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/262144/1_mean         1109119 ns       984014 ns            5 bytes_per_second=254.173Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/262144/1_median       1108769 ns       981048 ns            5 bytes_per_second=254.9Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/262144/1_stddev         26088 ns        14070 ns            5 bytes_per_second=3.61451Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/262144/1_cv              2.35 %          1.43 %             5 bytes_per_second=1.42% quoted_typed
+BM_CSV_Arrow_TableReader/2097152/0            11751338 ns     11383534 ns            6 bytes_per_second=175.695Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/2097152/0            11847219 ns     11560336 ns            6 bytes_per_second=173.007Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/2097152/0            12155024 ns     11716656 ns            6 bytes_per_second=170.699Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/2097152/0            11768345 ns     11605730 ns            6 bytes_per_second=172.331Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/2097152/0            12078455 ns     11665492 ns            6 bytes_per_second=171.448Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/2097152/0_mean       11920076 ns     11586350 ns            5 bytes_per_second=172.636Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/2097152/0_median     11847219 ns     11605730 ns            5 bytes_per_second=172.331Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/2097152/0_stddev       185126 ns       127896 ns            5 bytes_per_second=1.92017Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/2097152/0_cv             1.55 %          1.10 %             5 bytes_per_second=1.11% numeric_typed
+BM_CSV_Arrow_TableReader/2097152/1             6804166 ns      6510401 ns           10 bytes_per_second=307.21Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/2097152/1             7027247 ns      6683592 ns           10 bytes_per_second=299.249Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/2097152/1             6968056 ns      6592800 ns           10 bytes_per_second=303.37Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/2097152/1             6892370 ns      6612259 ns           10 bytes_per_second=302.477Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/2097152/1             6989822 ns      6658735 ns           10 bytes_per_second=300.366Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/2097152/1_mean        6936332 ns      6611557 ns            5 bytes_per_second=302.534Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/2097152/1_median      6968056 ns      6612259 ns            5 bytes_per_second=302.477Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/2097152/1_stddev        88789 ns        67081 ns            5 bytes_per_second=3.08445Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/2097152/1_cv             1.28 %          1.01 %             5 bytes_per_second=1.02% quoted_typed
+BM_UTF8_Validate_Arrow/4096/0                      419 ns          414 ns       167957 bytes_per_second=9.20838Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/4096/0                      428 ns          414 ns       167957 bytes_per_second=9.22235Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/4096/0                      448 ns          421 ns       167957 bytes_per_second=9.06135Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/4096/0                      417 ns          414 ns       167957 bytes_per_second=9.22056Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/4096/0                      419 ns          413 ns       167957 bytes_per_second=9.23914Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/4096/0_mean                 426 ns          415 ns            5 bytes_per_second=9.19035Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/4096/0_median               419 ns          414 ns            5 bytes_per_second=9.22056Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/4096/0_stddev              13.0 ns         3.33 ns            5 bytes_per_second=74.6947Mi/s arrow/ascii
+BM_UTF8_Validate_Arrow/4096/0_cv                  3.04 %          0.80 %             5 bytes_per_second=0.79% arrow/ascii
+BM_UTF8_Validate_Arrow/65536/0                    6491 ns         6407 ns        10887 bytes_per_second=9.52569Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/65536/0                    6607 ns         6465 ns        10887 bytes_per_second=9.44147Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/65536/0                    7050 ns         6615 ns        10887 bytes_per_second=9.22617Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/65536/0                    6471 ns         6363 ns        10887 bytes_per_second=9.59209Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/65536/0                    6324 ns         6324 ns        10887 bytes_per_second=9.65208Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/65536/0_mean               6588 ns         6435 ns            5 bytes_per_second=9.4875Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/65536/0_median             6491 ns         6407 ns            5 bytes_per_second=9.52569Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/65536/0_stddev              277 ns          114 ns            5 bytes_per_second=169.729Mi/s arrow/ascii
+BM_UTF8_Validate_Arrow/65536/0_cv                 4.20 %          1.77 %             5 bytes_per_second=1.75% arrow/ascii
+BM_UTF8_Validate_Arrow/1048576/0                103135 ns       102755 ns          677 bytes_per_second=9.50382Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/1048576/0                103797 ns       103398 ns          677 bytes_per_second=9.44468Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/1048576/0                103391 ns       102845 ns          677 bytes_per_second=9.4955Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/1048576/0                102344 ns       102221 ns          677 bytes_per_second=9.55345Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/1048576/0                102406 ns       102310 ns          677 bytes_per_second=9.54514Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/1048576/0_mean           103015 ns       102706 ns            5 bytes_per_second=9.50852Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/1048576/0_median         103135 ns       102755 ns            5 bytes_per_second=9.50382Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/1048576/0_stddev            630 ns          472 ns            5 bytes_per_second=44.7133Mi/s arrow/ascii
+BM_UTF8_Validate_Arrow/1048576/0_cv               0.61 %          0.46 %             5 bytes_per_second=0.46% arrow/ascii
+BM_UTF8_Validate_Arrow/4096/1                     3087 ns         3087 ns        22630 bytes_per_second=1.2356Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/4096/1                     3115 ns         3104 ns        22630 bytes_per_second=1.22908Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/4096/1                     3092 ns         3092 ns        22630 bytes_per_second=1.23382Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/4096/1                     3132 ns         3113 ns        22630 bytes_per_second=1.2256Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/4096/1                     3098 ns         3097 ns        22630 bytes_per_second=1.23165Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/4096/1_mean                3105 ns         3099 ns            5 bytes_per_second=1.23115Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/4096/1_median              3098 ns         3097 ns            5 bytes_per_second=1.23165Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/4096/1_stddev              18.3 ns         9.94 ns            5 bytes_per_second=4.0388Mi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/4096/1_cv                  0.59 %          0.32 %             5 bytes_per_second=0.32% arrow/multilingual
+BM_UTF8_Validate_Arrow/65536/1                   53116 ns        50654 ns         1411 bytes_per_second=1.20495Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/65536/1                   49724 ns        49724 ns         1411 bytes_per_second=1.22748Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/65536/1                   49685 ns        49684 ns         1411 bytes_per_second=1.22847Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/65536/1                   49686 ns        49684 ns         1411 bytes_per_second=1.22846Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/65536/1                   50237 ns        49835 ns         1411 bytes_per_second=1.22474Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/65536/1_mean              50489 ns        49916 ns            5 bytes_per_second=1.22282Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/65536/1_median            49724 ns        49724 ns            5 bytes_per_second=1.22748Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/65536/1_stddev             1487 ns          417 ns            5 bytes_per_second=10.348Mi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/65536/1_cv                 2.94 %          0.84 %             5 bytes_per_second=0.83% arrow/multilingual
+BM_UTF8_Validate_Arrow/1048576/1                804829 ns       804815 ns           86 bytes_per_second=1.2134Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/1048576/1                803491 ns       803476 ns           86 bytes_per_second=1.21542Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/1048576/1                805370 ns       805367 ns           86 bytes_per_second=1.21257Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/1048576/1                803431 ns       803428 ns           86 bytes_per_second=1.21549Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/1048576/1                803682 ns       803683 ns           86 bytes_per_second=1.21511Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/1048576/1_mean           804161 ns       804154 ns            5 bytes_per_second=1.2144Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/1048576/1_median         803682 ns       803683 ns            5 bytes_per_second=1.21511Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/1048576/1_stddev            883 ns          883 ns            5 bytes_per_second=1.3646Mi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/1048576/1_cv               0.11 %          0.11 %             5 bytes_per_second=0.11% arrow/multilingual
