@@ -1,0 +1,15 @@
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+------------------------------------------------------------------------------------------
+Benchmark                                Time             CPU   Iterations UserCounters...
+------------------------------------------------------------------------------------------
+BM_BatchFixed_XXH3_64_Scalar/8      188885 ns       188594 ns         1861 bytes_per_second=2.58906Gi/s items_per_second=347.498M/s XXH_SCALAR
+BM_BatchFixed_XXH3_64_Scalar/16     210815 ns       210314 ns         1667 bytes_per_second=4.64335Gi/s items_per_second=311.61M/s XXH_SCALAR
+BM_BatchFixed_XXH3_64_Scalar/24     226806 ns       226510 ns         1555 bytes_per_second=6.46701Gi/s items_per_second=289.329M/s XXH_SCALAR
+BM_BatchFixed_XXH3_64_Scalar/32     196801 ns       196308 ns         1786 bytes_per_second=9.94931Gi/s items_per_second=333.843M/s XXH_SCALAR
+BM_BatchFixed_XXH3_64_Scalar/64     409925 ns       407817 ns          857 bytes_per_second=9.57844Gi/s items_per_second=160.7M/s XXH_SCALAR
+BM_BatchFixed_XXH3_64_AVX2/8        261119 ns       259169 ns         1351 bytes_per_second=1.88403Gi/s items_per_second=252.87M/s XXH_AVX2
+BM_BatchFixed_XXH3_64_AVX2/16       234238 ns       233915 ns         1502 bytes_per_second=4.17486Gi/s items_per_second=280.17M/s XXH_AVX2
+BM_BatchFixed_XXH3_64_AVX2/24       424430 ns       417627 ns          848 bytes_per_second=3.50754Gi/s items_per_second=156.925M/s XXH_AVX2
+BM_BatchFixed_XXH3_64_AVX2/32       414008 ns       413752 ns          825 bytes_per_second=4.72052Gi/s items_per_second=158.394M/s XXH_AVX2
+BM_BatchFixed_XXH3_64_AVX2/64       605411 ns       604511 ns          584 bytes_per_second=6.46184Gi/s items_per_second=108.412M/s XXH_AVX2

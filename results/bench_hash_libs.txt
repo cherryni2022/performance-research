@@ -1,0 +1,160 @@
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+--------------------------------------------------------------------------------------------------------
+Benchmark                                              Time             CPU   Iterations UserCounters...
+--------------------------------------------------------------------------------------------------------
+BM_HashLib_CRC32C_HW/16                             6.18 ns         6.15 ns     56835974 bytes_per_second=2.42469Gi/s hw_scalar_crc32c
+BM_HashLib_CRC32C_HW/64                             6.74 ns         6.71 ns     52446720 bytes_per_second=8.88893Gi/s hw_scalar_crc32c
+BM_HashLib_CRC32C_HW/256                            15.8 ns         15.5 ns     22432660 bytes_per_second=15.4179Gi/s hw_scalar_crc32c
+BM_HashLib_CRC32C_HW/1024                           55.0 ns         53.5 ns      6602020 bytes_per_second=17.8206Gi/s hw_scalar_crc32c
+BM_HashLib_CRC32C_HW/4096                            219 ns          215 ns      1611381 bytes_per_second=17.7727Gi/s hw_scalar_crc32c
+BM_HashLib_CRC32C_HW/65536                          3231 ns         3214 ns       101227 bytes_per_second=18.9877Gi/s hw_scalar_crc32c
+BM_HashLib_CRC32C_HW/1048576                       54322 ns        53500 ns         6531 bytes_per_second=18.2536Gi/s hw_scalar_crc32c
+BM_HashLib_XXH32/16                                 8.75 ns         8.45 ns     41716350 bytes_per_second=1.76368Gi/s scalar
+BM_HashLib_XXH32/64                                 17.0 ns         16.7 ns     21133634 bytes_per_second=3.57578Gi/s scalar
+BM_HashLib_XXH32/256                                51.4 ns         51.2 ns      6825070 bytes_per_second=4.65754Gi/s scalar
+BM_HashLib_XXH32/1024                                204 ns          201 ns      1762858 bytes_per_second=4.73737Gi/s scalar
+BM_HashLib_XXH32/4096                                854 ns          834 ns       429965 bytes_per_second=4.57446Gi/s scalar
+BM_HashLib_XXH32/65536                             14270 ns        13393 ns        27488 bytes_per_second=4.5574Gi/s scalar
+BM_HashLib_XXH32/1048576                          210932 ns       208463 ns         1676 bytes_per_second=4.68459Gi/s scalar
+BM_HashLib_XXH64/16                                 8.98 ns         8.95 ns     38746695 bytes_per_second=1.66532Gi/s scalar
+BM_HashLib_XXH64/64                                 16.4 ns         16.3 ns     21490663 bytes_per_second=3.65535Gi/s scalar
+BM_HashLib_XXH64/256                                33.6 ns         33.5 ns     10425521 bytes_per_second=7.10812Gi/s scalar
+BM_HashLib_XXH64/1024                                107 ns          107 ns      3295520 bytes_per_second=8.94892Gi/s scalar
+BM_HashLib_XXH64/4096                                411 ns          410 ns       863194 bytes_per_second=9.30719Gi/s scalar
+BM_HashLib_XXH64/65536                              6363 ns         6358 ns        54470 bytes_per_second=9.59955Gi/s scalar
+BM_HashLib_XXH64/1048576                          104039 ns       103976 ns         3336 bytes_per_second=9.39217Gi/s scalar
+BM_HashLib_XXH3_64_Scalar/16                        5.04 ns         5.04 ns     69388354 bytes_per_second=2.95704Gi/s XXH_SCALAR
+BM_HashLib_XXH3_64_Scalar/64                        10.2 ns         10.1 ns     34735406 bytes_per_second=5.87948Gi/s XXH_SCALAR
+BM_HashLib_XXH3_64_Scalar/256                       44.0 ns         43.8 ns      8104423 bytes_per_second=5.4409Gi/s XXH_SCALAR
+BM_HashLib_XXH3_64_Scalar/1024                       134 ns          133 ns      2663520 bytes_per_second=7.17296Gi/s XXH_SCALAR
+BM_HashLib_XXH3_64_Scalar/4096                       521 ns          520 ns       679991 bytes_per_second=7.33621Gi/s XXH_SCALAR
+BM_HashLib_XXH3_64_Scalar/65536                     8199 ns         8196 ns        42595 bytes_per_second=7.44681Gi/s XXH_SCALAR
+BM_HashLib_XXH3_64_Scalar/1048576                 132803 ns       132723 ns         2621 bytes_per_second=7.35792Gi/s XXH_SCALAR
+BM_HashLib_XXH3_64_SSE2/16                          5.05 ns         5.05 ns     68479792 bytes_per_second=2.95198Gi/s XXH_SSE2
+BM_HashLib_XXH3_64_SSE2/64                          10.4 ns         10.4 ns     33520582 bytes_per_second=5.71435Gi/s XXH_SSE2
+BM_HashLib_XXH3_64_SSE2/256                         26.9 ns         26.9 ns     13118875 bytes_per_second=8.87639Gi/s XXH_SSE2
+BM_HashLib_XXH3_64_SSE2/1024                        79.3 ns         77.6 ns      4482108 bytes_per_second=12.2913Gi/s XXH_SSE2
+BM_HashLib_XXH3_64_SSE2/4096                         291 ns          290 ns      1203153 bytes_per_second=13.1478Gi/s XXH_SSE2
+BM_HashLib_XXH3_64_SSE2/65536                       4539 ns         4537 ns        77608 bytes_per_second=13.4526Gi/s XXH_SSE2
+BM_HashLib_XXH3_64_SSE2/1048576                    73980 ns        73833 ns         4769 bytes_per_second=13.2267Gi/s XXH_SSE2
+BM_HashLib_XXH3_64_AVX2/16                          5.16 ns         5.12 ns     69717798 bytes_per_second=2.91244Gi/s XXH_AVX2
+BM_HashLib_XXH3_64_AVX2/64                          9.59 ns         9.41 ns     37325603 bytes_per_second=6.33541Gi/s XXH_AVX2
+BM_HashLib_XXH3_64_AVX2/256                         19.2 ns         19.1 ns     18291500 bytes_per_second=12.4932Gi/s XXH_AVX2
+BM_HashLib_XXH3_64_AVX2/1024                        45.3 ns         45.0 ns      7762435 bytes_per_second=21.2047Gi/s XXH_AVX2
+BM_HashLib_XXH3_64_AVX2/4096                         154 ns          151 ns      2347577 bytes_per_second=25.2375Gi/s XXH_AVX2
+BM_HashLib_XXH3_64_AVX2/65536                       2418 ns         2411 ns       144349 bytes_per_second=25.3197Gi/s XXH_AVX2
+BM_HashLib_XXH3_64_AVX2/1048576                    42279 ns        42022 ns         8430 bytes_per_second=23.2391Gi/s XXH_AVX2
+BM_HashLib_XXH3_128_Scalar/256                      49.5 ns         49.3 ns      7034893 bytes_per_second=4.83704Gi/s XXH_SCALAR
+BM_HashLib_XXH3_128_Scalar/4096                      554 ns          531 ns       673055 bytes_per_second=7.18773Gi/s XXH_SCALAR
+BM_HashLib_XXH3_128_Scalar/65536                    8334 ns         8238 ns        41917 bytes_per_second=7.40906Gi/s XXH_SCALAR
+BM_HashLib_XXH3_128_Scalar/1048576                132845 ns       132697 ns         2498 bytes_per_second=7.35936Gi/s XXH_SCALAR
+BM_HashLib_XXH3_128_AVX2/256                        29.4 ns         29.4 ns     11998495 bytes_per_second=8.11635Gi/s XXH_AVX2
+BM_HashLib_XXH3_128_AVX2/4096                        159 ns          158 ns      2203100 bytes_per_second=24.1085Gi/s XXH_AVX2
+BM_HashLib_XXH3_128_AVX2/65536                      2432 ns         2420 ns       143706 bytes_per_second=25.2243Gi/s XXH_AVX2
+BM_HashLib_XXH3_128_AVX2/1048576                   41184 ns        41090 ns         8687 bytes_per_second=23.7664Gi/s XXH_AVX2
+BM_HashLib_SipHash24_Scalar/16                      26.9 ns         26.9 ns     12924998 bytes_per_second=566.647Mi/s SipHash-2-4
+BM_HashLib_SipHash24_Scalar/64                      52.8 ns         52.8 ns      6580822 bytes_per_second=1.12978Gi/s SipHash-2-4
+BM_HashLib_SipHash24_Scalar/256                      158 ns          158 ns      2227107 bytes_per_second=1.50886Gi/s SipHash-2-4
+BM_HashLib_SipHash24_Scalar/1024                     581 ns          577 ns       608110 bytes_per_second=1.65268Gi/s SipHash-2-4
+BM_HashLib_SipHash24_Scalar/4096                    2254 ns         2253 ns       155621 bytes_per_second=1.69315Gi/s SipHash-2-4
+BM_HashLib_SipHash24_Scalar/65536                  35797 ns        35742 ns         9775 bytes_per_second=1.70767Gi/s SipHash-2-4
+BM_HashLib_SipHash24_Scalar/1048576               583801 ns       580325 ns          581 bytes_per_second=1.68279Gi/s SipHash-2-4
+BM_HashLib_HighwayHash64_Portable/16                 202 ns          201 ns      1746468 bytes_per_second=76.0108Mi/s Portable
+BM_HashLib_HighwayHash64_Portable/64                 227 ns          223 ns      1581170 bytes_per_second=273.201Mi/s Portable
+BM_HashLib_HighwayHash64_Portable/256                421 ns          419 ns       846798 bytes_per_second=582.201Mi/s Portable
+BM_HashLib_HighwayHash64_Portable/1024              1225 ns         1221 ns       286789 bytes_per_second=800.045Mi/s Portable
+BM_HashLib_HighwayHash64_Portable/4096              4467 ns         4381 ns        77857 bytes_per_second=891.729Mi/s Portable
+BM_HashLib_HighwayHash64_Portable/65536            67027 ns        66551 ns         5256 bytes_per_second=939.125Mi/s Portable
+BM_HashLib_HighwayHash64_Portable/1048576        1123779 ns      1083610 ns          325 bytes_per_second=922.841Mi/s Portable
+BM_HashLib_HighwayHash64_SSE41/16                   24.2 ns         23.8 ns     14794026 bytes_per_second=639.892Mi/s SSE4.1
+BM_HashLib_HighwayHash64_SSE41/64                   29.0 ns         28.2 ns     12769598 bytes_per_second=2.11467Gi/s SSE4.1
+BM_HashLib_HighwayHash64_SSE41/256                  59.7 ns         59.1 ns      5506799 bytes_per_second=4.03551Gi/s SSE4.1
+BM_HashLib_HighwayHash64_SSE41/1024                  179 ns          177 ns      1972594 bytes_per_second=5.37302Gi/s SSE4.1
+BM_HashLib_HighwayHash64_SSE41/4096                  678 ns          674 ns       515290 bytes_per_second=5.66148Gi/s SSE4.1
+BM_HashLib_HighwayHash64_SSE41/65536               10311 ns        10294 ns        34342 bytes_per_second=5.92946Gi/s SSE4.1
+BM_HashLib_HighwayHash64_SSE41/1048576            166636 ns       166543 ns         2112 bytes_per_second=5.86371Gi/s SSE4.1
+BM_HashLib_HighwayHash64_AVX2/16                    18.9 ns         18.7 ns     18749075 bytes_per_second=815.264Mi/s AVX2
+BM_HashLib_HighwayHash64_AVX2/64                    20.2 ns         20.2 ns     17612535 bytes_per_second=2.95746Gi/s AVX2
+BM_HashLib_HighwayHash64_AVX2/256                   41.3 ns         41.3 ns      8419721 bytes_per_second=5.77858Gi/s AVX2
+BM_HashLib_HighwayHash64_AVX2/1024                   127 ns          127 ns      2764081 bytes_per_second=7.4992Gi/s AVX2
+BM_HashLib_HighwayHash64_AVX2/4096                   463 ns          462 ns       760236 bytes_per_second=8.25023Gi/s AVX2
+BM_HashLib_HighwayHash64_AVX2/65536                 7477 ns         7304 ns        47849 bytes_per_second=8.35642Gi/s AVX2
+BM_HashLib_HighwayHash64_AVX2/1048576             121732 ns       121492 ns         2708 bytes_per_second=8.03806Gi/s AVX2
+BM_HashLib_HighwayHash256_Portable/256               593 ns          588 ns       603627 bytes_per_second=415.525Mi/s Portable
+BM_HashLib_HighwayHash256_Portable/4096             4802 ns         4668 ns        76338 bytes_per_second=836.872Mi/s Portable
+BM_HashLib_HighwayHash256_Portable/65536           71228 ns        70755 ns         4817 bytes_per_second=883.329Mi/s Portable
+BM_HashLib_HighwayHash256_Portable/1048576       1124082 ns      1119991 ns          308 bytes_per_second=892.864Mi/s Portable
+BM_HashLib_HighwayHash256_AVX2/256                  74.7 ns         74.6 ns      4697089 bytes_per_second=3.19438Gi/s AVX2
+BM_HashLib_HighwayHash256_AVX2/4096                  483 ns          483 ns       722707 bytes_per_second=7.90005Gi/s AVX2
+BM_HashLib_HighwayHash256_AVX2/65536                7108 ns         7092 ns        49499 bytes_per_second=8.60661Gi/s AVX2
+BM_HashLib_HighwayHash256_AVX2/1048576            114814 ns       114520 ns         3043 bytes_per_second=8.52744Gi/s AVX2
+BM_HashLib_HighwayHash64_Dispatch/64                21.9 ns         21.9 ns     15838031 bytes_per_second=2.72613Gi/s runtime_dispatch
+BM_HashLib_HighwayHash64_Dispatch/4096               462 ns          459 ns       765912 bytes_per_second=8.30728Gi/s runtime_dispatch
+BM_HashLib_HighwayHash64_Dispatch/65536             7197 ns         7159 ns        49363 bytes_per_second=8.52557Gi/s runtime_dispatch
+BM_HashLib_Arrow_ComputeStringHash/16               1.16 ns         1.16 ns    295191514 bytes_per_second=12.8084Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/64               9.04 ns         8.98 ns     39184868 bytes_per_second=6.63672Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/256              21.4 ns         21.3 ns     16379582 bytes_per_second=11.1858Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1024             50.3 ns         50.0 ns      6994631 bytes_per_second=19.0671Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/4096              166 ns          163 ns      2173073 bytes_per_second=23.4717Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/65536            2583 ns         2582 ns       136433 bytes_per_second=23.6419Gi/s arrow_util_hashing
+BM_HashLib_Arrow_ComputeStringHash/1048576         43336 ns        43310 ns         7924 bytes_per_second=22.5485Gi/s arrow_util_hashing
+BM_BatchFixed_Arrow_Hashing32_Scalar/8             43886 ns        43060 ns         8080 bytes_per_second=11.3394Gi/s items_per_second=1.52195G/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/16           469637 ns       456945 ns          800 bytes_per_second=2.13716Gi/s items_per_second=143.422M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/24           761932 ns       736519 ns          485 bytes_per_second=1.98888Gi/s items_per_second=88.9808M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/32           749788 ns       738244 ns          355 bytes_per_second=2.64564Gi/s items_per_second=88.7729M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_Scalar/64          1056744 ns      1051665 ns          342 bytes_per_second=3.71435Gi/s items_per_second=62.3164M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_SIMD/8               44709 ns        44627 ns         8090 bytes_per_second=10.9414Gi/s items_per_second=1.46852G/s AVX2
+BM_BatchFixed_Arrow_Hashing32_SIMD/16             173732 ns       173124 ns         2018 bytes_per_second=5.64082Gi/s items_per_second=378.549M/s AVX2
+BM_BatchFixed_Arrow_Hashing32_SIMD/24             258377 ns       258193 ns         1354 bytes_per_second=5.67345Gi/s items_per_second=253.826M/s AVX2
+BM_BatchFixed_Arrow_Hashing32_SIMD/32             263448 ns       263337 ns         1303 bytes_per_second=7.41684Gi/s items_per_second=248.868M/s AVX2
+BM_BatchFixed_Arrow_Hashing32_SIMD/64             459116 ns       451235 ns          778 bytes_per_second=8.65681Gi/s items_per_second=145.237M/s AVX2
+BM_BatchFixed_Arrow_Hashing64_Scalar/8             70157 ns        69881 ns         5038 bytes_per_second=6.98735Gi/s items_per_second=937.827M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/16           754969 ns       753992 ns          465 bytes_per_second=1.29519Gi/s items_per_second=86.9186M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/24           757073 ns       756748 ns          456 bytes_per_second=1.93571Gi/s items_per_second=86.6021M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/32           762048 ns       757187 ns          462 bytes_per_second=2.57945Gi/s items_per_second=86.552M/s scalar_only
+BM_BatchFixed_Arrow_Hashing64_Scalar/64          1057301 ns      1056112 ns          331 bytes_per_second=3.69871Gi/s items_per_second=62.0541M/s scalar_only
+BM_BatchFixed_XXH3_64_Scalar/8                    206728 ns       206488 ns         1692 bytes_per_second=2.36469Gi/s items_per_second=317.383M/s XXH_SCALAR
+BM_BatchFixed_XXH3_64_Scalar/16                   173612 ns       171954 ns         2051 bytes_per_second=5.67921Gi/s items_per_second=381.125M/s XXH_SCALAR
+BM_BatchFixed_XXH3_64_Scalar/24                   238844 ns       238325 ns         1467 bytes_per_second=6.14642Gi/s items_per_second=274.986M/s XXH_SCALAR
+BM_BatchFixed_XXH3_64_Scalar/32                   242260 ns       241153 ns         1459 bytes_per_second=8.09913Gi/s items_per_second=271.762M/s XXH_SCALAR
+BM_BatchFixed_XXH3_64_Scalar/64                   450957 ns       449295 ns          761 bytes_per_second=8.69418Gi/s items_per_second=145.864M/s XXH_SCALAR
+BM_BatchFixed_XXH3_64_AVX2/8                      338712 ns       337720 ns         1029 bytes_per_second=1.44582Gi/s items_per_second=194.054M/s XXH_AVX2
+BM_BatchFixed_XXH3_64_AVX2/16                     345021 ns       342942 ns         1038 bytes_per_second=2.84761Gi/s items_per_second=191.1M/s XXH_AVX2
+BM_BatchFixed_XXH3_64_AVX2/24                     446948 ns       443747 ns          786 bytes_per_second=3.30108Gi/s items_per_second=147.688M/s XXH_AVX2
+BM_BatchFixed_XXH3_64_AVX2/32                     449127 ns       446304 ns          795 bytes_per_second=4.37622Gi/s items_per_second=146.842M/s XXH_AVX2
+BM_BatchFixed_XXH3_64_AVX2/64                     645006 ns       639322 ns          551 bytes_per_second=6.10998Gi/s items_per_second=102.509M/s XXH_AVX2
+BM_BatchFixed_HighwayHash64_Portable/8          13910304 ns     13710401 ns           26 bytes_per_second=36.4687Mi/s items_per_second=4.78002M/s Portable
+BM_BatchFixed_HighwayHash64_Portable/16         13503747 ns     13336742 ns           26 bytes_per_second=74.9808Mi/s items_per_second=4.91394M/s Portable
+BM_BatchFixed_HighwayHash64_Portable/24         13480925 ns     13429622 ns           26 bytes_per_second=111.693Mi/s items_per_second=4.87996M/s Portable
+BM_BatchFixed_HighwayHash64_Portable/32         12641646 ns     12583753 ns           28 bytes_per_second=158.935Mi/s items_per_second=5.20799M/s Portable
+BM_BatchFixed_HighwayHash64_Portable/64         15285756 ns     15009090 ns           23 bytes_per_second=266.505Mi/s items_per_second=4.36642M/s Portable
+BM_BatchFixed_HighwayHash64_AVX2/8               1231111 ns      1228355 ns          286 bytes_per_second=407.048Mi/s items_per_second=53.3526M/s AVX2
+BM_BatchFixed_HighwayHash64_AVX2/16              1256440 ns      1252673 ns          280 bytes_per_second=798.293Mi/s items_per_second=52.3169M/s AVX2
+BM_BatchFixed_HighwayHash64_AVX2/24              1272155 ns      1269239 ns          276 bytes_per_second=1.15411Gi/s items_per_second=51.6341M/s AVX2
+BM_BatchFixed_HighwayHash64_AVX2/32              1069372 ns      1067597 ns          328 bytes_per_second=1.82946Gi/s items_per_second=61.3865M/s AVX2
+BM_BatchFixed_HighwayHash64_AVX2/64              1350068 ns      1346390 ns          253 bytes_per_second=2.90128Gi/s items_per_second=48.6753M/s AVX2
+BM_BatchVarLen_Arrow_Hashing32_Scalar/8/32       1424304 ns      1412144 ns          246 bytes_per_second=884.769Mi/s items_per_second=46.4089M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/32/96      2088214 ns      2084621 ns          169 bytes_per_second=1.87296Gi/s items_per_second=31.4379M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_Scalar/64/256     3639003 ns      3623690 ns           94 bytes_per_second=2.6935Gi/s items_per_second=18.0854M/s flags=0
+BM_BatchVarLen_Arrow_Hashing32_SIMD/8/32          702895 ns       693270 ns          499 bytes_per_second=1.75998Gi/s items_per_second=94.5317M/s AVX2
+BM_BatchVarLen_Arrow_Hashing32_SIMD/32/96        1112532 ns      1109220 ns          318 bytes_per_second=3.51996Gi/s items_per_second=59.083M/s AVX2
+BM_BatchVarLen_Arrow_Hashing32_SIMD/64/256       2369779 ns      2325183 ns          148 bytes_per_second=4.1977Gi/s items_per_second=28.1853M/s AVX2
+BM_BatchVarLen_Arrow_Hashing64_Scalar/8/32       1811230 ns      1809941 ns          193 bytes_per_second=690.31Mi/s items_per_second=36.2089M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/32/96      2414879 ns      2391194 ns          146 bytes_per_second=1.63283Gi/s items_per_second=27.4072M/s scalar_only
+BM_BatchVarLen_Arrow_Hashing64_Scalar/64/256     3475770 ns      3468435 ns           99 bytes_per_second=2.81407Gi/s items_per_second=18.895M/s scalar_only
+BM_BatchVarLen_Arrow_ComputeStringHash/8/32       718538 ns       718053 ns          488 bytes_per_second=1.69923Gi/s items_per_second=91.269M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/32/96     1107461 ns      1104916 ns          316 bytes_per_second=3.53368Gi/s items_per_second=59.3131M/s arrow_util
+BM_BatchVarLen_Arrow_ComputeStringHash/64/256    2361821 ns      2360589 ns          137 bytes_per_second=4.13474Gi/s items_per_second=27.7626M/s arrow_util
+BM_BatchVarLen_XXH3_64_Scalar/8/32                609239 ns       608062 ns          566 bytes_per_second=2.0066Gi/s items_per_second=107.779M/s XXH_SCALAR
+BM_BatchVarLen_XXH3_64_Scalar/32/96              1048172 ns      1047349 ns          333 bytes_per_second=3.7279Gi/s items_per_second=62.5732M/s XXH_SCALAR
+BM_BatchVarLen_XXH3_64_Scalar/64/256             2314039 ns      2302396 ns          151 bytes_per_second=4.23924Gi/s items_per_second=28.4643M/s XXH_SCALAR
+BM_BatchVarLen_XXH3_64_AVX2/8/32                  656459 ns       655910 ns          533 bytes_per_second=1.86022Gi/s items_per_second=99.9161M/s XXH_AVX2
+BM_BatchVarLen_XXH3_64_AVX2/32/96                1038004 ns      1036543 ns          333 bytes_per_second=3.76677Gi/s items_per_second=63.2255M/s XXH_AVX2
+BM_BatchVarLen_XXH3_64_AVX2/64/256               2207680 ns      2184656 ns          162 bytes_per_second=4.46771Gi/s items_per_second=29.9983M/s XXH_AVX2
+BM_BatchVarLen_HighwayHash64_Portable/8/32      14041920 ns     13998398 ns           25 bytes_per_second=89.2546Mi/s items_per_second=4.68168M/s Portable
+BM_BatchVarLen_HighwayHash64_Portable/32/96     18713129 ns     18701841 ns           18 bytes_per_second=213.782Mi/s items_per_second=3.50425M/s Portable
+BM_BatchVarLen_HighwayHash64_Portable/64/256    26120330 ns     26070447 ns           13 bytes_per_second=383.371Mi/s items_per_second=2.5138M/s Portable
+BM_BatchVarLen_HighwayHash64_AVX2/8/32           1550589 ns      1549000 ns          226 bytes_per_second=806.598Mi/s items_per_second=42.3086M/s AVX2
+BM_BatchVarLen_HighwayHash64_AVX2/32/96          2057259 ns      2055057 ns          170 bytes_per_second=1.89991Gi/s items_per_second=31.8901M/s AVX2
+BM_BatchVarLen_HighwayHash64_AVX2/64/256         2912770 ns      2910165 ns          114 bytes_per_second=3.3539Gi/s items_per_second=22.5197M/s AVX2

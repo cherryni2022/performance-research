@@ -1,0 +1,12 @@
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+---------------------------------------------------------------------------------------------------
+Benchmark                                         Time             CPU   Iterations UserCounters...
+---------------------------------------------------------------------------------------------------
+BM_BatchFixed_Arrow_Hashing32_Scalar/512    8634739 ns      8215404 ns           42 bytes_per_second=3.80383Gi/s items_per_second=7.97721M/s flags=0
+BM_BatchFixed_Arrow_Hashing32_SIMD/512      6605539 ns      6459001 ns           54 bytes_per_second=4.83821Gi/s items_per_second=10.1465M/s AVX2
+BM_BatchFixed_Arrow_Hashing64_Scalar/512    6014066 ns      5941697 ns           59 bytes_per_second=5.25944Gi/s items_per_second=11.0298M/s scalar_only
+BM_BatchFixed_XXH3_64_Scalar/512            5964389 ns      5952182 ns           60 bytes_per_second=5.25018Gi/s items_per_second=11.0104M/s XXH_SCALAR
+BM_BatchFixed_XXH3_64_AVX2/512              3791383 ns      3787832 ns           89 bytes_per_second=8.2501Gi/s items_per_second=17.3017M/s XXH_AVX2
+BM_BatchFixed_HighwayHash64_Portable/512   45290868 ns     45253435 ns            8 bytes_per_second=707.129Mi/s items_per_second=1.4482M/s Portable
+BM_BatchFixed_HighwayHash64_AVX2/512        6285684 ns      6246264 ns           56 bytes_per_second=5.00299Gi/s items_per_second=10.492M/s AVX2

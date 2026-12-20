@@ -1,0 +1,22 @@
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2 PCLMUL]
+ARROW_USER_SIMD_LEVEL=NONE
+-----------------------------------------------------------------------------------------------
+Benchmark                                     Time             CPU   Iterations UserCounters...
+-----------------------------------------------------------------------------------------------
+BM_CSV_Arrow_BlockParser/262144/0/0      686607 ns       683387 ns          486 bytes_per_second=365.857Mi/s numeric
+BM_CSV_Arrow_BlockParser/262144/0/1      641069 ns       640520 ns          492 bytes_per_second=390.342Mi/s numeric_nul_fallback
+BM_CSV_Arrow_BlockParser/262144/1/0      546804 ns       537169 ns          651 bytes_per_second=465.532Mi/s quoted
+BM_CSV_Arrow_BlockParser/262144/1/1      536132 ns       532717 ns          620 bytes_per_second=469.423Mi/s quoted_nul_fallback
+BM_CSV_Arrow_BlockParser/2097152/0/0    5378264 ns      5318158 ns           67 bytes_per_second=376.075Mi/s numeric
+BM_CSV_Arrow_BlockParser/2097152/1/0    3792999 ns      3736596 ns           95 bytes_per_second=535.262Mi/s quoted
+BM_CSV_Arrow_TableReader/262144/0       1740058 ns      1571151 ns          221 bytes_per_second=159.133Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/262144/1       1168288 ns      1023939 ns          322 bytes_per_second=244.223Mi/s quoted_typed
+BM_CSV_Arrow_TableReader/2097152/0     12245578 ns     12011507 ns           30 bytes_per_second=166.509Mi/s numeric_typed
+BM_CSV_Arrow_TableReader/2097152/1      7120946 ns      6919295 ns           52 bytes_per_second=289.055Mi/s quoted_typed
+BM_UTF8_Validate_Arrow/4096/0               425 ns          419 ns       832783 bytes_per_second=9.09619Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/65536/0             6607 ns         6581 ns        54300 bytes_per_second=9.27482Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/1048576/0         107092 ns       106904 ns         3269 bytes_per_second=9.13496Gi/s arrow/ascii
+BM_UTF8_Validate_Arrow/4096/1              3217 ns         3204 ns       111561 bytes_per_second=1.19053Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/65536/1            51141 ns        50953 ns         6873 bytes_per_second=1.19788Gi/s arrow/multilingual
+BM_UTF8_Validate_Arrow/1048576/1         834900 ns       833756 ns          425 bytes_per_second=1.17128Gi/s arrow/multilingual

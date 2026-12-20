@@ -1,0 +1,325 @@
+================ bench_compute ================
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2]
+-----------------------------------------------------------------------------------------
+Benchmark                               Time             CPU   Iterations UserCounters...
+-----------------------------------------------------------------------------------------
+BM_SumI64_Scalar/4096                2071 ns         2060 ns       170853 bytes_per_second=14.8163Gi/s
+BM_SumI64_Scalar/65536              32985 ns        32936 ns        10629 bytes_per_second=14.825Gi/s
+BM_SumI64_Scalar/1048576           597025 ns       594667 ns          588 bytes_per_second=13.1376Gi/s
+BM_SumI64_SIMD/4096                   412 ns          411 ns       860385 bytes_per_second=74.2101Gi/s
+BM_SumI64_SIMD/65536                 7039 ns         7008 ns        50465 bytes_per_second=69.6738Gi/s
+BM_SumI64_SIMD/1048576             384399 ns       382751 ns          925 bytes_per_second=20.4115Gi/s
+BM_DotF32_Scalar/4096                6392 ns         6385 ns        55171 bytes_per_second=4.77933Gi/s
+BM_DotF32_Scalar/65536             102078 ns       101954 ns         3439 bytes_per_second=4.78925Gi/s
+BM_DotF32_Scalar/1048576          1711960 ns      1681037 ns          208 bytes_per_second=4.64743Gi/s
+BM_DotF32_SIMD/4096                   320 ns          315 ns      1120018 bytes_per_second=96.8862Gi/s
+BM_DotF32_SIMD/65536                 7487 ns         7470 ns        44188 bytes_per_second=65.3629Gi/s
+BM_DotF32_SIMD/1048576             381650 ns       370059 ns          936 bytes_per_second=21.1115Gi/s
+BM_MinMaxI32_Scalar/4096             3329 ns         3250 ns       108405 bytes_per_second=4.69464Gi/s
+BM_MinMaxI32_Scalar/65536           52643 ns        51664 ns         6715 bytes_per_second=4.72552Gi/s
+BM_MinMaxI32_Scalar/1048576        839800 ns       839178 ns          411 bytes_per_second=4.65485Gi/s
+BM_MinMaxI32_SIMD/4096                429 ns          428 ns       834334 bytes_per_second=35.6324Gi/s
+BM_MinMaxI32_SIMD/65536             11097 ns        11090 ns        31529 bytes_per_second=22.0151Gi/s
+BM_MinMaxI32_SIMD/1048576          231433 ns       221623 ns         1620 bytes_per_second=17.6257Gi/s
+BM_SaxpyF32_Scalar/4096              3406 ns         3297 ns       105548 bytes_per_second=13.8848Gi/s
+BM_SaxpyF32_Scalar/65536            57945 ns        57582 ns         5793 bytes_per_second=12.7196Gi/s
+BM_SaxpyF32_Scalar/1048576        1062519 ns      1048116 ns          335 bytes_per_second=11.1808Gi/s
+BM_SaxpyF32_SIMD/4096                 457 ns          428 ns       852222 bytes_per_second=106.957Gi/s
+BM_SaxpyF32_SIMD/65536               9858 ns         9810 ns        34976 bytes_per_second=74.6643Gi/s
+BM_SaxpyF32_SIMD/1048576           367585 ns       367119 ns          924 bytes_per_second=31.9208Gi/s
+BM_CmpGtI32_Scalar/4096              2450 ns         2449 ns       144647 bytes_per_second=7.78811Gi/s
+BM_CmpGtI32_Scalar/65536            39147 ns        39118 ns         9018 bytes_per_second=7.80141Gi/s
+BM_CmpGtI32_Scalar/1048576         667034 ns       663714 ns          536 bytes_per_second=7.3568Gi/s
+BM_CmpGtI32_SIMD/4096                 243 ns          243 ns      1433151 bytes_per_second=78.4835Gi/s
+BM_CmpGtI32_SIMD/65536               6245 ns         6242 ns        55280 bytes_per_second=48.8941Gi/s
+BM_CmpGtI32_SIMD/1048576           228296 ns       226623 ns         1499 bytes_per_second=21.5459Gi/s
+BM_PrefixSumI32_Scalar/4096          2317 ns         2285 ns       155772 bytes_per_second=13.3556Gi/s
+BM_PrefixSumI32_Scalar/65536        40126 ns        39117 ns         8878 bytes_per_second=12.4826Gi/s
+BM_PrefixSumI32_Scalar/1048576     717792 ns       707778 ns          451 bytes_per_second=11.0381Gi/s
+BM_PrefixSumI32_SIMD/4096            1979 ns         1973 ns       175565 bytes_per_second=15.4689Gi/s
+BM_PrefixSumI32_SIMD/65536          33770 ns        33493 ns        10325 bytes_per_second=14.5786Gi/s
+BM_PrefixSumI32_SIMD/1048576       592335 ns       590464 ns          564 bytes_per_second=13.2311Gi/s
+================ bench_memory ================
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2]
+----------------------------------------------------------------------------------------------
+Benchmark                                    Time             CPU   Iterations UserCounters...
+----------------------------------------------------------------------------------------------
+BM_Memcpy_Scalar/256                      35.8 ns         35.5 ns      9807931 bytes_per_second=6.7139Gi/s
+BM_Memcpy_Scalar/16384                    1624 ns         1623 ns       218423 bytes_per_second=9.40155Gi/s
+BM_Memcpy_Scalar/1048576                110430 ns       108198 ns         3075 bytes_per_second=9.02568Gi/s
+BM_Memcpy_SIMD/256                        5.40 ns         5.26 ns     67496188 bytes_per_second=45.3674Gi/s
+BM_Memcpy_SIMD/16384                       327 ns          318 ns      1119352 bytes_per_second=48.0431Gi/s
+BM_Memcpy_SIMD/1048576                   79441 ns        79167 ns         3903 bytes_per_second=12.3355Gi/s
+BM_Memcpy_Libc/256                        5.90 ns         5.80 ns     61130396 bytes_per_second=41.0873Gi/s
+BM_Memcpy_Libc/16384                       179 ns          179 ns      1844953 bytes_per_second=85.4587Gi/s
+BM_Memcpy_Libc/1048576                   58919 ns        58541 ns         5423 bytes_per_second=16.6818Gi/s
+BM_Memset_Scalar/256                      37.6 ns         37.1 ns      9457395 bytes_per_second=6.43234Gi/s
+BM_Memset_Scalar/16384                    1616 ns         1615 ns       216613 bytes_per_second=9.44794Gi/s
+BM_Memset_Scalar/1048576                104724 ns       103879 ns         3350 bytes_per_second=9.40094Gi/s
+BM_Memset_SIMD/256                        4.47 ns         4.47 ns     78321401 bytes_per_second=53.3314Gi/s
+BM_Memset_SIMD/16384                       202 ns          202 ns      1738905 bytes_per_second=75.7142Gi/s
+BM_Memset_SIMD/1048576                   33432 ns        33128 ns        11081 bytes_per_second=29.4786Gi/s
+BM_Memset_Libc/256                        4.81 ns         4.75 ns     74260973 bytes_per_second=50.1847Gi/s
+BM_Memset_Libc/16384                       115 ns          114 ns      3022286 bytes_per_second=133.647Gi/s
+BM_Memset_Libc/1048576                   42137 ns        41937 ns         8057 bytes_per_second=23.2866Gi/s
+BM_Memcmp_Scalar/256                       144 ns          143 ns      2454265 bytes_per_second=3.34226Gi/s
+BM_Memcmp_Scalar/16384                    8214 ns         8127 ns        43064 bytes_per_second=3.75509Gi/s
+BM_Memcmp_Scalar/262144                 131572 ns       130182 ns         2647 bytes_per_second=3.75076Gi/s
+BM_Memcmp_SIMD/256                        8.57 ns         8.56 ns     40468868 bytes_per_second=55.6975Gi/s
+BM_Memcmp_SIMD/16384                       410 ns          410 ns       855736 bytes_per_second=74.5096Gi/s
+BM_Memcmp_SIMD/262144                     7584 ns         7575 ns        47790 bytes_per_second=64.4587Gi/s
+BM_Memcmp_Libc/256                        7.48 ns         7.44 ns     47468791 bytes_per_second=64.1291Gi/s
+BM_Memcmp_Libc/16384                       221 ns          220 ns      1561420 bytes_per_second=138.69Gi/s
+BM_Memcmp_Libc/262144                     7965 ns         7936 ns        44219 bytes_per_second=61.5252Gi/s
+BM_Memchr_Scalar/256                       214 ns          214 ns      1641048 bytes_per_second=1.11605Gi/s
+BM_Memchr_Scalar/16384                   12774 ns        12767 ns        27274 bytes_per_second=1.19513Gi/s
+BM_Memchr_Scalar/262144                 204806 ns       204758 ns         1661 bytes_per_second=1.19234Gi/s
+BM_Memchr_SIMD/256                        8.74 ns         8.74 ns     40327151 bytes_per_second=27.2819Gi/s
+BM_Memchr_SIMD/16384                       422 ns          422 ns       813636 bytes_per_second=36.1956Gi/s
+BM_Memchr_SIMD/262144                     6538 ns         6533 ns        53315 bytes_per_second=37.3729Gi/s
+BM_Memchr_Libc/256                        8.61 ns         8.60 ns     40163036 bytes_per_second=27.7089Gi/s
+BM_Memchr_Libc/16384                       167 ns          167 ns      2085224 bytes_per_second=91.5994Gi/s
+BM_Memchr_Libc/262144                     3836 ns         3835 ns        87152 bytes_per_second=63.6605Gi/s
+BM_BitmapAndPopcount_Scalar/4096          3755 ns         3753 ns        92695 bytes_per_second=3.04914Gi/s
+BM_BitmapAndPopcount_Scalar/65536        61145 ns        61128 ns         5797 bytes_per_second=2.99544Gi/s
+BM_BitmapAndPopcount_Scalar/1048576     990251 ns       989137 ns          354 bytes_per_second=2.96186Gi/s
+BM_BitmapAndPopcount_SIMD/4096             211 ns          210 ns      1690536 bytes_per_second=54.3746Gi/s
+BM_BitmapAndPopcount_SIMD/65536           3894 ns         3890 ns        87013 bytes_per_second=47.0767Gi/s
+BM_BitmapAndPopcount_SIMD/1048576       129773 ns       129699 ns         2616 bytes_per_second=22.5884Gi/s
+================ bench_string ================
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2]
+-----------------------------------------------------------------------------------------
+Benchmark                               Time             CPU   Iterations UserCounters...
+-----------------------------------------------------------------------------------------
+BM_Strlen_Scalar/64                  30.9 ns         30.9 ns     11320801 bytes_per_second=1.92839Gi/s
+BM_Strlen_Scalar/1024                 523 ns          522 ns       671056 bytes_per_second=1.82536Gi/s
+BM_Strlen_Scalar/65536              32933 ns        32917 ns        10606 bytes_per_second=1.85419Gi/s
+BM_Strlen_SIMD/64                    3.52 ns         3.50 ns     99230839 bytes_per_second=17.0256Gi/s
+BM_Strlen_SIMD/1024                  17.5 ns         17.5 ns     20262706 bytes_per_second=54.6284Gi/s
+BM_Strlen_SIMD/65536                 1205 ns         1203 ns       299769 bytes_per_second=50.7454Gi/s
+BM_Strlen_Libc/64                    3.85 ns         3.85 ns     90968634 bytes_per_second=15.471Gi/s
+BM_Strlen_Libc/1024                  13.7 ns         13.7 ns     25540870 bytes_per_second=69.789Gi/s
+BM_Strlen_Libc/65536                  847 ns          838 ns       421961 bytes_per_second=72.8404Gi/s
+BM_ToLowerAscii_Scalar/1024          1209 ns         1208 ns       289045 bytes_per_second=808.446Mi/s
+BM_ToLowerAscii_Scalar/65536        76465 ns        76443 ns         4517 bytes_per_second=817.607Mi/s
+BM_ToLowerAscii_Scalar/1048576    1248511 ns      1248425 ns          281 bytes_per_second=801.009Mi/s
+BM_ToLowerAscii_SIMD/1024            45.0 ns         44.9 ns      7722938 bytes_per_second=21.2182Gi/s
+BM_ToLowerAscii_SIMD/65536           2871 ns         2870 ns       123731 bytes_per_second=21.2644Gi/s
+BM_ToLowerAscii_SIMD/1048576        78060 ns        78016 ns         4109 bytes_per_second=12.5174Gi/s
+BM_IsAscii_Scalar/1024                518 ns          517 ns       680790 bytes_per_second=1.84314Gi/s
+BM_IsAscii_Scalar/65536             32493 ns        32477 ns        10852 bytes_per_second=1.87936Gi/s
+BM_IsAscii_Scalar/1048576          532480 ns       532138 ns          667 bytes_per_second=1.83517Gi/s
+BM_IsAscii_SIMD/1024                 19.4 ns         19.4 ns     18048544 bytes_per_second=49.1577Gi/s
+BM_IsAscii_SIMD/65536                 848 ns          848 ns       417993 bytes_per_second=71.9799Gi/s
+BM_IsAscii_SIMD/1048576             21220 ns        21209 ns        15704 bytes_per_second=46.0446Gi/s
+BM_CountChar_Scalar/4096             4868 ns         4840 ns        70185 bytes_per_second=807.13Mi/s
+BM_CountChar_Scalar/65536           77478 ns        77450 ns         4547 bytes_per_second=806.968Mi/s
+BM_CountChar_Scalar/1048576       1253490 ns      1252981 ns          280 bytes_per_second=798.097Mi/s
+BM_CountChar_SIMD/4096               90.5 ns         90.4 ns      3924716 bytes_per_second=42.1887Gi/s
+BM_CountChar_SIMD/65536              1647 ns         1645 ns       212097 bytes_per_second=37.0942Gi/s
+BM_CountChar_SIMD/1048576           31338 ns        31293 ns        10887 bytes_per_second=31.2069Gi/s
+BM_SubstrFind_Scalar/1024             774 ns          773 ns       453650 bytes_per_second=1.23417Gi/s
+BM_SubstrFind_Scalar/65536          43641 ns        43621 ns         8071 bytes_per_second=1.39921Gi/s
+BM_SubstrFind_Scalar/1048576       704495 ns       702199 ns          497 bytes_per_second=1.39072Gi/s
+BM_SubstrFind_SIMD/1024              47.5 ns         47.2 ns      7444126 bytes_per_second=20.2079Gi/s
+BM_SubstrFind_SIMD/65536             3220 ns         3216 ns       110657 bytes_per_second=18.9767Gi/s
+BM_SubstrFind_SIMD/1048576          53631 ns        53577 ns         6502 bytes_per_second=18.2274Gi/s
+BM_HexEncode_Scalar/1024             1212 ns         1211 ns       290692 bytes_per_second=806.408Mi/s
+BM_HexEncode_Scalar/65536           76892 ns        76762 ns         4574 bytes_per_second=814.207Mi/s
+BM_HexEncode_SIMD/1024                101 ns          101 ns      3327791 bytes_per_second=9.41911Gi/s
+BM_HexEncode_SIMD/65536              6382 ns         6377 ns        54853 bytes_per_second=9.57154Gi/s
+================ bench_hash ================
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2]
+-----------------------------------------------------------------------------------------------
+Benchmark                                     Time             CPU   Iterations UserCounters...
+-----------------------------------------------------------------------------------------------
+BM_BatchHashU64_MurmurScalar/4096          7583 ns         7578 ns        45730 bytes_per_second=4.0269Gi/s items_per_second=540.482M/s
+BM_BatchHashU64_MurmurScalar/65536       126931 ns       126815 ns         2741 bytes_per_second=3.85033Gi/s items_per_second=516.783M/s
+BM_BatchHashU64_MurmurScalar/1048576    2216616 ns      2213300 ns          158 bytes_per_second=3.5298Gi/s items_per_second=473.761M/s
+BM_BatchHashU64_CRC32HW/4096               3919 ns         3916 ns        89602 bytes_per_second=7.79256Gi/s items_per_second=1.0459G/s
+BM_BatchHashU64_CRC32HW/65536             65318 ns        65262 ns         5380 bytes_per_second=7.4819Gi/s items_per_second=1.0042G/s
+BM_BatchHashU64_CRC32HW/1048576         1438239 ns      1437128 ns          221 bytes_per_second=5.43619Gi/s items_per_second=729.633M/s
+BM_BatchHashU64_SIMD/4096                  3322 ns         3320 ns       105405 bytes_per_second=9.19174Gi/s items_per_second=1.23369G/s
+BM_BatchHashU64_SIMD/65536                58103 ns        58056 ns         6045 bytes_per_second=8.41047Gi/s items_per_second=1.12883G/s
+BM_BatchHashU64_SIMD/1048576            1217880 ns      1217153 ns          291 bytes_per_second=6.41867Gi/s items_per_second=861.499M/s
+BM_BatchHashU32_Scalar/4096                7557 ns         7462 ns        46762 bytes_per_second=2.04499Gi/s items_per_second=548.948M/s
+BM_BatchHashU32_Scalar/65536             121483 ns       121333 ns         2887 bytes_per_second=2.01215Gi/s items_per_second=540.133M/s
+BM_BatchHashU32_Scalar/1048576          1971258 ns      1969436 ns          180 bytes_per_second=1.98344Gi/s items_per_second=532.425M/s
+BM_BatchHashU32_SIMD/4096                  1248 ns         1248 ns       281304 bytes_per_second=12.2312Gi/s items_per_second=3.28329G/s
+BM_BatchHashU32_SIMD/65536                24736 ns        24713 ns        14271 bytes_per_second=9.87913Gi/s items_per_second=2.65191G/s
+BM_BatchHashU32_SIMD/1048576             513770 ns       513313 ns          700 bytes_per_second=7.60989Gi/s items_per_second=2.04276G/s
+BM_HashBytes_Scalar/256                    61.1 ns         61.0 ns      5731705 bytes_per_second=3.90693Gi/s
+BM_HashBytes_Scalar/4096                   1181 ns         1181 ns       295646 bytes_per_second=3.22994Gi/s
+BM_HashBytes_Scalar/65536                 19226 ns        19205 ns        18293 bytes_per_second=3.17802Gi/s
+BM_HashBytes_CRC32HW/256                   13.6 ns         13.6 ns     25906291 bytes_per_second=17.5132Gi/s
+BM_HashBytes_CRC32HW/4096                   203 ns          203 ns      1711212 bytes_per_second=18.7942Gi/s
+BM_HashBytes_CRC32HW/65536                 3184 ns         3183 ns       109697 bytes_per_second=19.1761Gi/s
+BM_HashBytes_SIMDStripe/256                22.3 ns         22.3 ns     15452847 bytes_per_second=10.6865Gi/s
+BM_HashBytes_SIMDStripe/4096                155 ns          155 ns      2242342 bytes_per_second=24.6385Gi/s
+BM_HashBytes_SIMDStripe/65536              2637 ns         2629 ns       136066 bytes_per_second=23.2157Gi/s
+BM_HashBytes_XXH3/256                      32.6 ns         32.6 ns     10478815 bytes_per_second=7.31738Gi/s
+BM_HashBytes_XXH3/4096                      518 ns          516 ns       681254 bytes_per_second=7.39937Gi/s
+BM_HashBytes_XXH3/65536                    8861 ns         8854 ns        39475 bytes_per_second=6.89381Gi/s
+BM_BlockedBloom_Scalar/100000/1         4421920 ns      4392151 ns           81 items_per_second=59.6847M/s
+BM_BlockedBloom_Scalar/100000/50        3227416 ns      3218173 ns          110 items_per_second=81.4574M/s
+BM_BlockedBloom_Scalar/100000/100       2002948 ns      1971826 ns          181 items_per_second=132.945M/s
+BM_BlockedBloom_SIMD/100000/1            772567 ns       764589 ns          460 items_per_second=342.856M/s
+BM_BlockedBloom_SIMD/100000/50           757025 ns       755300 ns          464 items_per_second=347.073M/s
+BM_BlockedBloom_SIMD/100000/100          760607 ns       759121 ns          462 items_per_second=345.326M/s
+================ bench_filter_encoding ================
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2]
+-------------------------------------------------------------------------------------------------
+Benchmark                                       Time             CPU   Iterations UserCounters...
+-------------------------------------------------------------------------------------------------
+BM_FilterI32_Scalar/1                      397578 ns       397036 ns          871 items_per_second=660.252M/s
+BM_FilterI32_Scalar/10                     623151 ns       613302 ns          564 items_per_second=427.431M/s
+BM_FilterI32_Scalar/50                    1508416 ns      1492142 ns          236 items_per_second=175.683M/s
+BM_FilterI32_Scalar/90                     499803 ns       499347 ns          700 items_per_second=524.974M/s
+BM_FilterI32_Scalar/99                     239671 ns       238510 ns         1470 items_per_second=1.09909G/s
+BM_FilterI32_SIMD/1                         69575 ns        69541 ns         5066 items_per_second=3.76965G/s
+BM_FilterI32_SIMD/10                       241063 ns       240883 ns         1439 items_per_second=1.08826G/s
+BM_FilterI32_SIMD/50                       108370 ns       108289 ns         3226 items_per_second=2.42078G/s
+BM_FilterI32_SIMD/90                       254361 ns       253890 ns         1403 items_per_second=1.03251G/s
+BM_FilterI32_SIMD/99                       103471 ns       103395 ns         3432 items_per_second=2.53535G/s
+BM_SelectionVector_Scalar/1                393876 ns       393719 ns          888 items_per_second=665.816M/s
+BM_SelectionVector_Scalar/10               598442 ns       598086 ns          586 items_per_second=438.305M/s
+BM_SelectionVector_Scalar/50              1450567 ns      1448874 ns          241 items_per_second=180.929M/s
+BM_SelectionVector_Scalar/90               525727 ns       517306 ns          697 items_per_second=506.749M/s
+BM_SelectionVector_SIMD/1                   62507 ns        59589 ns         5909 items_per_second=4.39919G/s
+BM_SelectionVector_SIMD/10                 193275 ns       188747 ns         1866 items_per_second=1.38887G/s
+BM_SelectionVector_SIMD/50                  76175 ns        74364 ns         4834 items_per_second=3.52513G/s
+BM_SelectionVector_SIMD/90                  73844 ns        73110 ns         4766 items_per_second=3.58561G/s
+BM_BitUnpack_Scalar/4                      874609 ns       858383 ns          413 items_per_second=305.393M/s
+BM_BitUnpack_Scalar/8                      889009 ns       863466 ns          404 items_per_second=303.595M/s
+BM_BitUnpack_Scalar/12                     870070 ns       856567 ns          404 items_per_second=306.04M/s
+BM_BitUnpack_Scalar/16                     879399 ns       859207 ns          414 items_per_second=305.1M/s
+BM_BitUnpack_SIMD/4                         45042 ns        44679 ns         7854 items_per_second=5.86731G/s
+BM_BitUnpack_SIMD/8                         50620 ns        49997 ns         6774 items_per_second=5.24315G/s
+BM_BitUnpack_SIMD/12                        69057 ns        66994 ns         5241 items_per_second=3.91293G/s
+BM_BitUnpack_SIMD/16                        59413 ns        59088 ns         5445 items_per_second=4.43652G/s
+BM_ByteStreamSplitDecode_Scalar/4096         6460 ns         6425 ns        53140 bytes_per_second=2.375Gi/s
+BM_ByteStreamSplitDecode_Scalar/65536      113873 ns       113783 ns         3082 bytes_per_second=2.14567Gi/s
+BM_ByteStreamSplitDecode_Scalar/262144     471322 ns       470865 ns          738 bytes_per_second=2.07398Gi/s
+BM_ByteStreamSplitDecode_SIMD/4096            614 ns          613 ns       571682 bytes_per_second=24.8796Gi/s
+BM_ByteStreamSplitDecode_SIMD/65536         10043 ns        10034 ns        34971 bytes_per_second=24.3308Gi/s
+BM_ByteStreamSplitDecode_SIMD/262144        83500 ns        82971 ns         3994 bytes_per_second=11.7699Gi/s
+BM_DeltaDecode_Scalar/4096                   3099 ns         3093 ns       112836 bytes_per_second=4.93364Gi/s
+BM_DeltaDecode_Scalar/65536                 53372 ns        53334 ns         6573 bytes_per_second=4.57757Gi/s
+BM_DeltaDecode_Scalar/262144               256145 ns       255980 ns         1349 bytes_per_second=3.815Gi/s
+BM_DeltaDecode_SIMD/4096                     2223 ns         2220 ns       158026 bytes_per_second=6.87193Gi/s
+BM_DeltaDecode_SIMD/65536                   40134 ns        40098 ns         8369 bytes_per_second=6.08862Gi/s
+BM_DeltaDecode_SIMD/262144                 205231 ns       205131 ns         1713 bytes_per_second=4.76068Gi/s
+================ bench_hash_aggregate ================
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2]
+----------------------------------------------------------------------------------------------
+Benchmark                                    Time             CPU   Iterations UserCounters...
+----------------------------------------------------------------------------------------------
+BM_HashAgg_ScalarStdMap/1000/0            16.5 ms         16.5 ms           21 items_per_second=60.5957M/s
+BM_HashAgg_ScalarStdMap/1000/1            17.0 ms         17.0 ms           21 items_per_second=58.9882M/s
+BM_HashAgg_ScalarStdMap/50000/1           51.0 ms         50.9 ms            6 items_per_second=19.6428M/s
+BM_HashAgg_ScalarStdMap/300000/1           429 ms          428 ms            1 items_per_second=2.33743M/s
+BM_HashAgg_ClickHouseStyle/1000/0         3.33 ms         3.33 ms          102 items_per_second=300.699M/s
+BM_HashAgg_ClickHouseStyle/1000/1         16.0 ms         16.0 ms           22 items_per_second=62.5978M/s
+BM_HashAgg_ClickHouseStyle/50000/1        27.3 ms         27.3 ms           13 items_per_second=36.6755M/s
+BM_HashAgg_ClickHouseStyle/300000/1       78.3 ms         78.3 ms            4 items_per_second=12.7749M/s
+BM_HashAgg_DorisSwissStyle/1000/0         8.99 ms         8.98 ms           38 items_per_second=111.364M/s
+BM_HashAgg_DorisSwissStyle/1000/1         9.07 ms         9.06 ms           38 items_per_second=110.432M/s
+BM_HashAgg_DorisSwissStyle/50000/1        27.6 ms         27.6 ms           12 items_per_second=36.2575M/s
+BM_HashAgg_DorisSwissStyle/300000/1       70.5 ms         70.5 ms            5 items_per_second=14.1887M/s
+BM_ConditionalSum_Scalar/10            2419128 ns      2415442 ns          145 items_per_second=434.113M/s
+BM_ConditionalSum_Scalar/50            5952005 ns      5938012 ns           59 items_per_second=176.587M/s
+BM_ConditionalSum_Scalar/90            2109687 ns      2099499 ns          168 items_per_second=499.441M/s
+BM_ConditionalSum_SIMD/10               243923 ns       243000 ns         1476 items_per_second=4.31513G/s
+BM_ConditionalSum_SIMD/50               247365 ns       247164 ns         1353 items_per_second=4.24243G/s
+BM_ConditionalSum_SIMD/90               238757 ns       238029 ns         1326 items_per_second=4.40524G/s
+================ bench_hash_join ================
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2]
+--------------------------------------------------------------------------------------------------
+Benchmark                                        Time             CPU   Iterations UserCounters...
+--------------------------------------------------------------------------------------------------
+BM_HashJoin_ScalarStdMap/1                    98.0 ms         97.6 ms            3 items_per_second=10.2483M/s
+BM_HashJoin_ScalarStdMap/20                   89.6 ms         89.2 ms            4 items_per_second=11.2073M/s
+BM_HashJoin_ScalarStdMap/100                  86.8 ms         86.7 ms            4 items_per_second=11.5363M/s
+BM_HashJoin_Doris_NoBloom/1                   18.1 ms         18.1 ms           19 items_per_second=55.3673M/s
+BM_HashJoin_Doris_NoBloom/20                  22.1 ms         22.0 ms           16 items_per_second=45.394M/s
+BM_HashJoin_Doris_NoBloom/100                 29.1 ms         29.1 ms           12 items_per_second=34.4021M/s
+BM_HashJoin_Doris_WithSIMDBloom/1             7.50 ms         7.49 ms           45 items_per_second=133.536M/s
+BM_HashJoin_Doris_WithSIMDBloom/20            12.6 ms         12.6 ms           28 items_per_second=79.153M/s
+BM_HashJoin_Doris_WithSIMDBloom/100           32.0 ms         32.0 ms           10 items_per_second=31.2672M/s
+BM_HashJoin_SwissSIMD_NoBloom/1               11.6 ms         11.5 ms           31 items_per_second=86.6988M/s
+BM_HashJoin_SwissSIMD_NoBloom/20              15.0 ms         15.0 ms           22 items_per_second=66.7029M/s
+BM_HashJoin_SwissSIMD_NoBloom/100             28.0 ms         27.9 ms           13 items_per_second=35.7817M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/1         8.86 ms         8.86 ms           41 items_per_second=112.927M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/20        13.1 ms         13.1 ms           25 items_per_second=76.3292M/s
+BM_HashJoin_SwissSIMD_WithSIMDBloom/100       31.6 ms         31.6 ms           10 items_per_second=31.6593M/s
+================ bench_arrow (ARROW_USER_SIMD_LEVEL=NONE) ================
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2]
+ARROW_USER_SIMD_LEVEL=NONE
+------------------------------------------------------------------------------------------------
+Benchmark                                      Time             CPU   Iterations UserCounters...
+------------------------------------------------------------------------------------------------
+BM_Arrow_SumInt64/65536                    30971 ns        30248 ns        11702 bytes_per_second=16.1423Gi/s
+BM_Arrow_SumInt64/1048576                 450719 ns       448858 ns          764 bytes_per_second=17.4053Gi/s
+BM_Arrow_MinMaxInt32/65536                 15023 ns        14636 ns        24210 bytes_per_second=16.6811Gi/s
+BM_Arrow_MinMaxInt32/1048576              198552 ns       197251 ns         1705 bytes_per_second=19.8034Gi/s
+BM_Arrow_AddFloat64/65536                  66325 ns        66177 ns         5588 bytes_per_second=22.1353Gi/s
+BM_Arrow_AddFloat64/1048576              2063261 ns      2028212 ns          178 bytes_per_second=11.5557Gi/s
+BM_Arrow_CompareGtInt32/65536              38336 ns        37857 ns         9209 bytes_per_second=6.44902Gi/s
+BM_Arrow_CompareGtInt32/1048576           607340 ns       592066 ns          609 bytes_per_second=6.59766Gi/s
+BM_Arrow_FilterInt32/1                     66431 ns        64828 ns         5614 items_per_second=4.04366G/s
+BM_Arrow_FilterInt32/50                  1145132 ns      1131938 ns          313 items_per_second=231.589M/s
+BM_Arrow_FilterInt32/90                   564442 ns       563428 ns          644 items_per_second=465.266M/s
+BM_Arrow_DictionaryEncodeInt64/100       3943754 ns      3905577 ns           90 items_per_second=67.1204M/s
+BM_Arrow_DictionaryEncodeInt64/10000     5004236 ns      4998194 ns           71 items_per_second=52.4477M/s
+BM_Arrow_DictionaryEncodeInt64/100000   24576884 ns     24397787 ns           15 items_per_second=10.7446M/s
+BM_Arrow_BitmapAndCount/65536                840 ns          840 ns       412576 bytes_per_second=27.2585Gi/s
+BM_Arrow_BitmapAndCount/1048576            16093 ns        15447 ns        23807 bytes_per_second=23.708Gi/s
+BM_Arrow_ValidateUTF8/4096                   454 ns          430 ns       827293 bytes_per_second=8.86716Gi/s
+BM_Arrow_ValidateUTF8/262144               27133 ns        26569 ns        12648 bytes_per_second=9.18879Gi/s
+BM_Arrow_Acero_HashAggregate/100         6970513 ns      6838581 ns           52 items_per_second=73.1146M/s
+BM_Arrow_Acero_HashAggregate/10000       9211498 ns      8999213 ns           39 items_per_second=55.5604M/s
+BM_Arrow_Acero_HashAggregate/100000     25789694 ns     25759032 ns           13 items_per_second=19.4107M/s
+BM_Arrow_Acero_HashJoin/5/0             26539868 ns     26420133 ns           13 items_per_second=18.925M/s
+BM_Arrow_Acero_HashJoin/5/1             30538419 ns     30451627 ns           12 items_per_second=16.4195M/s
+BM_Arrow_Acero_HashJoin/50/0            39572248 ns     39489078 ns            8 items_per_second=12.6617M/s
+BM_Arrow_Acero_HashJoin/50/1            39472509 ns     39457191 ns            8 items_per_second=12.672M/s
+================ bench_arrow (ARROW_USER_SIMD_LEVEL=AVX2) ================
+=== SIMD Performance Research Benchmark ===
+Compiled ISA : x86_64 [AVX2 SSE4.2 FMA BMI2]
+ARROW_USER_SIMD_LEVEL=AVX2
+------------------------------------------------------------------------------------------------
+Benchmark                                      Time             CPU   Iterations UserCounters...
+------------------------------------------------------------------------------------------------
+BM_Arrow_SumInt64/65536                    12626 ns        12612 ns        27860 bytes_per_second=38.7158Gi/s
+BM_Arrow_SumInt64/1048576                 374953 ns       373029 ns          906 bytes_per_second=20.9434Gi/s
+BM_Arrow_MinMaxInt32/65536                 13556 ns        13538 ns        24801 bytes_per_second=18.0331Gi/s
+BM_Arrow_MinMaxInt32/1048576              193875 ns       193664 ns         1777 bytes_per_second=20.1703Gi/s
+BM_Arrow_AddFloat64/65536                  66430 ns        66337 ns         5004 bytes_per_second=22.0817Gi/s
+BM_Arrow_AddFloat64/1048576              1894325 ns      1888355 ns          184 bytes_per_second=12.4116Gi/s
+BM_Arrow_CompareGtInt32/65536              38523 ns        38462 ns         9353 bytes_per_second=6.34752Gi/s
+BM_Arrow_CompareGtInt32/1048576           579038 ns       578425 ns          598 bytes_per_second=6.75325Gi/s
+BM_Arrow_FilterInt32/1                     62450 ns        62164 ns         5682 items_per_second=4.21699G/s
+BM_Arrow_FilterInt32/50                  1135387 ns      1133055 ns          315 items_per_second=231.36M/s
+BM_Arrow_FilterInt32/90                   549142 ns       548422 ns          644 items_per_second=477.997M/s
+BM_Arrow_DictionaryEncodeInt64/100       3803971 ns      3787520 ns           94 items_per_second=69.2126M/s
+BM_Arrow_DictionaryEncodeInt64/10000     4791998 ns      4756792 ns           71 items_per_second=55.1094M/s
+BM_Arrow_DictionaryEncodeInt64/100000   20283584 ns     20210268 ns           18 items_per_second=12.9708M/s
+BM_Arrow_BitmapAndCount/65536                832 ns          831 ns       419953 bytes_per_second=27.5518Gi/s
+BM_Arrow_BitmapAndCount/1048576            15267 ns        15198 ns        22791 bytes_per_second=24.0964Gi/s
+BM_Arrow_ValidateUTF8/4096                   416 ns          415 ns       841633 bytes_per_second=9.18683Gi/s
+BM_Arrow_ValidateUTF8/262144               25867 ns        25840 ns        13566 bytes_per_second=9.44821Gi/s
+BM_Arrow_Acero_HashAggregate/100         7441823 ns      7425551 ns           48 items_per_second=67.3351M/s
+BM_Arrow_Acero_HashAggregate/10000       9027944 ns      8853527 ns           38 items_per_second=56.4747M/s
+BM_Arrow_Acero_HashAggregate/100000     22588502 ns     22505573 ns           14 items_per_second=22.2167M/s
+BM_Arrow_Acero_HashJoin/5/0             26711653 ns     26648088 ns           13 items_per_second=18.7631M/s
+BM_Arrow_Acero_HashJoin/5/1             27956992 ns     27566481 ns           13 items_per_second=18.138M/s
+BM_Arrow_Acero_HashJoin/50/0            37484882 ns     36840432 ns            9 items_per_second=13.572M/s
+BM_Arrow_Acero_HashJoin/50/1            36206369 ns     35927567 ns            9 items_per_second=13.9169M/s
