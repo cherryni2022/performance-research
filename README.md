@@ -51,24 +51,29 @@ brew install cmake google-benchmark apache-arrow xxhash simdjson simdutf \
 ## 编译与运行
 
 ```bash
-# 1. 一键编译、运行正确性单测与全量 Benchmark（默认 1 轮）
+# 1. 一键编译、运行正确性单测与全量 19 个 Suite（默认 5 reps / 0.05s，写入 results/runs/<run_id>/ 并生成 digest.md + summary.csv）
 chmod +x scripts/run_benchmarks.sh
 ./scripts/run_benchmarks.sh
 
-# 2. 推荐：多轮重复压测（5 reps）+ 自动生成统计摘要报告
-./scripts/run_benchmarks.sh --repetitions 5 --min-time 0.05s --out-dir results/multi_run_5reps
-python3 scripts/analyze_benchmarks.py results/multi_run_5reps -o results/benchmark_digest_5reps.md
+# 2. 自定义轮数、最小时间、过滤或指定输出目录（JSON 自动写入 DIR/json/）
+./scripts/run_benchmarks.sh --skip-build --build-dir build --repetitions 5 --min-time 0.05s --pin-cpu 0
+./scripts/run_benchmarks.sh --skip-build --suites bench_text_parsing,bench_text_parsing_arrow_none
+./scripts/run_benchmarks.sh --skip-build --filter "BM_SortI32_" --out-dir results/runs/sort_only
 
-#    如需跳过构建直接重跑、按正则过滤或指定构建目录：
-./scripts/run_benchmarks.sh --skip-build --build-dir build --repetitions 5 \
-  --filter "BM_SortI32_" --out-dir results/sort_only
+#    查看完整 19 个 Suite 清单（含 Arrow NONE 动态分发子集）
+./scripts/run_benchmarks.sh --list-suites
 
-# 3. 或手动分步构建运行
+# 3. 单独重新分析或跨运行对比（输出 digest.md 与 summary.csv）
+python3 scripts/analyze_benchmarks.py results/runs/<run_id>
+python3 scripts/analyze_benchmarks.py results/runs/<new_run_id> \
+  --baseline results/runs/20261217T153510Z_intel-xeon-2.30ghz-avx2_r5
+
+# 4. 或手动分步构建运行
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j
 ctest --test-dir build --output-on-failure
 
-# 4. 单独运行各类专项 Benchmark
+# 5. 单独运行各类专项 Benchmark（Arrow NONE 子集已自动纳入 run_benchmarks.sh Suite 14–19）
 ./build/bench_agg_filter_bitmap
 ./build/bench_codec_string
 ./build/bench_hashtable_bloom
@@ -77,16 +82,8 @@ ctest --test-dir build --output-on-failure
 ./build/bench_hash_libs
 ./build/bench_hash_aggregate
 ./build/bench_hash_join
-
-# 5. 对比 Apache Arrow 内部运行期 SIMD 动态分发 (x86_64)
 ARROW_USER_SIMD_LEVEL=NONE ./build/bench_arrow
 ARROW_USER_SIMD_LEVEL=AVX2 ./build/bench_arrow
-
-#    对新增套件中的 Arrow 子集采集 NONE 对照组 JSON
-ARROW_USER_SIMD_LEVEL=NONE ./build/bench_agg_filter_bitmap \
-  --benchmark_filter="_Arrow" --benchmark_repetitions=5 --benchmark_min_time=0.05s \
-  --benchmark_out=results/multi_run_5reps/bench_agg_arrow_none.json --benchmark_out_format=json
-ARROW_USER_SIMD_LEVEL=NONE ./build/bench_codec_string \
-  --benchmark_filter="Arrow" --benchmark_repetitions=5 --benchmark_min_time=0.05s \
-  --benchmark_out=results/multi_run_5reps/bench_codec_arrow_none.json --benchmark_out_format=json
 ```
+
+结果目录规范与已归档运行清单详见 [`results/README.md`](./results/README.md)。

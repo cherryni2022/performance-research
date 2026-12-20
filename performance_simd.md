@@ -249,7 +249,7 @@ flowchart LR
 - **缓存层级**：L1d `32 KiB`（`num_sharing=2`），L1i `32 KiB`（`num_sharing=2`），L2 `256 KiB`（`num_sharing=2`），L3 `45 MiB` 共享（`num_sharing=4`）
 - **操作系统与编译器**：Ubuntu 24.04 LTS（Linux x86_64），GCC 13.3.0（Release `-O3 -msse4.2 -mpopcnt -mpclmul -mavx2 -mfma -mf16c -mbmi2`），同时通过 Clang 18.1.3 与纯标量回退（`-DENABLE_NATIVE_SIMD=OFF`）验证
 - **依赖库版本**：Google Benchmark 1.8.3（系统包附带 DEBUG 标记提示，本套件目标均以 Release `-O3` 编译），**Apache Arrow / Parquet C++ 26.0.1**（含 ArrowCompute、ArrowAcero、Arrow CSV 与 `Hashing32/64`），**simdjson v5.4.1**，**simdutf v9.5.1**，**nlohmann_json 3.11.3**，**xxHash 0.8.2**（命中系统 `/usr/include/xxhash.h` 多 ISA 独立编译；无系统包时 `FetchContent` 回退 `v0.8.4`；5.4 节对比的系统 `libxxhash` 亦为 0.8.2），**google/highwayhash**（`f8381f3`），**liblz4 1.9.4**，**libsnappy 1.1.10**，**libre2 20230301**，**libabsl 20220623.1**，**SimSIMD v6.5.16**，**CRoaring v5.6.1**，**Google Highway 1.4.0**
-- **数据口径说明**：5.1–5.9 节保留首轮单次专题探索表格；**最新独占 CPU 5 轮重复压测（17 JSON / 1,264 用例 × 5 reps，CPU CV% 中位数 `1.17%`，以 Median 为主指标并修正 Arrow 分发口径）与 8 大新增扩展分类的完整归因分析详见新增 5.10 节及 [`docs/benchmark_report_5reps.md`](./docs/benchmark_report_5reps.md)**。
+- **数据口径说明**：5.1–5.9 节保留首轮单次专题探索表格（已转换归档至 `results/runs/legacy-single-run_intel-xeon-2.30ghz-avx2_r1/json/`，原始控制台日志保留于 `results/legacy/single_run_console/`）；**独占 CPU 5 轮重复压测（`results/runs/20261217T153510Z_intel-xeon-2.30ghz-avx2_r5/`，17 JSON / 1,264 用例 × 5 reps，CPU CV% 中位数 `1.17%`，以 Median 为主指标并修正 Arrow 分发口径）与 8 大新增扩展分类的完整归因分析详见新增 5.10 节及 [`docs/benchmark_report_5reps.md`](./docs/benchmark_report_5reps.md)**。
 
 ---
 
@@ -578,11 +578,11 @@ flowchart LR
 
 ## 7. 复现指南
 
-在 Linux 或 macOS 上一键复现本报告全部单测与 Benchmark：
+在 Linux 或 macOS 上一键复现本报告全部单测与全量 19 个 Suite Benchmark（含文本解析、哈希库、扩展 8 大类与 Arrow `NONE` 对照子集）：
 
 ```bash
 chmod +x scripts/run_benchmarks.sh
-./scripts/run_benchmarks.sh
+./scripts/run_benchmarks.sh --repetitions 5 --min-time 0.05s
 ```
 
-完整构建选项与依赖安装命令请参见 [`README.md`](./README.md)。
+输出统一写入 `results/runs/<run_id>/`（`manifest.json`、`json/`、`logs/`、`digest.md`、`summary.csv`）；目录规范与历史运行清单见 [`results/README.md`](./results/README.md)，完整构建选项与依赖安装命令见 [`README.md`](./README.md)。

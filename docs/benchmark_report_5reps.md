@@ -3,7 +3,7 @@
 > **仓库分支**：`wip/simd-wave1`（`/home/antigravity/cherryni2022/performance-research`）  
 > **数据规模**：17 个原始 JSON 文件、**1,264 个**唯一 `(file, case)` 用例 × **5 轮重复**（`--benchmark_min_time=0.05s`，独占 CPU 总耗时 **535 s** / 8m55s）  
 > **配套文档**：基础调研与架构分析见 [`performance_simd.md`](../performance_simd.md)；统计摘要生成脚本见 [`scripts/analyze_benchmarks.py`](../scripts/analyze_benchmarks.py)  
-> **原始数据位置**：`multi_run_5reps/*.json`（共 5.9 MiB，全部 17 个运行均以 exit code 0 完成）
+> **原始数据位置**：`results/runs/20261217T153510Z_intel-xeon-2.30ghz-avx2_r5/json/*.json`（共 5.9 MiB，全部 17 个运行均以 exit code 0 完成；见同目录 `manifest.json`、`digest.md`、`summary.csv`）
 
 ---
 
@@ -552,18 +552,10 @@
 ## 5. 一键复现与统计分析命令
 
 ```bash
-# 1. 全量编译、运行正确性单测并采集 5 轮原始 JSON（跳过构建可加 --skip-build）
-./scripts/run_benchmarks.sh --repetitions 5 --min-time 0.05s --out-dir results/multi_run_5reps
+# 1. 全量编译、运行正确性单测并采集 19 个 Suite × 5 轮原始 JSON（含 Arrow NONE 动态分发子集）
+#    输出写入 results/runs/<run_id>/（manifest.json、json/、logs/、digest.md、summary.csv），跳过构建可加 --skip-build
+./scripts/run_benchmarks.sh --repetitions 5 --min-time 0.05s
 
-# 2. 补充采集 Arrow NONE 对照组（用于动态分发验证）
-ARROW_USER_SIMD_LEVEL=NONE ./build/bench_agg_filter_bitmap \
-  --benchmark_filter="_Arrow" --benchmark_repetitions=5 --benchmark_min_time=0.05s \
-  --benchmark_out=results/multi_run_5reps/bench_agg_arrow_none.json --benchmark_out_format=json
-
-ARROW_USER_SIMD_LEVEL=NONE ./build/bench_codec_string \
-  --benchmark_filter="Arrow" --benchmark_repetitions=5 --benchmark_min_time=0.05s \
-  --benchmark_out=results/multi_run_5reps/bench_codec_arrow_none.json --benchmark_out_format=json
-
-# 3. 生成统计摘要报告（纯 Python 标准库）
-python3 scripts/analyze_benchmarks.py results/multi_run_5reps -o results/benchmark_digest_5reps.md
+# 2. 对已归档目录重新生成统计摘要与 CSV（或加 --baseline 做跨运行对比）
+python3 scripts/analyze_benchmarks.py results/runs/20261217T153510Z_intel-xeon-2.30ghz-avx2_r5
 ```

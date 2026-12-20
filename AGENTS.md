@@ -28,7 +28,7 @@
    - **禁止**使用 NEON 向量花括号初始化（如 `uint32x4_t x = {1,2,3,4};`），统一使用 `static constexpr` 数组 + `vld1q_*` 加载。
    - 对齐内存分配统一使用 `posix_memalign` / `AlignedVector`（带 64B right-padding），避免 `aligned_alloc`（macOS 对齐限制）和 Linux 专属头（如 `<malloc.h>`）。
 4. **数据真实性与可溯源性**
-   - 严禁编造、推算或混用不同数据集/规模的吞吐与加速比；报告中的每个数字必须可直接由 `results/multi_run_5reps/*.json` 或 `results/bench_*.txt` 复算核验。
+   - 严禁编造、推算或混用不同数据集/规模的吞吐与加速比；报告中的每个数字必须可直接由 `results/runs/<run_id>/json/*.json`（及 `results/legacy/single_run_console/*.txt` 原始日志）复算核验。
    - 当存在 rep-1 冷启动或调度抢占尖峰（CV% 偏高）时，主指标统一采用 **Median** 并同时标明 **CV%**。
 5. **构建与依赖红线**
    - **切勿删除 `build/_deps/` 缓存目录**（临时验证 `build-clang/`、`build-scalar/` 时请通过 `-DFETCHCONTENT_SOURCE_DIR_*` 复用 `build/_deps/*`）。
@@ -75,15 +75,19 @@ performance-research/
 ├── tests/
 │   └── test_correctness.cpp         # 15 组位级一致性与外部库对拍单测（CTest: simd_correctness）
 ├── scripts/
-│   ├── run_benchmarks.sh            # 构建、单测与单/多轮 JSON benchmark 一键运行脚本
-│   └── analyze_benchmarks.py        # 纯标准库 Python 脚本：解析多轮 JSON 生成统计汇总 Markdown
+│   ├── run_benchmarks.sh            # 19 个 Suite（含 Arrow NONE 子集）一键构建、单测、采集与分析脚本
+│   ├── bench_manifest.py            # simd-bench-run/v1 manifest.json 生成与历史数据导入工具
+│   ├── convert_console_logs.py      # 旧控制台日志（*.txt）转统一 Google Benchmark JSON 工具
+│   └── analyze_benchmarks.py        # 纯标准库 Python：覆盖校验、Arrow 分发、自动 SIMD 加速比、跨运行对比与 CSV 导出
 ├── docs/
 │   ├── benchmark_report_5reps.md    # 8 大类 1,264 用例 × 5 轮压测统计分布与微架构归因报告
 │   └── swarm_wave1_handoff.md       # Wave 1→2 交接历史记录（已标记完成）
-├── results/                         # 归档的原始运行数据（已纳入 Git 跟踪）
-│   ├── bench_*.txt                  # 6 份早期单轮原始日志（支撑 performance_simd.md §5.1–5.9）
-│   ├── benchmark_digest_5reps.md    # analyze_benchmarks.py 生成的 1,264 用例全量统计汇总表
-│   └── multi_run_5reps/*.json       # 17 份 5 轮原始 Google Benchmark JSON（约 5.9 MiB）
+├── results/                         # 统一归档目录（见 results/README.md）
+│   ├── README.md                    # 结果目录规范、manifest schema、Suite 清单与运行索引
+│   ├── runs/
+│   │   ├── LATEST                   # 最新一次 run_benchmarks.sh 产出的 run_id
+│   │   └── <run_id>/                # manifest.json、json/*.json、logs/*、digest.md、summary.csv
+│   └── legacy/single_run_console/   # 6 份早期单轮控制台原始日志（已同步转换为 legacy JSON run）
 ├── performance_simd.md              # 项目总调研与实测报告
 └── README.md                        # 环境安装、构建与运行说明
 ```
@@ -134,39 +138,37 @@ cmake -S . -B build-scalar -G Ninja -DCMAKE_BUILD_TYPE=Release -DENABLE_NATIVE_S
 cmake --build build-scalar -j "$(nproc)" && ctest --test-dir build-scalar --output-on-failure
 rm -rf build-scalar
 
-# 4. 独占 CPU 全量 5 轮压测并输出 JSON（包含 bench_arrow NONE vs SIMD）
-./scripts/run_benchmarks.sh --skip-build --repetitions 5 --min-time 0.05s --out-dir results/multi_run_5reps
+# 4. 独占 CPU 全量 19 个 Suite × 5 轮压测（含 Arrow NONE 子集、覆盖校验、manifest 与自动分析）
+./scripts/run_benchmarks.sh --skip-build --repetitions 5 --min-time 0.05s
 
-# 5. 补采新增算子的 Arrow 运行期分发基线（ARROW_USER_SIMD_LEVEL=NONE）
-ARROW_USER_SIMD_LEVEL=NONE ./build/bench_agg_filter_bitmap --benchmark_filter=Arrow \
-  --benchmark_repetitions=5 --benchmark_min_time=0.05s \
-  --benchmark_out=results/multi_run_5reps/bench_agg_arrow_none.json --benchmark_out_format=json
-ARROW_USER_SIMD_LEVEL=NONE ./build/bench_codec_string --benchmark_filter=Arrow \
-  --benchmark_repetitions=5 --benchmark_min_time=0.05s \
-  --benchmark_out=results/multi_run_5reps/bench_codec_arrow_none.json --benchmark_out_format=json
+# 5. 按子集 / 过滤 / 绑定 CPU 运行（JSON 写入 results/runs/<run_id>/json/）
+./scripts/run_benchmarks.sh --skip-build --suites bench_text_parsing,bench_text_parsing_arrow_none
+./scripts/run_benchmarks.sh --skip-build --list-suites
 
-# 6. 解析多轮 JSON 生成统计汇总 Markdown（mean/median/stddev/CV% 与离群点）
-python3 scripts/analyze_benchmarks.py results/multi_run_5reps -o results/benchmark_digest_5reps.md
+# 6. 重新生成统计摘要 Markdown 与 summary.csv（可选 --baseline 跨运行对比）
+python3 scripts/analyze_benchmarks.py results/runs/<run_id>
+python3 scripts/analyze_benchmarks.py results/runs/<new_run_id> \
+  --baseline results/runs/20261217T153510Z_intel-xeon-2.30ghz-avx2_r5
 
 # 7. 检查 benchmark 重名与标量基线无自动向量化泄漏
-./build/simd_bench_all --benchmark_list_tests=true | sort | uniq -d
+./build/simd_bench_all --benchmark_list_tests=true | grep '^BM_' | sort | uniq -d
 objdump -d -C build/libsimd_bench_core.a | less
 ```
 
-`scripts/run_benchmarks.sh` 支持参数：`--build-dir DIR`、`--repetitions|-r N`（或 `REPS`）、`--min-time T`（或 `MIN_TIME`）、`--out-dir DIR`、`--filter REGEX`、`--skip-build`。
+`scripts/run_benchmarks.sh` 支持参数：`--build-dir DIR`、`--repetitions|-r N`（默认 `5`）、`--min-time T`（默认 `0.05s`）、`--results-root DIR`（默认 `results/runs`）、`--run-id ID`、`--out-dir DIR`、`--filter REGEX`、`--suites a,b,c`、`--list-suites`、`--skip-build`、`--no-analyze`、`--pin-cpu N`。
 
 ---
 
 ## 6. 已完成工作与仓库状态
 
 ### 6.1 覆盖范围与验证结果
-- **14 个独立 benchmark 可执行文件 + 统一 `simd_bench_all`**，共 **1,153 个**无重名用例；连同 Arrow `NONE` 对照运行，已归档 **17 份 JSON / 1,264 个 `(file, case)` × 5 轮**（CPU Time CV% 中位数 **`1.17%`**，**94.1% ≤ 5%**）。
+- **14 个独立 benchmark 可执行文件 + 统一 `simd_bench_all`**，共 **1,153 个**无重名用例；连同 Arrow `NONE` 对照运行，历史 Haswell 5 轮归档包含 **17 份 JSON / 1,264 个 `(file, case)` × 5 轮**（CPU Time CV% 中位数 **`1.17%`**，**94.1% ≤ 5%**）。统一 runner 已纳入全部 **19 个 Suite**（13 核心 + `bench_arrow` 默认/NONE + `bench_text_parsing`/`bench_hash_libs`/`bench_agg_filter_bitmap`/`bench_codec_string` 各自的 Arrow NONE 子集）。
 - **核心与扩展全分类**：基础计算（`bench_compute`）、内存块与位图（`bench_memory`）、基础字符串（`bench_string`）、基础哈希与 Bloom（`bench_hash`）、基础过滤与编码（`bench_filter_encoding`）、文本解析 `simdjson`/`simdutf`/Arrow CSV（`bench_text_parsing`）、哈希库 `XXH3`/`HighwayHash`/Arrow `Hashing32/64`（`bench_hash_libs`）、Arrow Compute/Acero（`bench_arrow`）、ClickHouse/Doris `HashAggregate`/`HashJoin`（`bench_hash_aggregate`/`bench_hash_join`），以及 Wave 1/2 新增的 8 大类专项（`bench_agg_filter_bitmap`、`bench_codec_string`、`bench_hashtable_bloom`、`bench_sort_vector`）。
 - **质量与安全验证**：GCC `13.3` AVX2、Clang `18.1.3` AVX2 与 `-DENABLE_NATIVE_SIMD=OFF` 三配置均 **0 warning**；`ctest` 15 组单测 **100% PASS**；`objdump -d` 审计 67 个新增标量内核确认 **0 自动向量化泄漏**。
 - **报告与数据归档**：
   - 总报告：[performance_simd.md](./performance_simd.md)
   - 5 轮专项统计与微架构归因报告：[docs/benchmark_report_5reps.md](./docs/benchmark_report_5reps.md)
-  - 原始单轮日志（6 份 `results/bench_*.txt`）、5 轮原始 JSON（17 份 `results/multi_run_5reps/*.json`）与汇总表（`results/benchmark_digest_5reps.md`）均已归档入库。
+  - 统一结果目录索引：[results/README.md](./results/README.md)（历史 Haswell 5 轮：`results/runs/20261217T153510Z_intel-xeon-2.30ghz-avx2_r5/`；单轮控制台日志及转换后 JSON：`results/legacy/single_run_console/` 与 `results/runs/legacy-single-run_intel-xeon-2.30ghz-avx2_r1/`）。
 
 ### 6.2 Git 分支与关键提交记录
 - **`origin/main`**：`41ee1cc`（文本解析与哈希库专项合入）；本地 `main` 领先 1 个提交 `bdeda37`（Wave 1 交接文档）。

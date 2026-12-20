@@ -1,16 +1,44 @@
-# SIMD Multi-Repetition Benchmark Statistical Digest (5 Repetitions)
+# SIMD Benchmark Statistical Digest (5 Repetitions)
 
-## 1. Environment & Run Metadata
+## 1. Run Metadata & Execution Records
 
-- **Input directory**: `/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/9a91141d-f5d1-4030-9d20-c3429329fecf/scratch/multi_run_5reps`
-- **JSON files parsed**: 17
-- **Total benchmark cases (incl. Arrow NONE comparison suites)**: 1264
-- **Unique `(file, case)` pairs**: 1264
-- **Host / CPU**: 4 cores @ 2300 MHz (devbox)
+- **Run ID**: `20261217T153510Z_intel-xeon-2.30ghz-avx2_r5` (schema `simd-bench-run/v1`, source `migrated`)
+- **Input directory**: `results/runs/20261217T153510Z_intel-xeon-2.30ghz-avx2_r5` (`results/runs/20261217T153510Z_intel-xeon-2.30ghz-avx2_r5/json`)
+- **JSON files parsed**: 17 | **Total cases**: 1264 | **Unique `(suite, case)`**: 1264
+- **Git**: commit `48aa01f` (branch `-`)
+- **Timing (UTC)**: `2026-12-17T15:35:10+00:00` → `2026-12-17T15:43:52+00:00` (total wall: `- s`)
+- **Load average (start)**: `[1.00439, 1.2959, 1.49316]`
+- **Host / CPU**: `Intel(R) Xeon(R) CPU @ 2.30GHz` | 4 cores @ 2300 MHz (`devbox`, `-`, `-`)
+- **CPU SIMD flags**: `sse4_2 avx avx2 fma f16c bmi1 bmi2 popcnt pclmulqdq`
 - **Caches**: L1D 32 KiB (x2), L1I 32 KiB (x2), L2U 256 KiB (x2), L3U 46080 KiB (x4)
-- **Library build mode**: `debug` (Google Benchmark `?`)
-- **Load average (first file)**: `[0.940918, 2.49756, 1.84912]`
-- **Date (first file)**: `2026-12-17T15:35:10+00:00`
+- **Build**: dir=`-` generator=`-` type=`-` compiler=`-` arrow=`-` compiled_isa=`-`
+- **CMake options**: `ENABLE_NATIVE_SIMD=None` `ENABLE_ARROW_BENCH=None` `ENABLE_EXT_SIMD_LIBS=None`
+- **Benchmark library**: `debug` (Google Benchmark `?`)
+- **Benchmark args**: repetitions=`5` min_time=`None` filter=`None` pin_cpu=`None` | build_performed=`None` ctest=`None`
+- **Notes**:
+  - Originally archived at results/multi_run_5reps (commit 44011cd); exclusive-CPU total 535 s per docs/benchmark_report_5reps.md; GCC 13.3.0 Release -O3 AVX2; Arrow 26.0.1
+
+### Suite Execution Records
+
+| Suite | Binary | ARROW Level | Filter | Status | Exit | Wall s | User s | Sys s | Max RSS MiB | Cases | Expected | Coverage |
+| :--- | :--- | :--- | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
+| `bench_agg_arrow_none` | `bench_agg_filter_bitmap` | `NONE` | - | `ok` | 0 | - | - | - | - | 55 | - | - |
+| `bench_agg_filter_bitmap` | `bench_agg_filter_bitmap` | `unset` | - | `ok` | 0 | - | - | - | - | 258 | - | - |
+| `bench_arrow_none` | `bench_arrow` | `NONE` | - | `ok` | 0 | - | - | - | - | 25 | - | - |
+| `bench_arrow_simd` | `bench_arrow` | `unset` | - | `ok` | 0 | - | - | - | - | 25 | - | - |
+| `bench_codec_arrow_none` | `bench_codec_string` | `NONE` | - | `ok` | 0 | - | - | - | - | 33 | - | - |
+| `bench_codec_string` | `bench_codec_string` | `unset` | - | `ok` | 0 | - | - | - | - | 168 | - | - |
+| `bench_compute` | `bench_compute` | `unset` | - | `ok` | 0 | - | - | - | - | 36 | - | - |
+| `bench_filter_encoding` | `bench_filter_encoding` | `unset` | - | `ok` | 0 | - | - | - | - | 38 | - | - |
+| `bench_hash` | `bench_hash` | `unset` | - | `ok` | 0 | - | - | - | - | 33 | - | - |
+| `bench_hash_aggregate` | `bench_hash_aggregate` | `unset` | - | `ok` | 0 | - | - | - | - | 18 | - | - |
+| `bench_hash_join` | `bench_hash_join` | `unset` | - | `ok` | 0 | - | - | - | - | 15 | - | - |
+| `bench_hash_libs` | `bench_hash_libs` | `unset` | - | `ok` | 0 | - | - | - | - | 162 | - | - |
+| `bench_hashtable_bloom` | `bench_hashtable_bloom` | `unset` | - | `ok` | 0 | - | - | - | - | 78 | - | - |
+| `bench_memory` | `bench_memory` | `unset` | - | `ok` | 0 | - | - | - | - | 42 | - | - |
+| `bench_sort_vector` | `bench_sort_vector` | `unset` | - | `ok` | 0 | - | - | - | - | 159 | - | - |
+| `bench_string` | `bench_string` | `unset` | - | `ok` | 0 | - | - | - | - | 37 | - | - |
+| `bench_text_parsing` | `bench_text_parsing` | `unset` | - | `ok` | 0 | - | - | - | - | 82 | - | - |
 
 ### File Inventory
 
@@ -26,15 +54,19 @@
 | `bench_hash_aggregate.json` | 18 | 5 | 1.60% | 1 | 2.19% |
 | `bench_hash_join.json` | 15 | 5 | 2.30% | 2 | 3.35% |
 | `bench_agg_filter_bitmap.json` | 258 | 5 | 1.12% | 13 | 1.65% |
-| `bench_agg_arrow_none.json` | 55 | 5 | 1.22% | 2 | 1.84% |
 | `bench_codec_string.json` | 168 | 5 | 1.36% | 12 | 1.97% |
-| `bench_codec_arrow_none.json` | 33 | 5 | 1.69% | 2 | 2.61% |
 | `bench_hashtable_bloom.json` | 78 | 5 | 0.92% | 2 | 1.39% |
 | `bench_sort_vector.json` | 159 | 5 | 1.08% | 0 | 1.37% |
-| `bench_arrow_none.json` | 25 | 5 | 3.02% | 9 | 3.63% |
 | `bench_arrow_simd.json` | 25 | 5 | 2.82% | 9 | 3.62% |
+| `bench_arrow_none.json` | 25 | 5 | 3.02% | 9 | 3.63% |
+| `bench_agg_arrow_none.json` | 55 | 5 | 1.22% | 2 | 1.84% |
+| `bench_codec_arrow_none.json` | 33 | 5 | 1.69% | 2 | 2.61% |
 
-## 2. Overall Stability Summary (CV% Distribution)
+## 2. Coverage Check
+
+- **`simd_bench_all` vs individual union**: not recorded for this run (migrated/imported).
+
+## 3. Overall Stability Summary (CV% Distribution)
 
 | Metric | N | Min | P25 | Median | P75 | P95 | Max | CV ≤ 2% / ≤ 5% | CV > 5% / > 10% |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -43,7 +75,7 @@
 
 ### High-Jitter Cases (CPU or Real Time CV > 5%: 155 cases)
 
-| File | Benchmark | CPU Mean ± StdDev | CPU CV% | Real Mean ± StdDev | Real CV% | Throughput | Label |
+| Suite | Benchmark | CPU Mean ± StdDev | CPU CV% | Real Mean ± StdDev | Real CV% | Throughput | Label |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | `bench_text_parsing` | `BM_CSV_Arrow_BlockParser/262144/0/0` | 16.89 ± 36.29 ms | **214.85%** | 16.91 ± 36.33 ms | 214.84% | 303.64 MiB/s | numeric |
 | `bench_arrow_simd` | `BM_Arrow_AddFloat64/1048576` | 13.87 ± 25.96 ms | **187.18%** | 13.96 ± 26.15 ms | 187.40% | 8.39 GiB/s | - |
@@ -201,137 +233,1095 @@
 | `bench_compute` | `BM_MinMaxI32_SIMD/1048576` | 201.7 ± 10.1 us | **5.02%** | 201.7 ± 10.1 us | 5.03% | 19.41 GiB/s | - |
 | `bench_hash_join` | `BM_HashJoin_ScalarStdMap/1` | 80.63 ± 3.65 ms | **4.53%** | 81.52 ± 4.08 ms | 5.00% | - | - |
 
-## 3. Apache Arrow Runtime Dispatch (`NONE` vs Default/SIMD)
+## 4. Apache Arrow Runtime Dispatch (`NONE` vs Default/SIMD)
 
 ### Arrow Runtime Dispatch: `bench_arrow` (`ARROW_USER_SIMD_LEVEL=NONE` vs Default/SIMD)
 
-| Benchmark | NONE CPU Mean | SIMD/Default CPU Mean | Speedup (NONE/SIMD) | NONE Throughput | SIMD Throughput | CPU CV% (NONE / SIMD) |
+| Benchmark | NONE CPU Median | SIMD/Default CPU Median | Speedup (NONE/SIMD) | NONE Throughput (median) | SIMD Throughput (median) | CPU CV% (NONE / SIMD) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `BM_Arrow_SumInt64/65536` | 30.48 us | 14.09 us | **2.16x** | 16.03 GiB/s | 34.80 GiB/s | 2.39% / 7.54% |
-| `BM_Arrow_SumInt64/1048576` | 442.0 us | 377.1 us | **1.17x** | 17.68 GiB/s | 20.72 GiB/s | 1.02% / 1.28% |
-| `BM_Arrow_MinMaxInt32/65536` | 13.99 us | 13.07 us | **1.07x** | 17.45 GiB/s | 18.68 GiB/s | 0.94% / 1.38% |
-| `BM_Arrow_MinMaxInt32/1048576` | 198.4 us | 200.6 us | **0.99x** | 19.69 GiB/s | 19.49 GiB/s | 1.63% / 2.85% |
-| `BM_Arrow_AddFloat64/65536` | 65.98 us | 69.32 us | **0.95x** | 22.24 GiB/s | 21.14 GiB/s | 4.64% / 1.60% |
-| `BM_Arrow_AddFloat64/1048576` | 14.32 ms | 13.87 ms | **1.03x** | 7.46 GiB/s | 8.39 GiB/s | 180.24% / 187.18% |
-| `BM_Arrow_CompareGtInt32/65536` | 37.48 us | 37.37 us | **1.00x** | 6.51 GiB/s | 6.53 GiB/s | 0.79% / 0.99% |
-| `BM_Arrow_CompareGtInt32/1048576` | 570.7 us | 565.3 us | **1.01x** | 6.84 GiB/s | 6.91 GiB/s | 0.71% / 0.85% |
-| `BM_Arrow_FilterInt32/1` | 59.91 us | 60.09 us | **1.00x** | - | - | 0.87% / 2.18% |
-| `BM_Arrow_FilterInt32/50` | 1.084 ms | 1.074 ms | **1.01x** | - | - | 0.96% / 1.09% |
-| `BM_Arrow_FilterInt32/90` | 542.0 us | 560.9 us | **0.97x** | - | - | 1.35% / 6.54% |
-| `BM_Arrow_DictionaryEncodeInt64/100` | 3.763 ms | 4.131 ms | **0.91x** | - | - | 5.05% / 8.37% |
-| `BM_Arrow_DictionaryEncodeInt64/10000` | 4.490 ms | 5.364 ms | **0.84x** | - | - | 1.81% / 5.10% |
-| `BM_Arrow_DictionaryEncodeInt64/100000` | 36.25 ms | 19.98 ms | **1.81x** | - | - | 110.58% / 11.86% |
-| `BM_Arrow_BitmapAndCount/65536` | 834.3 ns | 838.9 ns | **0.99x** | 27.44 GiB/s | 27.30 GiB/s | 0.50% / 2.48% |
-| `BM_Arrow_BitmapAndCount/1048576` | 19.11 us | 15.07 us | **1.27x** | 20.07 GiB/s | 24.35 GiB/s | 23.59% / 5.44% |
-| `BM_Arrow_ValidateUTF8/4096` | 616.9 ns | 412.6 ns | **1.50x** | 6.19 GiB/s | 9.25 GiB/s | 3.02% / 1.48% |
-| `BM_Arrow_ValidateUTF8/262144` | 36.58 us | 25.50 us | **1.43x** | 6.68 GiB/s | 9.57 GiB/s | 3.97% / 0.58% |
-| `BM_Arrow_Acero_HashAggregate/100` | 10.24 ms | 7.153 ms | **1.43x** | - | - | 2.04% / 1.34% |
-| `BM_Arrow_Acero_HashAggregate/10000` | 12.23 ms | 8.744 ms | **1.40x** | - | - | 10.88% / 2.91% |
-| `BM_Arrow_Acero_HashAggregate/100000` | 105.2 ms | 72.29 ms | **1.46x** | - | - | 72.46% / 70.43% |
-| `BM_Arrow_Acero_HashJoin/5/0` | 34.30 ms | 25.93 ms | **1.32x** | - | - | 6.57% / 2.13% |
-| `BM_Arrow_Acero_HashJoin/5/1` | 32.12 ms | 26.61 ms | **1.21x** | - | - | 17.50% / 5.99% |
-| `BM_Arrow_Acero_HashJoin/50/0` | 36.55 ms | 35.53 ms | **1.03x** | - | - | 3.51% / 4.12% |
-| `BM_Arrow_Acero_HashJoin/50/1` | 38.62 ms | 35.68 ms | **1.08x** | - | - | 7.70% / 2.82% |
+| `BM_Arrow_SumInt64/65536` | 30.21 us | 13.68 us | **2.21x** ⚠ | 16.16 GiB/s | 35.69 GiB/s | 2.39% / 7.54% |
+| `BM_Arrow_SumInt64/1048576` | 440.1 us | 378.4 us | **1.16x** | 17.75 GiB/s | 20.65 GiB/s | 1.02% / 1.28% |
+| `BM_Arrow_MinMaxInt32/65536` | 13.99 us | 13.07 us | **1.07x** | 17.45 GiB/s | 18.67 GiB/s | 0.94% / 1.38% |
+| `BM_Arrow_MinMaxInt32/1048576` | 198.3 us | 201.8 us | **0.98x** | 19.70 GiB/s | 19.36 GiB/s | 1.63% / 2.85% |
+| `BM_Arrow_AddFloat64/65536` | 66.66 us | 69.72 us | **0.96x** | 21.97 GiB/s | 21.01 GiB/s | 4.64% / 1.60% |
+| `BM_Arrow_AddFloat64/1048576` | 2.275 ms | 2.280 ms | **1.00x** ⚠ | 10.30 GiB/s | 10.28 GiB/s | 180.24% / 187.18% |
+| `BM_Arrow_CompareGtInt32/65536` | 37.52 us | 37.27 us | **1.01x** | 6.51 GiB/s | 6.55 GiB/s | 0.79% / 0.99% |
+| `BM_Arrow_CompareGtInt32/1048576` | 572.0 us | 564.5 us | **1.01x** | 6.83 GiB/s | 6.92 GiB/s | 0.71% / 0.85% |
+| `BM_Arrow_FilterInt32/1` | 59.80 us | 59.76 us | **1.00x** | - | - | 0.87% / 2.18% |
+| `BM_Arrow_FilterInt32/50` | 1.084 ms | 1.071 ms | **1.01x** | - | - | 0.96% / 1.09% |
+| `BM_Arrow_FilterInt32/90` | 541.0 us | 549.5 us | **0.98x** ⚠ | - | - | 1.35% / 6.54% |
+| `BM_Arrow_DictionaryEncodeInt64/100` | 3.690 ms | 4.092 ms | **0.90x** ⚠ | - | - | 5.05% / 8.37% |
+| `BM_Arrow_DictionaryEncodeInt64/10000` | 4.482 ms | 5.384 ms | **0.83x** ⚠ | - | - | 1.81% / 5.10% |
+| `BM_Arrow_DictionaryEncodeInt64/100000` | 18.93 ms | 18.86 ms | **1.00x** ⚠ | - | - | 110.58% / 11.86% |
+| `BM_Arrow_BitmapAndCount/65536` | 834.4 ns | 828.2 ns | **1.01x** | 27.43 GiB/s | 27.63 GiB/s | 0.50% / 2.48% |
+| `BM_Arrow_BitmapAndCount/1048576` | 19.45 us | 15.02 us | **1.29x** ⚠ | 18.83 GiB/s | 24.38 GiB/s | 23.59% / 5.44% |
+| `BM_Arrow_ValidateUTF8/4096` | 624.3 ns | 411.0 ns | **1.52x** | 6.11 GiB/s | 9.28 GiB/s | 3.02% / 1.48% |
+| `BM_Arrow_ValidateUTF8/262144` | 36.69 us | 25.53 us | **1.44x** | 6.65 GiB/s | 9.56 GiB/s | 3.97% / 0.58% |
+| `BM_Arrow_Acero_HashAggregate/100` | 10.28 ms | 7.108 ms | **1.45x** | - | - | 2.04% / 1.34% |
+| `BM_Arrow_Acero_HashAggregate/10000` | 12.78 ms | 8.675 ms | **1.47x** ⚠ | - | - | 10.88% / 2.91% |
+| `BM_Arrow_Acero_HashAggregate/100000` | 81.03 ms | 53.16 ms | **1.52x** ⚠ | - | - | 72.46% / 70.43% |
+| `BM_Arrow_Acero_HashJoin/5/0` | 34.26 ms | 25.84 ms | **1.33x** ⚠ | - | - | 6.57% / 2.13% |
+| `BM_Arrow_Acero_HashJoin/5/1` | 29.40 ms | 26.07 ms | **1.13x** ⚠ | - | - | 17.50% / 5.99% |
+| `BM_Arrow_Acero_HashJoin/50/0` | 36.26 ms | 34.91 ms | **1.04x** | - | - | 3.51% / 4.12% |
+| `BM_Arrow_Acero_HashJoin/50/1` | 38.11 ms | 35.75 ms | **1.07x** ⚠ | - | - | 7.70% / 2.82% |
 
 ### Arrow Runtime Dispatch: `bench_agg_filter_bitmap` Arrow Subset (`NONE` vs Default/SIMD)
 
-| Benchmark | NONE CPU Mean | SIMD/Default CPU Mean | Speedup (NONE/SIMD) | NONE Throughput | SIMD Throughput | CPU CV% (NONE / SIMD) |
+| Benchmark | NONE CPU Median | SIMD/Default CPU Median | Speedup (NONE/SIMD) | NONE Throughput (median) | SIMD Throughput (median) | CPU CV% (NONE / SIMD) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `BM_AggNull_SumI64_Arrow/65536/0` | 29.68 us | 13.47 us | **2.20x** | 16.46 GiB/s | 36.28 GiB/s | 1.33% / 3.08% |
-| `BM_AggNull_SumI64_Arrow/65536/10` | 169.1 us | 189.7 us | **0.89x** | 2.89 GiB/s | 2.58 GiB/s | 2.05% / 6.41% |
-| `BM_AggNull_SumI64_Arrow/65536/50` | 312.3 us | 283.8 us | **1.10x** | 1.56 GiB/s | 1.72 GiB/s | 3.17% / 1.11% |
-| `BM_AggNull_SumI64_Arrow/1048576/0` | 439.7 us | 380.4 us | **1.16x** | 17.77 GiB/s | 20.54 GiB/s | 1.23% / 1.17% |
-| `BM_AggNull_SumI64_Arrow/1048576/10` | 2.845 ms | 3.019 ms | **0.94x** | 2.75 GiB/s | 2.59 GiB/s | 1.50% / 0.95% |
-| `BM_AggNull_SumI64_Arrow/1048576/50` | 4.942 ms | 4.657 ms | **1.06x** | 1.58 GiB/s | 1.68 GiB/s | 2.50% / 1.18% |
-| `BM_AggNull_SumF64_Arrow/65536/10` | 231.8 us | 273.0 us | **0.85x** | 2.11 GiB/s | 1.79 GiB/s | 1.55% / 2.20% |
-| `BM_AggNull_SumF64_Arrow/1048576/0` | 606.2 us | 593.6 us | **1.02x** | 12.89 GiB/s | 13.16 GiB/s | 1.30% / 0.94% |
-| `BM_AggNull_SumF64_Arrow/1048576/10` | 3.706 ms | 4.423 ms | **0.84x** | 2.11 GiB/s | 1.77 GiB/s | 0.65% / 1.33% |
-| `BM_AggNull_SumF64_Arrow/1048576/50` | 6.031 ms | 6.884 ms | **0.88x** | 1.30 GiB/s | 1.13 GiB/s | 1.18% / 0.82% |
-| `BM_AggNull_MinMaxI64_Arrow/65536/10` | 177.1 us | 372.5 us | **0.48x** | 2.76 GiB/s | 1.31 GiB/s | 0.81% / 1.75% |
-| `BM_AggNull_MinMaxI64_Arrow/1048576/0` | 991.2 us | 577.3 us | **1.72x** | 7.88 GiB/s | 13.53 GiB/s | 1.06% / 0.56% |
-| `BM_AggNull_MinMaxI64_Arrow/1048576/10` | 2.905 ms | 5.979 ms | **0.49x** | 2.69 GiB/s | 1.31 GiB/s | 1.72% / 0.42% |
-| `BM_AggNull_MinMaxI64_Arrow/1048576/50` | 6.613 ms | 10.80 ms | **0.61x** | 1.18 GiB/s | 740.80 MiB/s | 1.04% / 1.11% |
-| `BM_AggNull_MinMaxF64_Arrow/65536/10` | 535.1 us | 539.5 us | **0.99x** | 934.39 MiB/s | 926.79 MiB/s | 0.97% / 0.84% |
-| `BM_AggNull_MinMaxF64_Arrow/1048576/0` | 6.741 ms | 6.789 ms | **0.99x** | 1.16 GiB/s | 1.15 GiB/s | 1.04% / 0.95% |
-| `BM_AggNull_MinMaxF64_Arrow/1048576/10` | 8.569 ms | 8.704 ms | **0.98x** | 933.67 MiB/s | 919.19 MiB/s | 1.24% / 0.80% |
-| `BM_AggNull_MinMaxF64_Arrow/1048576/50` | 11.29 ms | 11.38 ms | **0.99x** | 708.96 MiB/s | 703.07 MiB/s | 1.28% / 1.08% |
-| `BM_AggNull_Count_Arrow/65536/10` | 2,515.2 ns | 2,520.3 ns | **1.00x** | - | - | 0.24% / 2.09% |
-| `BM_AggNull_Count_Arrow/1048576/0` | 2,136.8 ns | 2,052.3 ns | **1.04x** | - | - | 2.28% / 1.02% |
-| `BM_AggNull_Count_Arrow/1048576/10` | 8,890.3 ns | 8,701.6 ns | **1.02x** | - | - | 4.04% / 0.19% |
-| `BM_AggNull_Count_Arrow/1048576/50` | 8,826.8 ns | 8,688.2 ns | **1.02x** | - | - | 0.88% / 1.55% |
-| `BM_AggNull_AvgI64_Arrow/1048576/0` | 1.102 ms | 1.097 ms | **1.01x** | 7.09 GiB/s | 7.39 GiB/s | 3.40% / 22.04% |
-| `BM_AggNull_AvgI64_Arrow/1048576/10` | 4.224 ms | 6.343 ms | **0.67x** | 1.85 GiB/s | 1.23 GiB/s | 1.52% / 2.98% |
-| `BM_AggNull_AvgI64_Arrow/1048576/50` | 7.298 ms | 11.13 ms | **0.66x** | 1.07 GiB/s | 718.98 MiB/s | 1.12% / 1.59% |
-| `BM_AggNull_AvgF64_Arrow/1048576/0` | 621.3 us | 596.3 us | **1.04x** | 12.58 GiB/s | 13.10 GiB/s | 1.20% / 1.06% |
-| `BM_AggNull_AvgF64_Arrow/1048576/10` | 3.716 ms | 4.423 ms | **0.84x** | 2.10 GiB/s | 1.77 GiB/s | 0.56% / 0.89% |
-| `BM_AggNull_AvgF64_Arrow/1048576/50` | 5.947 ms | 6.892 ms | **0.86x** | 1.31 GiB/s | 1.13 GiB/s | 1.95% / 1.26% |
-| `BM_FilterPredI32_Arrow/65536/10` | 79.21 us | 77.84 us | **1.02x** | 3.08 GiB/s | 3.14 GiB/s | 1.22% / 1.02% |
-| `BM_FilterPredI32_Arrow/65536/50` | 265.9 us | 273.6 us | **0.97x** | 940.46 MiB/s | 916.22 MiB/s | 2.15% / 5.86% |
-| `BM_FilterPredI32_Arrow/1048576/1` | 267.7 us | 266.1 us | **1.01x** | 14.60 GiB/s | 14.68 GiB/s | 2.20% / 1.00% |
-| `BM_FilterPredI32_Arrow/1048576/10` | 1.280 ms | 1.282 ms | **1.00x** | 3.05 GiB/s | 3.05 GiB/s | 1.62% / 0.75% |
-| `BM_FilterPredI32_Arrow/1048576/50` | 4.306 ms | 4.430 ms | **0.97x** | 929.04 MiB/s | 902.97 MiB/s | 1.12% / 0.33% |
-| `BM_FilterPredI32_Arrow/1048576/90` | 2.384 ms | 2.137 ms | **1.12x** | 1.65 GiB/s | 1.83 GiB/s | 8.09% / 1.82% |
-| `BM_TakeGatherI32_Arrow/65536/0` | 59.44 us | 56.37 us | **1.05x** | 12.37 GiB/s | 12.99 GiB/s | 6.79% / 0.98% |
-| `BM_TakeGatherI32_Arrow/65536/1` | 56.81 us | 55.79 us | **1.02x** | 12.90 GiB/s | 13.13 GiB/s | 2.22% / 0.74% |
-| `BM_TakeGatherI32_Arrow/65536/2` | 62.23 us | 61.79 us | **1.01x** | 11.77 GiB/s | 11.86 GiB/s | 0.66% / 1.23% |
-| `BM_TakeGatherI32_Arrow/4194304/0` | 57.14 us | 56.73 us | **1.01x** | 12.82 GiB/s | 12.91 GiB/s | 0.64% / 1.77% |
-| `BM_TakeGatherI32_Arrow/4194304/1` | 71.64 us | 73.11 us | **0.98x** | 10.22 GiB/s | 10.02 GiB/s | 0.90% / 0.87% |
-| `BM_TakeGatherI32_Arrow/4194304/2` | 452.4 us | 489.6 us | **0.92x** | 1.62 GiB/s | 1.50 GiB/s | 2.08% / 1.01% |
-| `BM_TakeGatherI64_Arrow/65536/0` | 64.14 us | 67.34 us | **0.95x** | 19.04 GiB/s | 18.13 GiB/s | 2.59% / 1.05% |
-| `BM_TakeGatherI64_Arrow/65536/1` | 69.68 us | 66.84 us | **1.04x** | 17.52 GiB/s | 18.28 GiB/s | 0.79% / 3.14% |
-| `BM_TakeGatherI64_Arrow/65536/2` | 85.70 us | 86.63 us | **0.99x** | 14.24 GiB/s | 14.09 GiB/s | 0.55% / 0.30% |
-| `BM_TakeGatherI64_Arrow/4194304/0` | 69.58 us | 64.47 us | **1.08x** | 17.55 GiB/s | 18.95 GiB/s | 1.42% / 3.35% |
-| `BM_TakeGatherI64_Arrow/4194304/1` | 106.7 us | 111.2 us | **0.96x** | 11.44 GiB/s | 10.99 GiB/s | 0.67% / 3.78% |
-| `BM_TakeGatherI64_Arrow/4194304/2` | 620.0 us | 615.4 us | **1.01x** | 1.97 GiB/s | 1.98 GiB/s | 1.60% / 0.63% |
-| `BM_BitmapOps_And_Arrow/65536` | 488.5 ns | 491.5 ns | **0.99x** | 46.86 GiB/s | 46.56 GiB/s | 0.27% / 0.52% |
-| `BM_BitmapOps_And_Arrow/524288` | 4,976.4 ns | 5,105.8 ns | **0.97x** | 36.79 GiB/s | 35.88 GiB/s | 0.34% / 2.22% |
-| `BM_BitmapOps_And_Arrow/8388608` | 134.0 us | 136.9 us | **0.98x** | 21.87 GiB/s | 21.40 GiB/s | 0.36% / 0.80% |
-| `BM_BitmapOps_Or_Arrow/65536` | 475.5 ns | 496.6 ns | **0.96x** | 48.18 GiB/s | 46.10 GiB/s | 3.61% / 1.59% |
-| `BM_BitmapOps_Or_Arrow/524288` | 4,918.0 ns | 5,023.1 ns | **0.98x** | 37.23 GiB/s | 36.46 GiB/s | 0.41% / 1.27% |
-| `BM_BitmapOps_Or_Arrow/8388608` | 132.9 us | 134.7 us | **0.99x** | 22.04 GiB/s | 21.76 GiB/s | 1.14% / 1.63% |
-| `BM_BitmapOps_Popcount_Arrow/65536` | 416.8 ns | 420.3 ns | **0.99x** | 18.31 GiB/s | 18.15 GiB/s | 0.27% / 1.02% |
-| `BM_BitmapOps_Popcount_Arrow/524288` | 3,203.1 ns | 3,184.5 ns | **1.01x** | 19.06 GiB/s | 19.17 GiB/s | 0.79% / 0.96% |
-| `BM_BitmapOps_Popcount_Arrow/8388608` | 54.32 us | 54.37 us | **1.00x** | 17.98 GiB/s | 17.96 GiB/s | 0.67% / 1.38% |
+| `BM_AggNull_SumI64_Arrow/65536/0` | 29.77 us | 13.31 us | **2.24x** | 16.40 GiB/s | 36.70 GiB/s | 1.33% / 3.08% |
+| `BM_AggNull_SumI64_Arrow/65536/10` | 169.1 us | 182.7 us | **0.93x** ⚠ | 2.89 GiB/s | 2.67 GiB/s | 2.05% / 6.41% |
+| `BM_AggNull_SumI64_Arrow/65536/50` | 312.4 us | 284.6 us | **1.10x** | 1.56 GiB/s | 1.72 GiB/s | 3.17% / 1.11% |
+| `BM_AggNull_SumI64_Arrow/1048576/0` | 439.9 us | 378.7 us | **1.16x** | 17.76 GiB/s | 20.63 GiB/s | 1.23% / 1.17% |
+| `BM_AggNull_SumI64_Arrow/1048576/10` | 2.831 ms | 3.014 ms | **0.94x** | 2.76 GiB/s | 2.59 GiB/s | 1.50% / 0.95% |
+| `BM_AggNull_SumI64_Arrow/1048576/50` | 4.925 ms | 4.667 ms | **1.06x** | 1.59 GiB/s | 1.67 GiB/s | 2.50% / 1.18% |
+| `BM_AggNull_SumF64_Arrow/65536/10` | 229.8 us | 270.3 us | **0.85x** | 2.12 GiB/s | 1.81 GiB/s | 1.55% / 2.20% |
+| `BM_AggNull_SumF64_Arrow/1048576/0` | 607.7 us | 595.6 us | **1.02x** | 12.86 GiB/s | 13.12 GiB/s | 1.30% / 0.94% |
+| `BM_AggNull_SumF64_Arrow/1048576/10` | 3.697 ms | 4.399 ms | **0.84x** | 2.11 GiB/s | 1.78 GiB/s | 0.65% / 1.33% |
+| `BM_AggNull_SumF64_Arrow/1048576/50` | 6.002 ms | 6.870 ms | **0.87x** | 1.30 GiB/s | 1.14 GiB/s | 1.18% / 0.82% |
+| `BM_AggNull_MinMaxI64_Arrow/65536/10` | 176.5 us | 369.9 us | **0.48x** | 2.77 GiB/s | 1.32 GiB/s | 0.81% / 1.75% |
+| `BM_AggNull_MinMaxI64_Arrow/1048576/0` | 991.6 us | 577.2 us | **1.72x** | 7.88 GiB/s | 13.54 GiB/s | 1.06% / 0.56% |
+| `BM_AggNull_MinMaxI64_Arrow/1048576/10` | 2.885 ms | 5.988 ms | **0.48x** | 2.71 GiB/s | 1.30 GiB/s | 1.72% / 0.42% |
+| `BM_AggNull_MinMaxI64_Arrow/1048576/50` | 6.633 ms | 10.73 ms | **0.62x** | 1.18 GiB/s | 745.61 MiB/s | 1.04% / 1.11% |
+| `BM_AggNull_MinMaxF64_Arrow/65536/10` | 536.0 us | 539.3 us | **0.99x** | 932.82 MiB/s | 927.07 MiB/s | 0.97% / 0.84% |
+| `BM_AggNull_MinMaxF64_Arrow/1048576/0` | 6.741 ms | 6.788 ms | **0.99x** | 1.16 GiB/s | 1.15 GiB/s | 1.04% / 0.95% |
+| `BM_AggNull_MinMaxF64_Arrow/1048576/10` | 8.528 ms | 8.709 ms | **0.98x** | 938.05 MiB/s | 918.59 MiB/s | 1.24% / 0.80% |
+| `BM_AggNull_MinMaxF64_Arrow/1048576/50` | 11.31 ms | 11.34 ms | **1.00x** | 707.33 MiB/s | 705.55 MiB/s | 1.28% / 1.08% |
+| `BM_AggNull_Count_Arrow/65536/10` | 2,517.4 ns | 2,521.0 ns | **1.00x** | - | - | 0.24% / 2.09% |
+| `BM_AggNull_Count_Arrow/1048576/0` | 2,143.5 ns | 2,049.3 ns | **1.05x** | - | - | 2.28% / 1.02% |
+| `BM_AggNull_Count_Arrow/1048576/10` | 8,773.7 ns | 8,705.8 ns | **1.01x** | - | - | 4.04% / 0.19% |
+| `BM_AggNull_Count_Arrow/1048576/50` | 8,803.6 ns | 8,725.4 ns | **1.01x** | - | - | 0.88% / 1.55% |
+| `BM_AggNull_AvgI64_Arrow/1048576/0` | 1.090 ms | 972.0 us | **1.12x** ⚠ | 7.17 GiB/s | 8.04 GiB/s | 3.40% / 22.04% |
+| `BM_AggNull_AvgI64_Arrow/1048576/10` | 4.199 ms | 6.251 ms | **0.67x** | 1.86 GiB/s | 1.25 GiB/s | 1.52% / 2.98% |
+| `BM_AggNull_AvgI64_Arrow/1048576/50` | 7.297 ms | 11.09 ms | **0.66x** | 1.07 GiB/s | 721.07 MiB/s | 1.12% / 1.59% |
+| `BM_AggNull_AvgF64_Arrow/1048576/0` | 621.0 us | 593.5 us | **1.05x** | 12.58 GiB/s | 13.16 GiB/s | 1.20% / 1.06% |
+| `BM_AggNull_AvgF64_Arrow/1048576/10` | 3.723 ms | 4.417 ms | **0.84x** | 2.10 GiB/s | 1.77 GiB/s | 0.56% / 0.89% |
+| `BM_AggNull_AvgF64_Arrow/1048576/50` | 5.960 ms | 6.926 ms | **0.86x** | 1.31 GiB/s | 1.13 GiB/s | 1.95% / 1.26% |
+| `BM_FilterPredI32_Arrow/65536/10` | 79.10 us | 77.58 us | **1.02x** | 3.09 GiB/s | 3.15 GiB/s | 1.22% / 1.02% |
+| `BM_FilterPredI32_Arrow/65536/50` | 266.7 us | 267.8 us | **1.00x** ⚠ | 937.35 MiB/s | 933.40 MiB/s | 2.15% / 5.86% |
+| `BM_FilterPredI32_Arrow/1048576/1` | 265.6 us | 267.6 us | **0.99x** | 14.70 GiB/s | 14.60 GiB/s | 2.20% / 1.00% |
+| `BM_FilterPredI32_Arrow/1048576/10` | 1.275 ms | 1.276 ms | **1.00x** | 3.06 GiB/s | 3.06 GiB/s | 1.62% / 0.75% |
+| `BM_FilterPredI32_Arrow/1048576/50` | 4.292 ms | 4.429 ms | **0.97x** | 931.94 MiB/s | 903.12 MiB/s | 1.12% / 0.33% |
+| `BM_FilterPredI32_Arrow/1048576/90` | 2.414 ms | 2.138 ms | **1.13x** ⚠ | 1.62 GiB/s | 1.83 GiB/s | 8.09% / 1.82% |
+| `BM_TakeGatherI32_Arrow/65536/0` | 58.19 us | 56.38 us | **1.03x** ⚠ | 12.59 GiB/s | 12.99 GiB/s | 6.79% / 0.98% |
+| `BM_TakeGatherI32_Arrow/65536/1` | 56.87 us | 55.82 us | **1.02x** | 12.88 GiB/s | 13.12 GiB/s | 2.22% / 0.74% |
+| `BM_TakeGatherI32_Arrow/65536/2` | 62.16 us | 61.48 us | **1.01x** | 11.78 GiB/s | 11.91 GiB/s | 0.66% / 1.23% |
+| `BM_TakeGatherI32_Arrow/4194304/0` | 57.24 us | 57.18 us | **1.00x** | 12.80 GiB/s | 12.81 GiB/s | 0.64% / 1.77% |
+| `BM_TakeGatherI32_Arrow/4194304/1` | 71.37 us | 72.99 us | **0.98x** | 10.26 GiB/s | 10.03 GiB/s | 0.90% / 0.87% |
+| `BM_TakeGatherI32_Arrow/4194304/2` | 453.5 us | 491.9 us | **0.92x** | 1.62 GiB/s | 1.49 GiB/s | 2.08% / 1.01% |
+| `BM_TakeGatherI64_Arrow/65536/0` | 63.75 us | 67.64 us | **0.94x** | 19.15 GiB/s | 18.05 GiB/s | 2.59% / 1.05% |
+| `BM_TakeGatherI64_Arrow/65536/1` | 69.81 us | 66.25 us | **1.05x** | 17.49 GiB/s | 18.43 GiB/s | 0.79% / 3.14% |
+| `BM_TakeGatherI64_Arrow/65536/2` | 85.59 us | 86.66 us | **0.99x** | 14.26 GiB/s | 14.09 GiB/s | 0.55% / 0.30% |
+| `BM_TakeGatherI64_Arrow/4194304/0` | 69.76 us | 64.55 us | **1.08x** | 17.50 GiB/s | 18.91 GiB/s | 1.42% / 3.35% |
+| `BM_TakeGatherI64_Arrow/4194304/1` | 107.1 us | 112.5 us | **0.95x** | 11.40 GiB/s | 10.85 GiB/s | 0.67% / 3.78% |
+| `BM_TakeGatherI64_Arrow/4194304/2` | 615.7 us | 614.2 us | **1.00x** | 1.98 GiB/s | 1.99 GiB/s | 1.60% / 0.63% |
+| `BM_BitmapOps_And_Arrow/65536` | 488.9 ns | 490.3 ns | **1.00x** | 46.81 GiB/s | 46.68 GiB/s | 0.27% / 0.52% |
+| `BM_BitmapOps_And_Arrow/524288` | 4,970.6 ns | 5,070.1 ns | **0.98x** | 36.84 GiB/s | 36.11 GiB/s | 0.34% / 2.22% |
+| `BM_BitmapOps_And_Arrow/8388608` | 134.2 us | 136.7 us | **0.98x** | 21.82 GiB/s | 21.42 GiB/s | 0.36% / 0.80% |
+| `BM_BitmapOps_Or_Arrow/65536` | 486.9 ns | 498.8 ns | **0.98x** | 47.01 GiB/s | 45.88 GiB/s | 3.61% / 1.59% |
+| `BM_BitmapOps_Or_Arrow/524288` | 4,916.1 ns | 5,005.2 ns | **0.98x** | 37.25 GiB/s | 36.58 GiB/s | 0.41% / 1.27% |
+| `BM_BitmapOps_Or_Arrow/8388608` | 132.7 us | 134.8 us | **0.98x** | 22.08 GiB/s | 21.73 GiB/s | 1.14% / 1.63% |
+| `BM_BitmapOps_Popcount_Arrow/65536` | 417.4 ns | 420.8 ns | **0.99x** | 18.28 GiB/s | 18.13 GiB/s | 0.27% / 1.02% |
+| `BM_BitmapOps_Popcount_Arrow/524288` | 3,190.0 ns | 3,186.7 ns | **1.00x** | 19.13 GiB/s | 19.15 GiB/s | 0.79% / 0.96% |
+| `BM_BitmapOps_Popcount_Arrow/8388608` | 54.26 us | 54.39 us | **1.00x** | 18.00 GiB/s | 17.96 GiB/s | 0.67% / 1.38% |
 
 ### Arrow Runtime Dispatch: `bench_codec_string` Arrow Subset (`NONE` vs Default/SIMD)
 
-| Benchmark | NONE CPU Mean | SIMD/Default CPU Mean | Speedup (NONE/SIMD) | NONE Throughput | SIMD Throughput | CPU CV% (NONE / SIMD) |
+| Benchmark | NONE CPU Median | SIMD/Default CPU Median | Speedup (NONE/SIMD) | NONE Throughput (median) | SIMD Throughput (median) | CPU CV% (NONE / SIMD) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `BM_DictDecode_I64_ArrowTake/256` | 195.9 us | 194.8 us | **1.01x** | 9.98 GiB/s | 10.03 GiB/s | 2.49% / 2.32% |
-| `BM_DictDecode_I64_ArrowTake/16384` | 254.0 us | 254.5 us | **1.00x** | 7.69 GiB/s | 7.67 GiB/s | 2.56% / 1.07% |
-| `BM_DictDecode_F32_ArrowTake/256` | 222.9 us | 223.6 us | **1.00x** | 4.38 GiB/s | 4.37 GiB/s | 2.73% / 2.32% |
-| `BM_DictDecode_F32_ArrowTake/16384` | 221.9 us | 227.4 us | **0.98x** | 4.40 GiB/s | 4.29 GiB/s | 0.51% / 0.82% |
-| `BM_DictEncode_I64_Arrow/100` | 6.769 ms | 6.868 ms | **0.99x** | 295.93 MiB/s | 291.35 MiB/s | 4.66% / 2.45% |
-| `BM_DictEncode_I64_Arrow/10000` | 5.637 ms | 5.722 ms | **0.99x** | 355.17 MiB/s | 350.36 MiB/s | 3.45% / 5.48% |
-| `BM_ArrowCodec_LZ4Raw_Compress/65536` | 67.05 us | 67.31 us | **1.00x** | 932.22 MiB/s | 928.68 MiB/s | 1.07% / 1.21% |
-| `BM_ArrowCodec_LZ4Raw_Compress/1048576` | 1.540 ms | 1.537 ms | **1.00x** | 649.49 MiB/s | 650.93 MiB/s | 0.58% / 2.72% |
-| `BM_ArrowCodec_LZ4Raw_Decompress/65536` | 20.52 us | 20.22 us | **1.02x** | 2.98 GiB/s | 3.02 GiB/s | 1.69% / 0.85% |
-| `BM_ArrowCodec_LZ4Raw_Decompress/1048576` | 318.9 us | 319.5 us | **1.00x** | 3.06 GiB/s | 3.06 GiB/s | 0.77% / 0.46% |
-| `BM_ArrowCodec_LZ4Frame_Compress/65536` | 73.10 us | 73.91 us | **0.99x** | 855.06 MiB/s | 846.29 MiB/s | 1.02% / 3.20% |
-| `BM_ArrowCodec_LZ4Frame_Compress/1048576` | 1.571 ms | 1.547 ms | **1.02x** | 636.55 MiB/s | 646.45 MiB/s | 0.99% / 1.45% |
-| `BM_ArrowCodec_LZ4Frame_Decompress/65536` | 21.11 us | 20.90 us | **1.01x** | 2.89 GiB/s | 2.92 GiB/s | 1.98% / 0.71% |
-| `BM_ArrowCodec_LZ4Frame_Decompress/1048576` | 343.4 us | 334.0 us | **1.03x** | 2.85 GiB/s | 2.92 GiB/s | 2.80% / 0.70% |
-| `BM_ArrowCodec_Snappy_Compress/65536` | 67.06 us | 64.74 us | **1.04x** | 933.36 MiB/s | 965.51 MiB/s | 4.41% / 1.09% |
-| `BM_ArrowCodec_Snappy_Compress/1048576` | 1.305 ms | 1.319 ms | **0.99x** | 766.68 MiB/s | 758.89 MiB/s | 1.85% / 3.50% |
-| `BM_ArrowCodec_Snappy_Decompress/65536` | 67.93 us | 67.91 us | **1.00x** | 920.07 MiB/s | 920.38 MiB/s | 0.73% / 0.86% |
-| `BM_ArrowCodec_Snappy_Decompress/1048576` | 1.126 ms | 1.135 ms | **0.99x** | 888.39 MiB/s | 881.57 MiB/s | 1.16% / 2.80% |
-| `BM_Fixed16Eq_Arrow/65536` | 408.0 us | 412.0 us | **0.99x** | 4.79 GiB/s | 4.74 GiB/s | 1.26% / 0.88% |
-| `BM_VarlenStrEq_Arrow/65536` | 627.2 us | 701.1 us | **0.89x** | 5.48 GiB/s | 4.91 GiB/s | 0.38% / 4.23% |
-| `BM_SubstrSearch_Arrow/65536/4` | 237.9 us | 242.2 us | **0.98x** | 262.76 MiB/s | 258.08 MiB/s | 0.84% / 0.78% |
-| `BM_SubstrSearch_Arrow/65536/8` | 219.9 us | 218.2 us | **1.01x** | 284.55 MiB/s | 286.42 MiB/s | 3.52% / 0.27% |
-| `BM_SubstrSearch_Arrow/65536/16` | 240.3 us | 243.0 us | **0.99x** | 260.10 MiB/s | 257.20 MiB/s | 0.96% / 1.11% |
-| `BM_SubstrSearch_Arrow/1048576/4` | 3.945 ms | 3.864 ms | **1.02x** | 254.02 MiB/s | 258.85 MiB/s | 5.18% / 1.51% |
-| `BM_SubstrSearch_Arrow/1048576/8` | 3.405 ms | 3.429 ms | **0.99x** | 293.70 MiB/s | 291.64 MiB/s | 0.78% / 0.98% |
-| `BM_SubstrSearch_Arrow/1048576/16` | 3.813 ms | 3.877 ms | **0.98x** | 262.27 MiB/s | 257.93 MiB/s | 0.47% / 1.03% |
-| `BM_StringSplit_Arrow/65536` | 285.3 us | 288.8 us | **0.99x** | 219.07 MiB/s | 216.56 MiB/s | 1.29% / 2.53% |
-| `BM_StringSplit_Arrow/1048576` | 4.348 ms | 4.453 ms | **0.98x** | 230.02 MiB/s | 224.58 MiB/s | 1.58% / 0.93% |
-| `BM_LikeMatch_Arrow/0` | 2.766 ms | 2.725 ms | **1.01x** | 271.58 MiB/s | 276.26 MiB/s | 2.44% / 6.01% |
-| `BM_LikeMatch_Arrow/1` | 132.8 us | 118.1 us | **1.12x** | 5.53 GiB/s | 6.22 GiB/s | 3.80% / 4.49% |
-| `BM_LikeMatch_Arrow/2` | 178.3 us | 155.9 us | **1.14x** | 4.11 GiB/s | 4.71 GiB/s | 2.70% / 0.39% |
-| `BM_LikeMatch_Arrow/3` | 4.432 ms | 4.067 ms | **1.09x** | 169.45 MiB/s | 184.66 MiB/s | 1.79% / 1.24% |
-| `BM_RegexMatch_Arrow` | 631.4 us | 566.9 us | **1.11x** | 548.18 MiB/s | 608.67 MiB/s | 6.68% / 1.77% |
+| `BM_DictDecode_I64_ArrowTake/256` | 198.1 us | 195.8 us | **1.01x** | 9.86 GiB/s | 9.98 GiB/s | 2.49% / 2.32% |
+| `BM_DictDecode_I64_ArrowTake/16384` | 252.2 us | 254.9 us | **0.99x** | 7.75 GiB/s | 7.66 GiB/s | 2.56% / 1.07% |
+| `BM_DictDecode_F32_ArrowTake/256` | 220.6 us | 223.5 us | **0.99x** | 4.43 GiB/s | 4.37 GiB/s | 2.73% / 2.32% |
+| `BM_DictDecode_F32_ArrowTake/16384` | 221.4 us | 226.8 us | **0.98x** | 4.41 GiB/s | 4.31 GiB/s | 0.51% / 0.82% |
+| `BM_DictEncode_I64_Arrow/100` | 6.623 ms | 6.802 ms | **0.97x** | 301.99 MiB/s | 294.03 MiB/s | 4.66% / 2.45% |
+| `BM_DictEncode_I64_Arrow/10000` | 5.615 ms | 5.514 ms | **1.02x** ⚠ | 356.16 MiB/s | 362.72 MiB/s | 3.45% / 5.48% |
+| `BM_ArrowCodec_LZ4Raw_Compress/65536` | 66.71 us | 66.95 us | **1.00x** | 936.82 MiB/s | 933.57 MiB/s | 1.07% / 1.21% |
+| `BM_ArrowCodec_LZ4Raw_Compress/1048576` | 1.540 ms | 1.514 ms | **1.02x** | 649.33 MiB/s | 660.51 MiB/s | 0.58% / 2.72% |
+| `BM_ArrowCodec_LZ4Raw_Decompress/65536` | 20.44 us | 20.31 us | **1.01x** | 2.99 GiB/s | 3.01 GiB/s | 1.69% / 0.85% |
+| `BM_ArrowCodec_LZ4Raw_Decompress/1048576` | 319.4 us | 319.3 us | **1.00x** | 3.06 GiB/s | 3.06 GiB/s | 0.77% / 0.46% |
+| `BM_ArrowCodec_LZ4Frame_Compress/65536` | 72.70 us | 72.65 us | **1.00x** | 859.69 MiB/s | 860.29 MiB/s | 1.02% / 3.20% |
+| `BM_ArrowCodec_LZ4Frame_Compress/1048576` | 1.572 ms | 1.553 ms | **1.01x** | 636.29 MiB/s | 643.73 MiB/s | 0.99% / 1.45% |
+| `BM_ArrowCodec_LZ4Frame_Decompress/65536` | 20.87 us | 20.89 us | **1.00x** | 2.92 GiB/s | 2.92 GiB/s | 1.98% / 0.71% |
+| `BM_ArrowCodec_LZ4Frame_Decompress/1048576` | 338.5 us | 333.1 us | **1.02x** | 2.89 GiB/s | 2.93 GiB/s | 2.80% / 0.70% |
+| `BM_ArrowCodec_Snappy_Compress/65536` | 65.96 us | 64.97 us | **1.02x** | 947.53 MiB/s | 962.02 MiB/s | 4.41% / 1.09% |
+| `BM_ArrowCodec_Snappy_Compress/1048576` | 1.296 ms | 1.301 ms | **1.00x** | 771.64 MiB/s | 768.91 MiB/s | 1.85% / 3.50% |
+| `BM_ArrowCodec_Snappy_Decompress/65536` | 67.86 us | 68.10 us | **1.00x** | 921.05 MiB/s | 917.81 MiB/s | 0.73% / 0.86% |
+| `BM_ArrowCodec_Snappy_Decompress/1048576` | 1.125 ms | 1.130 ms | **1.00x** | 888.84 MiB/s | 884.99 MiB/s | 1.16% / 2.80% |
+| `BM_Fixed16Eq_Arrow/65536` | 406.6 us | 413.8 us | **0.98x** | 4.80 GiB/s | 4.72 GiB/s | 1.26% / 0.88% |
+| `BM_VarlenStrEq_Arrow/65536` | 626.5 us | 695.2 us | **0.90x** | 5.49 GiB/s | 4.94 GiB/s | 0.38% / 4.23% |
+| `BM_SubstrSearch_Arrow/65536/4` | 238.5 us | 241.0 us | **0.99x** | 262.07 MiB/s | 259.28 MiB/s | 0.84% / 0.78% |
+| `BM_SubstrSearch_Arrow/65536/8` | 217.7 us | 218.2 us | **1.00x** | 287.14 MiB/s | 286.47 MiB/s | 3.52% / 0.27% |
+| `BM_SubstrSearch_Arrow/65536/16` | 239.3 us | 242.1 us | **0.99x** | 261.20 MiB/s | 258.11 MiB/s | 0.96% / 1.11% |
+| `BM_SubstrSearch_Arrow/1048576/4` | 3.834 ms | 3.846 ms | **1.00x** ⚠ | 260.81 MiB/s | 260.04 MiB/s | 5.18% / 1.51% |
+| `BM_SubstrSearch_Arrow/1048576/8` | 3.402 ms | 3.411 ms | **1.00x** | 293.97 MiB/s | 293.15 MiB/s | 0.78% / 0.98% |
+| `BM_SubstrSearch_Arrow/1048576/16` | 3.815 ms | 3.855 ms | **0.99x** | 262.11 MiB/s | 259.42 MiB/s | 0.47% / 1.03% |
+| `BM_StringSplit_Arrow/65536` | 284.4 us | 287.1 us | **0.99x** | 219.75 MiB/s | 217.66 MiB/s | 1.29% / 2.53% |
+| `BM_StringSplit_Arrow/1048576` | 4.316 ms | 4.463 ms | **0.97x** | 231.70 MiB/s | 224.09 MiB/s | 1.58% / 0.93% |
+| `BM_LikeMatch_Arrow/0` | 2.795 ms | 2.662 ms | **1.05x** ⚠ | 268.64 MiB/s | 282.10 MiB/s | 2.44% / 6.01% |
+| `BM_LikeMatch_Arrow/1` | 130.3 us | 116.0 us | **1.12x** | 5.63 GiB/s | 6.32 GiB/s | 3.80% / 4.49% |
+| `BM_LikeMatch_Arrow/2` | 175.0 us | 155.7 us | **1.12x** | 4.19 GiB/s | 4.71 GiB/s | 2.70% / 0.39% |
+| `BM_LikeMatch_Arrow/3` | 4.446 ms | 4.063 ms | **1.09x** | 168.91 MiB/s | 184.80 MiB/s | 1.79% / 1.24% |
+| `BM_RegexMatch_Arrow` | 615.7 us | 562.1 us | **1.10x** ⚠ | 560.23 MiB/s | 613.71 MiB/s | 6.68% / 1.77% |
 
-## 4. Full Per-Binary Statistical Tables
+## 5. Automatic SIMD Speedup Analysis (Median CPU Time)
+
+> Excludes `bench_arrow_*` and `*_arrow_none` suites (covered in Section 4). Speedup = `baseline CPU median / contender CPU median`. `⚠` indicates either baseline or contender has CPU CV > 5%.
+
+### 5.1 Per-Suite Speedup Summary
+
+| Suite | Paired Families | Comparisons | Geomean (Best Variant / Group) | Max Speedup (Case) | Unpaired Families |
+| :--- | ---: | ---: | ---: | :--- | ---: |
+| `bench_compute` | 6 | 18 | **4.37x** | **18.21x** (`BM_DotF32_SIMD/4096`) | 0 |
+| `bench_memory` | 5 | 27 | **10.42x** | **38.58x** (`BM_Memchr_Libc/16384`) | 0 |
+| `bench_string` | 6 | 20 | **19.53x** | **39.52x** (`BM_Strlen_Libc/65536`) | 0 |
+| `bench_hash` | 4 | 21 | **3.97x** | **7.59x** (`BM_HashBytes_SIMDStripe/4096`) | 0 |
+| `bench_filter_encoding` | 5 | 19 | **5.23x** | **18.84x** (`BM_SelectionVector_SIMD/50`) | 0 |
+| `bench_text_parsing` | 8 | 42 | **9.25x** | **50.82x** (`BM_UTF8_Validate_Simdutf_SIMD/65536/0`) | 4 |
+| `bench_hash_libs` | 10 | 66 | **3.40x** | **11.83x** (`BM_BatchFixed_HighwayHash64_AVX2/32`) | 8 |
+| `bench_hash_aggregate` | 2 | 11 | **5.65x** | **21.88x** (`BM_ConditionalSum_SIMD/50`) | 0 |
+| `bench_hash_join` | 1 | 12 | **6.53x** | **13.44x** (`BM_HashJoin_Doris_WithSIMDBloom/1`) | 0 |
+| `bench_agg_filter_bitmap` | 17 | 189 | **7.09x** | **270.84x** (`BM_AggNull_Count_Arrow/1048576/0`) | 0 |
+| `bench_codec_string` | 24 | 100 | **3.84x** | **37.52x** (`BM_LikeMatch_SIMD/2`) | 10 |
+| `bench_hashtable_bloom` | 5 | 59 | **4.62x** | **10.79x** (`BM_F14TagMatch14_AVX2DualChunk/65536`) | 1 |
+| `bench_sort_vector` | 13 | 117 | **9.86x** | **396.75x** (`BM_IntersectU32_CRoaring_AndCard/0`) | 0 |
+
+### 5.2 Per-Suite & Family Speedup Tables
+
+### `bench_compute` — 基础数值计算算子 — performance_simd.md §5.1
+
+**`BM_CmpGtI32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4096` | 3,191.4 ns | 235.7 ns (**13.54×**) |
+| `65536` | 51.17 us | 6,130.0 ns (**8.35×**) ⚠ |
+| `1048576` | 841.5 us | 224.4 us (**3.75×**) |
+
+**`BM_DotF32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4096` | 6,251.6 ns | 343.3 ns (**18.21×**) |
+| `65536` | 102.0 us | 8,235.5 ns (**12.38×**) |
+| `1048576` | 1.662 ms | 389.0 us (**4.27×**) |
+
+**`BM_MinMaxI32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4096` | 3,196.1 ns | 417.0 ns (**7.66×**) |
+| `65536` | 51.11 us | 10.81 us (**4.73×**) ⚠ |
+| `1048576` | 836.0 us | 206.3 us (**4.05×**) ⚠ |
+
+**`BM_PrefixSumI32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4096` | 2,215.6 ns | 1,941.4 ns (**1.14×**) |
+| `65536` | 36.09 us | 31.77 us (**1.14×**) |
+| `1048576` | 655.0 us | 574.6 us (**1.14×**) |
+
+**`BM_SaxpyF32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4096` | 3,182.7 ns | 444.2 ns (**7.16×**) ⚠ |
+| `65536` | 54.81 us | 10.45 us (**5.24×**) |
+| `1048576` | 969.9 us | 394.2 us (**2.46×**) |
+
+**`BM_SumI64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4096` | 2,119.6 ns | 406.6 ns (**5.21×**) ⚠ |
+| `65536` | 33.42 us | 6,879.5 ns (**4.86×**) |
+| `1048576` | 613.3 us | 372.4 us (**1.65×**) |
+
+### `bench_memory` — 内存块与位图算子 — performance_simd.md §5.2
+
+**`BM_BitmapAndPopcount`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4096` | 3,614.3 ns | 204.5 ns (**17.68×**) |
+| `65536` | 58.77 us | 3,807.0 ns (**15.44×**) |
+| `1048576` | 946.4 us | 134.0 us (**7.07×**) |
+
+**`BM_Memchr`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `Libc` |
+| :--- | ---: | ---: | ---: |
+| `256` | 129.0 ns | 12.41 ns (**10.39×**) | 8.496 ns (**15.18×**) |
+| `16384` | 6,352.2 ns | 801.9 ns (**7.92×**) | 164.7 ns (**38.58×**) |
+| `262144` | 103.3 us | 12.75 us (**8.10×**) | 3,746.6 ns (**27.58×**) |
+
+**`BM_Memcmp`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `Libc` |
+| :--- | ---: | ---: | ---: |
+| `256` | 135.7 ns | 12.33 ns (**11.01×**) | 7.304 ns (**18.58×**) |
+| `16384` | 8,022.2 ns | 798.3 ns (**10.05×**) | 216.0 ns (**37.13×**) |
+| `262144` | 129.8 us | 12.61 us (**10.29×**) | 7,821.1 ns (**16.60×**) |
+
+**`BM_Memcpy`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `Libc` |
+| :--- | ---: | ---: | ---: |
+| `256` | 28.36 ns | 5.562 ns (**5.10×**) | 5.637 ns (**5.03×**) |
+| `16384` | 1,016.5 ns | 304.6 ns (**3.34×**) | 188.3 ns (**5.40×**) ⚠ |
+| `1048576` | 102.1 us | 89.86 us (**1.14×**) | 60.80 us (**1.68×**) |
+
+**`BM_Memset`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `Libc` |
+| :--- | ---: | ---: | ---: |
+| `256` | 32.85 ns | 5.797 ns (**5.67×**) | 4.629 ns (**7.10×**) |
+| `16384` | 875.3 ns | 201.4 ns (**4.35×**) | 114.4 ns (**7.65×**) |
+| `1048576` | 62.02 us | 30.08 us (**2.06×**) ⚠ | 41.70 us (**1.49×**) ⚠ |
+
+### `bench_string` — 基础字符串与文本扫描 — performance_simd.md §5.3
+
+**`BM_CountChar`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4096` | 2,813.9 ns | 100.8 ns (**27.91×**) |
+| `65536` | 46.56 us | 1,767.0 ns (**26.35×**) |
+| `1048576` | 793.3 us | 33.78 us (**23.48×**) |
+
+**`BM_HexEncode`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `1024` | 1,133.9 ns | 102.1 ns (**11.10×**) |
+| `65536` | 70.54 us | 6,428.9 ns (**10.97×**) |
+
+**`BM_IsAscii`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `1024` | 518.3 ns | 15.16 ns (**34.20×**) |
+| `65536` | 32.43 us | 829.8 ns (**39.09×**) |
+| `1048576` | 520.6 us | 22.23 us (**23.41×**) |
+
+**`BM_Strlen`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `Libc` |
+| :--- | ---: | ---: | ---: |
+| `64` | 30.87 ns | 3.510 ns (**8.79×**) | 3.793 ns (**8.14×**) |
+| `1024` | 519.9 ns | 27.13 ns (**19.16×**) | 13.59 ns (**38.26×**) |
+| `65536` | 32.60 us | 1,611.4 ns (**20.23×**) | 824.9 ns (**39.52×**) |
+
+**`BM_SubstrFind`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `1024` | 910.3 ns | 71.11 ns (**12.80×**) |
+| `65536` | 59.75 us | 3,495.7 ns (**17.09×**) |
+| `1048576` | 966.0 us | 58.45 us (**16.53×**) |
+
+**`BM_ToLowerAscii`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `1024` | 913.2 ns | 62.59 ns (**14.59×**) |
+| `65536` | 57.38 us | 3,192.7 ns (**17.97×**) |
+| `1048576` | 948.9 us | 89.70 us (**10.58×**) |
+
+### `bench_hash` — 批量哈希与 256-bit Blocked Bloom Filter — performance_simd.md §5.4
+
+**`BM_BatchHashU32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4096` | 9,187.1 ns | 1,373.4 ns (**6.69×**) |
+| `65536` | 128.3 us | 24.11 us (**5.32×**) |
+| `1048576` | 2.121 ms | 532.3 us (**3.98×**) |
+
+**`BM_BatchHashU64`** (baseline: `MurmurScalar`)
+
+| Args | `MurmurScalar` (baseline) | `CRC32HW` | `SIMD` |
+| :--- | ---: | ---: | ---: |
+| `4096` | 6,409.8 ns | 4,044.5 ns (**1.58×**) | 3,636.2 ns (**1.76×**) |
+| `65536` | 130.2 us | 67.32 us (**1.93×**) ⚠ | 63.50 us (**2.05×**) ⚠ |
+| `1048576` | 2.231 ms | 1.368 ms (**1.63×**) | 1.339 ms (**1.67×**) |
+
+**`BM_BlockedBloom`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `100000/1` | 4.592 ms | 760.6 us (**6.04×**) |
+| `100000/50` | 3.424 ms | 760.8 us (**4.50×**) |
+| `100000/100` | 2.173 ms | 756.0 us (**2.87×**) |
+
+**`BM_HashBytes`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `CRC32HW` | `SIMDStripe` | `XXH3` |
+| :--- | ---: | ---: | ---: | ---: |
+| `256` | 63.69 ns | 15.48 ns (**4.11×**) | 21.91 ns (**2.91×**) | 32.87 ns (**1.94×**) |
+| `4096` | 1,196.9 ns | 212.9 ns (**5.62×**) | 157.6 ns (**7.59×**) | 515.5 ns (**2.32×**) |
+| `65536` | 19.21 us | 3,203.8 ns (**6.00×**) | 2,583.5 ns (**7.44×**) ⚠ | 8,874.4 ns (**2.16×**) |
+
+### `bench_filter_encoding` — 列式 Filter、SelectionVector 与 Parquet 编解码 — performance_simd.md §5.5
+
+**`BM_BitUnpack`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4` | 837.2 us | 47.11 us (**17.77×**) |
+| `8` | 834.4 us | 51.77 us (**16.12×**) |
+| `12` | 861.2 us | 59.57 us (**14.46×**) |
+| `16` | 842.6 us | 66.64 us (**12.64×**) |
+
+**`BM_ByteStreamSplitDecode`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4096` | 6,441.2 ns | 608.0 ns (**10.59×**) |
+| `65536` | 113.4 us | 10.14 us (**11.19×**) |
+| `262144` | 476.4 us | 90.85 us (**5.24×**) |
+
+**`BM_DeltaDecode`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4096` | 3,163.9 ns | 2,221.2 ns (**1.42×**) |
+| `65536` | 54.75 us | 40.01 us (**1.37×**) |
+| `262144` | 262.6 us | 206.2 us (**1.27×**) |
+
+**`BM_FilterI32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `1` | 239.4 us | 79.00 us (**3.03×**) |
+| `10` | 528.0 us | 233.1 us (**2.27×**) |
+| `50` | 1.541 ms | 107.5 us (**14.33×**) ⚠ |
+| `90` | 514.9 us | 249.1 us (**2.07×**) |
+| `99` | 238.2 us | 102.2 us (**2.33×**) |
+
+**`BM_SelectionVector`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `1` | 235.1 us | 65.52 us (**3.59×**) |
+| `10` | 519.3 us | 195.8 us (**2.65×**) |
+| `50` | 1.417 ms | 75.18 us (**18.84×**) |
+| `90` | 492.0 us | 75.09 us (**6.55×**) |
+
+### `bench_text_parsing` — 文本解析 JSON/CSV/UTF-8/Base64 (simdjson, simdutf, Arrow CSV) — performance_simd.md §5.8
+
+#### JSON (simdjson / nlohmann)
+
+**`BM_JSON_Simdjson_DOM`** (baseline: `Fallback`)
+
+| Args | `Fallback` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536` | 199.7 us | 89.41 us (**2.23×**) ⚠ |
+| `2097152` | 6.759 ms | 3.082 ms (**2.19×**) |
+
+**`BM_JSON_Simdjson_Minify`** (baseline: `Fallback`)
+
+| Args | `Fallback` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536` | 121.1 us | 6,930.8 ns (**17.48×**) |
+| `2097152` | 3.980 ms | 247.8 us (**16.06×**) ⚠ |
+
+**`BM_JSON_Simdjson_OnDemand`** (baseline: `Fallback`)
+
+| Args | `Fallback` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536` | 107.6 us | 42.14 us (**2.55×**) |
+| `2097152` | 3.540 ms | 1.411 ms (**2.51×**) |
+
+#### CSV (Arrow CSV / 结构扫描)
+
+**`BM_CSV_StructuralScan`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `262144/0` | 602.0 us | 75.83 us (**7.94×**) |
+| `262144/1` | 454.2 us | 38.12 us (**11.91×**) |
+| `2097152/0` | 4.905 ms | 622.0 us (**7.89×**) |
+| `2097152/1` | 3.663 ms | 307.5 us (**11.91×**) |
+
+#### UTF-8 校验与转码 (simdutf / Arrow)
+
+**`BM_UTF8_ToUTF16_Simdutf`** (baseline: `Fallback`)
+
+| Args | `Fallback` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536/0` | 31.09 us | 3,704.0 ns (**8.39×**) |
+| `65536/1` | 139.9 us | 84.20 us (**1.66×**) |
+
+**`BM_UTF8_Validate`** (baseline: `ScalarDFA`)
+
+| Args | `ScalarDFA` (baseline) | `Simdutf_Fallback` | `Simdutf_SIMD` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: |
+| `4096/0` | 3,191.2 ns | 239.8 ns (**13.31×**) | 68.73 ns (**46.43×**) | 419.6 ns (**7.60×**) |
+| `4096/1` | 6,034.0 ns | 6,027.1 ns (**1.00×**) | 453.3 ns (**13.31×**) | 3,124.3 ns (**1.93×**) |
+| `65536/0` | 50.74 us | 3,800.8 ns (**13.35×**) ⚠ | 998.5 ns (**50.82×**) | 6,722.6 ns (**7.55×**) |
+| `65536/1` | 95.81 us | 95.91 us (**1.00×**) | 7,112.3 ns (**13.47×**) | 50.31 us (**1.90×**) |
+| `1048576/0` | 825.3 us | 62.81 us (**13.14×**) | 22.81 us (**36.17×**) | 108.4 us (**7.61×**) |
+| `1048576/1` | 1.559 ms | 1.533 ms (**1.02×**) ⚠ | 119.6 us (**13.03×**) | 812.8 us (**1.92×**) |
+
+#### Base64 (simdutf)
+
+**`BM_Base64_Decode`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `Simdutf_Fallback` | `Simdutf_SIMD` |
+| :--- | ---: | ---: | ---: |
+| `4096` | 4,296.5 ns | 2,360.4 ns (**1.82×**) | 469.8 ns (**9.15×**) |
+| `65536` | 67.67 us | 37.66 us (**1.80×**) | 6,576.6 ns (**10.29×**) |
+| `1048576` | 1.168 ms | 568.4 us (**2.05×**) | 126.6 us (**9.23×**) |
+
+**`BM_Base64_Encode`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `Simdutf_Fallback` | `Simdutf_SIMD` |
+| :--- | ---: | ---: | ---: |
+| `4096` | 3,625.1 ns | 1,951.5 ns (**1.86×**) | 359.9 ns (**10.07×**) ⚠ |
+| `65536` | 57.24 us | 29.52 us (**1.94×**) | 5,390.4 ns (**10.62×**) |
+| `1048576` | 931.0 us | 481.6 us (**1.93×**) | 120.8 us (**7.71×**) |
+
+### `bench_hash_libs` — 哈希库 XXH3/HighwayHash/Arrow Hashing32/64 — performance_simd.md §5.9
+
+#### 单块输入吞吐
+
+**`BM_HashLib_HighwayHash256`** (baseline: `Portable`)
+
+| Args | `Portable` (baseline) | `AVX2` |
+| :--- | ---: | ---: |
+| `256` | 579.0 ns | 68.15 ns (**8.50×**) |
+| `4096` | 4,580.4 ns | 475.6 ns (**9.63×**) |
+| `65536` | 67.84 us | 7,048.2 ns (**9.63×**) |
+| `1048576` | 1.094 ms | 113.6 us (**9.63×**) |
+
+**`BM_HashLib_HighwayHash64`** (baseline: `Portable`)
+
+| Args | `Portable` (baseline) | `SSE41` | `AVX2` | `Dispatch` |
+| :--- | ---: | ---: | ---: | ---: |
+| `16` | 200.6 ns | 23.37 ns (**8.58×**) | 18.65 ns (**10.76×**) | - |
+| `64` | 223.6 ns | 26.67 ns (**8.39×**) | 19.95 ns (**11.21×**) | 21.27 ns (**10.51×**) |
+| `256` | 416.2 ns | 56.79 ns (**7.33×**) | 40.59 ns (**10.25×**) | - |
+| `1024` | 1,193.5 ns | 177.5 ns (**6.72×**) | 125.0 ns (**9.55×**) | - |
+| `4096` | 4,298.5 ns | 654.7 ns (**6.57×**) | 466.7 ns (**9.21×**) | 463.8 ns (**9.27×**) |
+| `65536` | 65.96 us | 10.22 us (**6.46×**) | 7,296.7 ns (**9.04×**) | 7,174.0 ns (**9.19×**) |
+| `1048576` | 1.071 ms | 170.2 us (**6.29×**) ⚠ | 118.8 us (**9.01×**) | - |
+
+**`BM_HashLib_XXH3_128`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `AVX2` |
+| :--- | ---: | ---: |
+| `256` | 48.92 ns | 28.36 ns (**1.72×**) |
+| `4096` | 521.8 ns | 157.6 ns (**3.31×**) |
+| `65536` | 8,175.9 ns | 2,438.5 ns (**3.35×**) |
+| `1048576` | 132.7 us | 41.09 us (**3.23×**) |
+
+**`BM_HashLib_XXH3_64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SSE2` | `AVX2` |
+| :--- | ---: | ---: | ---: |
+| `16` | 7.150 ns | 4.191 ns (**1.71×**) | 4.324 ns (**1.65×**) |
+| `64` | 14.67 ns | 10.14 ns (**1.45×**) | 9.785 ns (**1.50×**) |
+| `256` | 51.81 ns | 26.62 ns (**1.95×**) ⚠ | 20.38 ns (**2.54×**) ⚠ |
+| `1024` | 184.6 ns | 76.74 ns (**2.41×**) | 43.73 ns (**4.22×**) |
+| `4096` | 720.8 ns | 290.8 ns (**2.48×**) | 149.6 ns (**4.82×**) |
+| `65536` | 9,231.7 ns | 4,556.9 ns (**2.03×**) ⚠ | 2,430.9 ns (**3.80×**) ⚠ |
+| `1048576` | 132.0 us | 73.30 us (**1.80×**) | 41.15 us (**3.21×**) |
+
+#### 定长批量键
+
+**`BM_BatchFixed_Arrow_Hashing32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `8` | 42.87 us | 43.41 us (**0.99×**) |
+| `16` | 432.8 us | 213.1 us (**2.03×**) ⚠ |
+| `24` | 725.4 us | 317.1 us (**2.29×**) |
+| `32` | 738.6 us | 312.0 us (**2.37×**) |
+| `64` | 1.010 ms | 549.9 us (**1.84×**) |
+| `512` | 8.013 ms | 6.485 ms (**1.24×**) |
+
+**`BM_BatchFixed_HighwayHash64`** (baseline: `Portable`)
+
+| Args | `Portable` (baseline) | `AVX2` |
+| :--- | ---: | ---: |
+| `8` | 13.40 ms | 1.218 ms (**11.00×**) |
+| `16` | 13.40 ms | 1.242 ms (**10.79×**) |
+| `24` | 13.63 ms | 1.269 ms (**10.74×**) |
+| `32` | 12.55 ms | 1.061 ms (**11.83×**) |
+| `64` | 14.85 ms | 1.313 ms (**11.31×**) |
+| `512` | 45.37 ms | 6.548 ms (**6.93×**) ⚠ |
+
+**`BM_BatchFixed_XXH3_64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `AVX2` |
+| :--- | ---: | ---: |
+| `8` | 179.4 us | 259.3 us (**0.69×**) |
+| `16` | 207.6 us | 233.7 us (**0.89×**) |
+| `24` | 241.2 us | 423.4 us (**0.57×**) |
+| `32` | 211.3 us | 417.7 us (**0.51×**) |
+| `64` | 411.2 us | 611.6 us (**0.67×**) |
+| `512` | 6.026 ms | 3.921 ms (**1.54×**) |
+
+#### 变长批量键
+
+**`BM_BatchVarLen_Arrow_Hashing32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `8/32` | 1.400 ms | 796.8 us (**1.76×**) |
+| `32/96` | 2.093 ms | 1.235 ms (**1.70×**) |
+| `64/256` | 3.770 ms | 2.488 ms (**1.52×**) |
+
+**`BM_BatchVarLen_HighwayHash64`** (baseline: `Portable`)
+
+| Args | `Portable` (baseline) | `AVX2` |
+| :--- | ---: | ---: |
+| `8/32` | 14.16 ms | 1.551 ms (**9.13×**) |
+| `32/96` | 18.40 ms | 2.158 ms (**8.53×**) |
+| `64/256` | 25.78 ms | 3.027 ms (**8.52×**) |
+
+**`BM_BatchVarLen_XXH3_64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `AVX2` |
+| :--- | ---: | ---: |
+| `8/32` | 626.4 us | 655.0 us (**0.96×**) |
+| `32/96` | 1.086 ms | 1.048 ms (**1.04×**) |
+| `64/256` | 2.353 ms | 2.161 ms (**1.09×**) |
+
+### `bench_hash_aggregate` — HashAggregate 与条件聚合 — performance_simd.md §5.7
+
+**`BM_ConditionalSum`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `10` | 2.350 ms | 261.6 us (**8.98×**) |
+| `50` | 5.728 ms | 261.7 us (**21.88×**) |
+| `90` | 2.079 ms | 268.4 us (**7.75×**) |
+
+**`BM_HashAgg`** (baseline: `ScalarStdMap`)
+
+| Args | `ScalarStdMap` (baseline) | `ClickHouseStyle` | `DorisSwissStyle` |
+| :--- | ---: | ---: | ---: |
+| `1000/0` | 15.59 ms | 2.599 ms (**6.00×**) | 9.040 ms (**1.72×**) |
+| `1000/1` | 16.11 ms | 16.97 ms (**0.95×**) | 9.119 ms (**1.77×**) |
+| `50000/1` | 52.58 ms | 27.89 ms (**1.89×**) | 28.49 ms (**1.85×**) |
+| `300000/1` | 391.8 ms | 69.26 ms (**5.66×**) ⚠ | 64.66 ms (**6.06×**) |
+
+### `bench_hash_join` — HashJoin (Doris/SwissTable + Bloom) — performance_simd.md §5.7
+
+**`BM_HashJoin`** (baseline: `ScalarStdMap`)
+
+| Args | `ScalarStdMap` (baseline) | `Doris_NoBloom` | `Doris_WithSIMDBloom` | `SwissSIMD_NoBloom` | `SwissSIMD_WithSIMDBloom` |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `1` | 80.52 ms | 16.97 ms (**4.75×**) | 5.992 ms (**13.44×**) | 11.27 ms (**7.14×**) | 8.125 ms (**9.91×**) |
+| `20` | 81.88 ms | 20.68 ms (**3.96×**) | 11.51 ms (**7.11×**) ⚠ | 14.33 ms (**5.72×**) | 12.68 ms (**6.46×**) ⚠ |
+| `100` | 76.55 ms | 26.32 ms (**2.91×**) | 30.48 ms (**2.51×**) | 26.90 ms (**2.85×**) | 30.45 ms (**2.51×**) |
+
+### `bench_agg_filter_bitmap` — 扩展分类 1–3：含 NULL 聚合 / 过滤重排 / 位图操作 — docs/benchmark_report_5reps.md §2.1–2.3
+
+#### 分类1 简单聚合 (含 NULL)
+
+**`BM_AggNull_AvgF64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `ClickHouse` | `DorisBitmap` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: |
+| `1048576/0` | 2.454 ms | 669.4 us (**3.67×**) | 593.4 us (**4.14×**) ⚠ | 593.5 us (**4.14×**) |
+| `1048576/10` | 3.785 ms | 703.2 us (**5.38×**) ⚠ | 421.4 us (**8.98×**) | 4.417 ms (**0.86×**) |
+| `1048576/50` | 10.10 ms | 666.4 us (**15.16×**) | 409.0 us (**24.70×**) | 6.926 ms (**1.46×**) |
+
+**`BM_AggNull_AvgI64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `ClickHouse` | `DorisBitmap` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: |
+| `1048576/0` | 854.3 us | 416.4 us (**2.05×**) | 392.2 us (**2.18×**) | 972.0 us (**0.88×**) ⚠ |
+| `1048576/10` | 2.257 ms | 426.4 us (**5.29×**) | 389.7 us (**5.79×**) | 6.251 ms (**0.36×**) |
+| `1048576/50` | 5.795 ms | 428.9 us (**13.51×**) | 390.9 us (**14.82×**) | 11.09 ms (**0.52×**) |
+
+**`BM_AggNull_Count`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `ClickHouse` | `DorisBitmap` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: |
+| `65536/10` | 33.97 us | 1,212.6 ns (**28.01×**) | 253.8 ns (**133.84×**) | 2,521.0 ns (**13.47×**) |
+| `1048576/0` | 555.0 us | 24.69 us (**22.48×**) | 4,311.4 ns (**128.74×**) | 2,049.3 ns (**270.84×**) |
+| `1048576/10` | 554.1 us | 23.55 us (**23.53×**) | 4,342.9 ns (**127.59×**) | 8,705.8 ns (**63.65×**) |
+| `1048576/50` | 550.6 us | 24.03 us (**22.91×**) | 4,329.7 ns (**127.17×**) | 8,725.4 ns (**63.10×**) |
+
+**`BM_AggNull_MinMaxF64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `ClickHouse` | `DorisBitmap` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: |
+| `65536/10` | 127.2 us | 30.71 us (**4.14×**) | 30.02 us (**4.24×**) | 539.3 us (**0.24×**) |
+| `1048576/0` | 1.679 ms | 555.4 us (**3.02×**) | 398.5 us (**4.21×**) | 6.788 ms (**0.25×**) |
+| `1048576/10` | 2.173 ms | 562.4 us (**3.86×**) | 550.3 us (**3.95×**) | 8.709 ms (**0.25×**) |
+| `1048576/50` | 5.828 ms | 562.1 us (**10.37×**) | 564.4 us (**10.33×**) | 11.34 ms (**0.51×**) |
+
+**`BM_AggNull_MinMaxI64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `ClickHouse` | `DorisBitmap` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: |
+| `65536/10` | 139.2 us | 47.03 us (**2.96×**) | 46.49 us (**2.99×**) | 369.9 us (**0.38×**) |
+| `1048576/0` | 1.253 ms | 793.5 us (**1.58×**) | 486.6 us (**2.57×**) | 577.2 us (**2.17×**) |
+| `1048576/10` | 2.344 ms | 804.5 us (**2.91×**) | 815.2 us (**2.88×**) | 5.988 ms (**0.39×**) |
+| `1048576/50` | 5.972 ms | 810.5 us (**7.37×**) | 798.4 us (**7.48×**) | 10.73 ms (**0.56×**) |
+
+**`BM_AggNull_SumF64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `ClickHouse` | `DorisBitmap` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: |
+| `65536/10` | 142.5 us | 14.89 us (**9.57×**) | 14.98 us (**9.51×**) | 270.3 us (**0.53×**) |
+| `1048576/0` | 1.657 ms | 436.6 us (**3.80×**) | 395.6 us (**4.19×**) | 595.6 us (**2.78×**) |
+| `1048576/10` | 2.411 ms | 448.7 us (**5.37×**) ⚠ | 430.9 us (**5.59×**) | 4.399 ms (**0.55×**) |
+| `1048576/50` | 6.747 ms | 434.5 us (**15.53×**) | 423.6 us (**15.93×**) | 6.870 ms (**0.98×**) |
+
+**`BM_AggNull_SumI64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `ClickHouse` | `DorisBitmap` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: |
+| `65536/0` | 51.71 us | 13.39 us (**3.86×**) ⚠ | 8,175.7 ns (**6.33×**) | 13.31 us (**3.89×**) |
+| `65536/10` | 133.4 us | 13.24 us (**10.08×**) | 13.22 us (**10.10×**) | 182.7 us (**0.73×**) ⚠ |
+| `65536/50` | 360.7 us | 13.54 us (**26.64×**) | 13.34 us (**27.04×**) | 284.6 us (**1.27×**) |
+| `1048576/0` | 866.1 us | 442.2 us (**1.96×**) ⚠ | 386.0 us (**2.24×**) ⚠ | 378.7 us (**2.29×**) ⚠ |
+| `1048576/10` | 2.260 ms | 452.6 us (**4.99×**) ⚠ | 417.7 us (**5.41×**) ⚠ | 3.014 ms (**0.75×**) ⚠ |
+| `1048576/50` | 5.893 ms | 437.4 us (**13.47×**) | 443.5 us (**13.29×**) | 4.667 ms (**1.26×**) |
+
+#### 分类2 过滤与重排
+
+**`BM_FilterPredI32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `ClickHouse` | `DorisLUT` | `Arrow` | `FusedDorisLUT` |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `65536/10` | 137.3 us | 13.93 us (**9.86×**) | 13.91 us (**9.87×**) | 77.58 us (**1.77×**) | - |
+| `65536/50` | 350.5 us | 50.86 us (**6.89×**) | 14.10 us (**24.86×**) | 267.8 us (**1.31×**) ⚠ | - |
+| `1048576/1` | 1.026 ms | 188.6 us (**5.44×**) | 226.5 us (**4.53×**) | 267.6 us (**3.83×**) | 278.3 us (**3.69×**) |
+| `1048576/10` | 2.290 ms | 385.9 us (**5.93×**) | 264.5 us (**8.66×**) | 1.276 ms (**1.80×**) | 277.5 us (**8.25×**) |
+| `1048576/50` | 5.745 ms | 874.7 us (**6.57×**) | 329.2 us (**17.45×**) | 4.429 ms (**1.30×**) | 316.8 us (**18.14×**) |
+| `1048576/90` | 2.076 ms | 1.327 ms (**1.56×**) | 400.3 us (**5.19×**) | 2.138 ms (**0.97×**) | 382.7 us (**5.42×**) |
+
+**`BM_SelVec`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `DorisLUT` | `Tzcnt` |
+| :--- | ---: | ---: | ---: |
+| `1` | 1.464 ms | 192.0 us (**7.62×**) | 142.1 us (**10.30×**) |
+| `10` | 2.306 ms | 204.3 us (**11.29×**) | 342.2 us (**6.74×**) |
+| `50` | 5.694 ms | 203.9 us (**27.93×**) | 740.9 us (**7.69×**) |
+| `90` | 2.046 ms | 238.0 us (**8.60×**) | 1.145 ms (**1.79×**) |
+
+**`BM_TakeGatherI32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `Prefetch` | `GatherSIMD` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: |
+| `65536/0` | 41.75 us | 64.46 us (**0.65×**) | 96.92 us (**0.43×**) | 56.38 us (**0.74×**) |
+| `65536/1` | 44.18 us | 64.92 us (**0.68×**) | 96.47 us (**0.46×**) | 55.82 us (**0.79×**) |
+| `65536/2` | 59.26 us | 68.83 us (**0.86×**) | 98.07 us (**0.60×**) | 61.48 us (**0.96×**) |
+| `4194304/0` | 39.96 us | 64.65 us (**0.62×**) | 95.08 us (**0.42×**) | 57.18 us (**0.70×**) |
+| `4194304/1` | 56.22 us | 71.60 us (**0.79×**) | 98.98 us (**0.57×**) | 72.99 us (**0.77×**) |
+| `4194304/2` | 606.1 us | 599.7 us (**1.01×**) | 649.4 us (**0.93×**) | 491.9 us (**1.23×**) |
+
+**`BM_TakeGatherI64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `Prefetch` | `GatherSIMD` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: |
+| `65536/0` | 57.56 us | 67.08 us (**0.86×**) | 195.3 us (**0.29×**) | 67.64 us (**0.85×**) |
+| `65536/1` | 56.23 us | 67.99 us (**0.83×**) | 194.6 us (**0.29×**) | 66.25 us (**0.85×**) |
+| `65536/2` | 74.99 us | 84.92 us (**0.88×**) | 198.4 us (**0.38×**) | 86.66 us (**0.87×**) |
+| `4194304/0` | 49.66 us | 65.66 us (**0.76×**) | 194.5 us (**0.26×**) | 64.55 us (**0.77×**) |
+| `4194304/1` | 101.8 us | 104.6 us (**0.97×**) | 204.6 us (**0.50×**) | 112.5 us (**0.90×**) |
+| `4194304/2` | 821.8 us | 788.8 us (**1.04×**) | 864.1 us (**0.95×**) | 614.2 us (**1.34×**) |
+
+#### 分类3 位图操作
+
+**`BM_BitmapOps_And`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `Arrow` |
+| :--- | ---: | ---: | ---: |
+| `65536` | 803.8 ns | 239.2 ns (**3.36×**) | 490.3 ns (**1.64×**) |
+| `524288` | 6,534.5 ns | 3,218.7 ns (**2.03×**) | 5,070.1 ns (**1.29×**) |
+| `8388608` | 148.3 us | 132.5 us (**1.12×**) ⚠ | 136.7 us (**1.08×**) |
+
+**`BM_BitmapOps_BitsToBytes`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536` | 29.04 us | 1,960.2 ns (**14.81×**) |
+| `524288` | 232.2 us | 15.84 us (**14.66×**) |
+| `8388608` | 3.910 ms | 523.1 us (**7.47×**) ⚠ |
+
+**`BM_BitmapOps_BitsToIndexes`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `Tzcnt` | `SimdLut` | `Bmi2` |
+| :--- | ---: | ---: | ---: | ---: |
+| `524288/1` | 874.6 us | 54.91 us (**15.93×**) | 90.16 us (**9.70×**) | 91.59 us (**9.55×**) |
+| `524288/10` | 1.342 ms | 142.0 us (**9.45×**) | 103.0 us (**13.03×**) | 116.6 us (**11.51×**) |
+| `524288/50` | 3.290 ms | 368.3 us (**8.93×**) ⚠ | 102.5 us (**32.09×**) ⚠ | 115.1 us (**28.59×**) ⚠ |
+| `8388608/10` | 19.41 ms | 2.420 ms (**8.02×**) ⚠ | 1.741 ms (**11.15×**) ⚠ | 1.955 ms (**9.93×**) ⚠ |
+
+**`BM_BitmapOps_BytesToBits`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536` | 278.7 us | 2,082.0 ns (**133.86×**) |
+| `524288` | 2.416 ms | 16.44 us (**146.92×**) |
+| `8388608` | 39.17 ms | 453.8 us (**86.33×**) |
+
+**`BM_BitmapOps_Or`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `Arrow` |
+| :--- | ---: | ---: | ---: |
+| `65536` | 818.2 ns | 241.3 ns (**3.39×**) | 498.8 ns (**1.64×**) |
+| `524288` | 6,835.9 ns | 3,214.8 ns (**2.13×**) | 5,005.2 ns (**1.37×**) |
+| `8388608` | 152.6 us | 133.9 us (**1.14×**) | 134.8 us (**1.13×**) |
+
+**`BM_BitmapOps_Popcount`** (baseline: `ScalarLUT`)
+
+| Args | `ScalarLUT` (baseline) | `HwU64` | `SIMD` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: |
+| `65536` | 9,685.0 ns | 613.4 ns (**15.79×**) | 253.1 ns (**38.27×**) | 420.8 ns (**23.02×**) |
+| `524288` | 78.49 us | 4,905.9 ns (**16.00×**) | 2,188.3 ns (**35.87×**) | 3,186.7 ns (**24.63×**) |
+| `8388608` | 1.255 ms | 79.38 us (**15.81×**) | 43.31 us (**28.98×**) | 54.39 us (**23.08×**) |
+
+### `bench_codec_string` — 扩展分类 4–5：编解码与压缩 / 字符串扩展 — docs/benchmark_report_5reps.md §2.4–2.5
+
+#### 分类4 编解码与压缩
+
+**`BM_BitPack12`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536` | 51.49 us | 13.43 us (**3.83×**) |
+
+**`BM_BitPack4`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536` | 38.71 us | 5,756.2 ns (**6.72×**) |
+
+**`BM_BitUnpack12`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536` | 52.49 us | 11.78 us (**4.46×**) |
+
+**`BM_BitUnpack4`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536` | 35.35 us | 7,276.3 ns (**4.86×**) |
+
+**`BM_ByteStreamSplitDecode_F32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `Parquet` |
+| :--- | ---: | ---: | ---: |
+| `65536` | 116.9 us | 9,541.7 ns (**12.25×**) | 24.58 us (**4.76×**) |
+| `262144` | 473.5 us | 88.14 us (**5.37×**) | 119.3 us (**3.97×**) |
+
+**`BM_ByteStreamSplitDecode_F64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `Parquet` |
+| :--- | ---: | ---: | ---: |
+| `65536` | 233.5 us | 30.39 us (**7.68×**) | 84.49 us (**2.76×**) |
+| `262144` | 954.0 us | 182.1 us (**5.24×**) | 341.8 us (**2.79×**) |
+
+**`BM_ByteStreamSplitEncode_F32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `Parquet` |
+| :--- | ---: | ---: | ---: |
+| `65536` | 129.5 us | 15.21 us (**8.51×**) | 47.24 us (**2.74×**) |
+| `262144` | 525.5 us | 94.64 us (**5.55×**) | 257.8 us (**2.04×**) |
+
+**`BM_ByteStreamSplitEncode_F64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `Parquet` |
+| :--- | ---: | ---: | ---: |
+| `65536` | 348.5 us | 58.46 us (**5.96×**) | 162.9 us (**2.14×**) |
+| `262144` | 1.408 ms | 256.4 us (**5.49×**) | 717.8 us (**1.96×**) |
+
+**`BM_DeltaDecode_I32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536` | 39.49 us | 18.66 us (**2.12×**) |
+| `1048576` | 702.3 us | 432.6 us (**1.62×**) |
+
+**`BM_DeltaDecode_I64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536` | 51.38 us | 35.08 us (**1.46×**) |
+| `1048576` | 1.005 ms | 900.4 us (**1.12×**) |
+
+**`BM_DeltaEncode_I32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536` | 51.89 us | 9,393.9 ns (**5.52×**) |
+| `1048576` | 870.0 us | 383.3 us (**2.27×**) |
+
+**`BM_DeltaEncode_I64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `65536` | 54.09 us | 24.73 us (**2.19×**) |
+| `1048576` | 1.053 ms | 838.3 us (**1.26×**) ⚠ |
+
+**`BM_DictDecode_F32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `ArrowTake` |
+| :--- | ---: | ---: | ---: |
+| `256` | 163.9 us | 388.2 us (**0.42×**) | 223.5 us (**0.73×**) |
+| `16384` | 209.4 us | 400.5 us (**0.52×**) | 226.8 us (**0.92×**) |
+
+**`BM_DictDecode_I64`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `ArrowTake` |
+| :--- | ---: | ---: | ---: |
+| `256` | 177.9 us | 781.4 us (**0.23×**) | 195.8 us (**0.91×**) |
+| `16384` | 239.1 us | 789.7 us (**0.30×**) | 254.9 us (**0.94×**) |
+
+**`BM_DictEncode_I64`** (baseline: `StdMap`)
+
+| Args | `StdMap` (baseline) | `SwissSIMD` | `Arrow` |
+| :--- | ---: | ---: | ---: |
+| `100` | 4.269 ms | 1.479 ms (**2.89×**) | 6.802 ms (**0.63×**) |
+| `10000` | 5.985 ms | 2.137 ms (**2.80×**) | 5.514 ms (**1.09×**) ⚠ |
+
+**`BM_RleDecode_I32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4` | 760.2 us | 530.3 us (**1.43×**) |
+| `32` | 206.1 us | 117.4 us (**1.76×**) |
+| `256` | 120.3 us | 41.69 us (**2.89×**) |
+
+**`BM_RleEncode_I32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` |
+| :--- | ---: | ---: |
+| `4` | 797.8 us | 236.8 us (**3.37×**) |
+| `32` | 274.3 us | 97.67 us (**2.81×**) |
+| `256` | 152.6 us | 41.87 us (**3.65×**) |
+
+#### 分类5 字符串扩展
+
+**`BM_Fixed16Cmp`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `Memcmp` | `SIMD` |
+| :--- | ---: | ---: | ---: |
+| `65536` | 534.2 us | 567.5 us (**0.94×**) | 121.0 us (**4.41×**) ⚠ |
+
+**`BM_Fixed16Eq`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `Memcmp` | `SIMD` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: |
+| `65536` | 438.0 us | 98.64 us (**4.44×**) | 105.6 us (**4.15×**) | 413.8 us (**1.06×**) |
+
+**`BM_LikeMatch`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `Arrow` |
+| :--- | ---: | ---: | ---: |
+| `0` | 1.517 ms | 123.3 us (**12.30×**) | 2.662 ms (**0.57×**) ⚠ |
+| `1` | 118.6 us | 34.43 us (**3.44×**) | 116.0 us (**1.02×**) |
+| `2` | 1.514 ms | 40.36 us (**37.52×**) | 155.7 us (**9.72×**) |
+| `3` | 1.626 ms | 264.9 us (**6.14×**) ⚠ | 4.063 ms (**0.40×**) ⚠ |
+
+**`BM_RegexMatch`** (baseline: `RE2`)
+
+| Args | `RE2` (baseline) | `StdRegex` | `SIMDPrefilter_StdRegex` | `SIMDPrefilter_RE2` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `-` | 507.3 us | 7.523 ms (**0.07×**) | 837.4 us (**0.61×**) | 132.3 us (**3.84×**) | 562.1 us (**0.90×**) |
+
+**`BM_StringSplit`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `Arrow` |
+| :--- | ---: | ---: | ---: |
+| `65536` | 97.30 us | 19.76 us (**4.92×**) ⚠ | 287.1 us (**0.34×**) |
+| `1048576` | 1.581 ms | 255.9 us (**6.18×**) | 4.463 ms (**0.35×**) |
+
+**`BM_SubstrSearch`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `Memmem` | `SIMD_1Char` | `SIMD_2Char` | `Volnitsky` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `65536/4` | 42.78 us | 29.24 us (**1.46×**) | 43.93 us (**0.97×**) | 6,002.7 ns (**7.13×**) | 13.28 us (**3.22×**) ⚠ | 241.0 us (**0.18×**) |
+| `65536/8` | 35.78 us | 13.22 us (**2.71×**) | 20.69 us (**1.73×**) ⚠ | 4,418.1 ns (**8.10×**) | 6,591.1 ns (**5.43×**) | 218.2 us (**0.16×**) |
+| `65536/16` | 42.00 us | 6,042.1 ns (**6.95×**) | 42.61 us (**0.99×**) ⚠ | 6,899.5 ns (**6.09×**) | 4,342.4 ns (**9.67×**) | 242.1 us (**0.17×**) |
+| `1048576/4` | 695.8 us | 514.0 us (**1.35×**) | 664.2 us (**1.05×**) | 97.53 us (**7.13×**) | 196.2 us (**3.55×**) | 3.846 ms (**0.18×**) |
+| `1048576/8` | 563.1 us | 230.3 us (**2.44×**) | 405.1 us (**1.39×**) | 74.07 us (**7.60×**) ⚠ | 109.2 us (**5.16×**) | 3.411 ms (**0.17×**) |
+| `1048576/16` | 660.2 us | 101.0 us (**6.53×**) | 694.3 us (**0.95×**) | 111.0 us (**5.95×**) ⚠ | 70.62 us (**9.35×**) ⚠ | 3.855 ms (**0.17×**) |
+
+**`BM_VarlenStrEq`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `Memcmp` | `SIMD` | `Arrow` |
+| :--- | ---: | ---: | ---: | ---: |
+| `65536` | 1.985 ms | 628.5 us (**3.16×**) | 547.0 us (**3.63×**) | 695.2 us (**2.86×**) |
+
+### `bench_hashtable_bloom` — 扩展分类 6：哈希表与 Bloom Filter — docs/benchmark_report_5reps.md §2.6
+
+#### 分类6 哈希表与 Bloom
+
+**`BM_BloomInsert`** (baseline: `StandardScalarK7`)
+
+| Args | `StandardScalarK7` (baseline) | `ParquetSBBF_Scalar` | `ParquetSBBF_SIMD` | `VeloxDoris_PrefetchUnrolled` |
+| :--- | ---: | ---: | ---: | ---: |
+| `65536` | 917.8 us | 857.7 us (**1.07×**) | 228.1 us (**4.02×**) | 248.2 us (**3.70×**) |
+| `4194304` | 2.215 ms | 1.727 ms (**1.28×**) | 418.0 us (**5.30×**) | 392.4 us (**5.65×**) |
+
+**`BM_BloomProbe`** (baseline: `StandardScalarK7`)
+
+| Args | `StandardScalarK7` (baseline) | `ParquetSBBF_Scalar` | `ParquetSBBF_SIMD` | `VeloxDoris_PrefetchUnrolled` |
+| :--- | ---: | ---: | ---: | ---: |
+| `65536/1` | 2.219 ms | 2.193 ms (**1.01×**) | 322.2 us (**6.89×**) | 399.3 us (**5.56×**) |
+| `65536/50` | 1.908 ms | 1.783 ms (**1.07×**) | 325.6 us (**5.86×**) | 394.7 us (**4.83×**) |
+| `65536/100` | 1.104 ms | 982.4 us (**1.12×**) | 320.5 us (**3.44×**) | 397.0 us (**2.78×**) |
+| `4194304/1` | 3.343 ms | 2.666 ms (**1.25×**) | 573.9 us (**5.82×**) | 424.8 us (**7.87×**) |
+| `4194304/50` | 3.122 ms | 2.619 ms (**1.19×**) | 568.2 us (**5.49×**) | 418.5 us (**7.46×**) |
+| `4194304/100` | 2.155 ms | 1.554 ms (**1.39×**) | 562.8 us (**3.83×**) | 420.9 us (**5.12×**) |
+
+**`BM_CtrlTagMatch16`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SwissSIMD` |
+| :--- | ---: | ---: |
+| `65536` | 937.7 us | 98.62 us (**9.51×**) |
+
+**`BM_F14TagMatch14`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `AVX2DualChunk` |
+| :--- | ---: | ---: | ---: |
+| `65536` | 794.9 us | 126.3 us (**6.29×**) | 73.68 us (**10.79×**) |
+
+**`BM_HashTableProbe`** (baseline: `StdUnorderedMap`)
+
+| Args | `StdUnorderedMap` (baseline) | `ClickHouseOpenAddr` | `SwissTableSIMD` | `MetaF14Chunk` | `AbslFlatHashMap` |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `4096/50/10` | 1.777 ms | 1.296 ms (**1.37×**) | 485.6 us (**3.66×**) | 569.7 us (**3.12×**) | 443.6 us (**4.01×**) |
+| `4096/50/90` | 944.3 us | 922.4 us (**1.02×**) | 470.0 us (**2.01×**) | 577.2 us (**1.64×**) | 421.9 us (**2.24×**) |
+| `4096/85/10` | 2.252 ms | 2.894 ms (**0.78×**) | 1.200 ms (**1.88×**) | 1.186 ms (**1.90×**) | 1.027 ms (**2.19×**) |
+| `4096/85/90` | 1.574 ms | 1.561 ms (**1.01×**) | 641.3 us (**2.45×**) | 822.0 us (**1.92×**) | 552.4 us (**2.85×**) |
+| `262144/50/10` | 2.756 ms | 1.581 ms (**1.74×**) | 667.5 us (**4.13×**) | 671.9 us (**4.10×**) | 630.8 us (**4.37×**) |
+| `262144/50/90` | 1.793 ms | 1.051 ms (**1.71×**) | 770.4 us (**2.33×**) | 787.3 us (**2.28×**) | 704.9 us (**2.54×**) |
+| `262144/85/10` | 5.176 ms | 3.991 ms (**1.30×**) ⚠ | 1.570 ms (**3.30×**) ⚠ | 1.501 ms (**3.45×**) ⚠ | 1.341 ms (**3.86×**) ⚠ |
+| `262144/85/90` | 3.639 ms | 2.010 ms (**1.81×**) ⚠ | 989.2 us (**3.68×**) ⚠ | 1.157 ms (**3.14×**) ⚠ | 918.9 us (**3.96×**) ⚠ |
+
+### `bench_sort_vector` — 扩展分类 7–8：排序与集合 / 向量检索 — docs/benchmark_report_5reps.md §2.7–2.8
+
+#### 分类7 排序与集合
+
+**`BM_IntersectU32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `Galloping` | `SIMD` | `SIMDGalloping` | `CRoaring` | `CRoaring_AndCard` |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `0` | 876.0 us | 897.9 us (**0.98×**) | 133.8 us (**6.55×**) | 834.2 us (**1.05×**) | 28.06 us (**31.21×**) | 2,207.9 ns (**396.75×**) |
+| `1` | 889.3 us | 823.8 us (**1.08×**) | 159.6 us (**5.57×**) | 429.1 us (**2.07×**) | 86.60 us (**10.27×**) | 64.44 us (**13.80×**) |
+| `2` | 630.6 us | 46.53 us (**13.55×**) | 186.6 us (**3.38×**) | 43.22 us (**14.59×**) | 17.43 us (**36.18×**) | 33.81 us (**18.65×**) |
+
+**`BM_MergeI32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `Std` | `SIMD` |
+| :--- | ---: | ---: | ---: |
+| `4096` | 20.61 us | 17.23 us (**1.20×**) | 3,915.8 ns (**5.26×**) |
+| `65536` | 345.0 us | 363.6 us (**0.95×**) | 62.22 us (**5.55×**) |
+| `524288` | 2.860 ms | 2.917 ms (**0.98×**) | 511.4 us (**5.59×**) |
+
+**`BM_SortF32`** (baseline: `Std`)
+
+| Args | `Std` (baseline) | `SIMD` | `VQSort` |
+| :--- | ---: | ---: | ---: |
+| `4096/0` | 253.8 us | 43.19 us (**5.87×**) | 24.37 us (**10.41×**) |
+| `65536/0` | 5.651 ms | 1.580 ms (**3.58×**) | 470.9 us (**12.00×**) |
+| `65536/1` | 1.012 ms | 1.032 ms (**0.98×**) | 486.3 us (**2.08×**) |
+| `65536/2` | 2.473 ms | 286.7 us (**8.62×**) | 108.0 us (**22.89×**) |
+| `524288/0` | 53.89 ms | 14.09 ms (**3.82×**) | 4.300 ms (**12.53×**) |
+
+**`BM_SortI32`** (baseline: `Std`)
+
+| Args | `Std` (baseline) | `SIMD` | `VQSort` |
+| :--- | ---: | ---: | ---: |
+| `4096/0` | 209.1 us | 36.27 us (**5.77×**) | 21.47 us (**9.74×**) |
+| `4096/1` | 40.64 us | 28.13 us (**1.44×**) | 22.32 us (**1.82×**) |
+| `4096/2` | 102.3 us | 9,838.4 ns (**10.40×**) | 7,269.2 ns (**14.07×**) |
+| `65536/0` | 4.658 ms | 1.472 ms (**3.16×**) | 412.6 us (**11.29×**) |
+| `65536/1` | 980.0 us | 983.5 us (**1.00×**) | 411.3 us (**2.38×**) |
+| `65536/2` | 1.999 ms | 268.8 us (**7.44×**) | 76.22 us (**26.23×**) |
+| `524288/0` | 43.91 ms | 13.59 ms (**3.23×**) | 3.727 ms (**11.78×**) |
+| `524288/1` | 8.806 ms | 8.651 ms (**1.02×**) | 3.812 ms (**2.31×**) |
+| `524288/2` | 17.45 ms | 2.208 ms (**7.90×**) | 679.4 us (**25.69×**) |
+
+**`BM_SortI64`** (baseline: `Std`)
+
+| Args | `Std` (baseline) | `SIMD` | `VQSort` |
+| :--- | ---: | ---: | ---: |
+| `4096/0` | 211.8 us | 108.1 us (**1.96×**) | 56.12 us (**3.77×**) |
+| `65536/0` | 4.820 ms | 2.825 ms (**1.71×**) | 1.077 ms (**4.48×**) |
+| `65536/1` | 1.008 ms | 1.820 ms (**0.55×**) | 1.078 ms (**0.93×**) |
+| `65536/2` | 1.989 ms | 620.3 us (**3.21×**) | 165.7 us (**12.00×**) |
+| `524288/0` | 45.43 ms | 27.25 ms (**1.67×**) | 9.783 ms (**4.64×**) |
+
+#### 分类8 向量检索
+
+**`BM_BatchCosineF32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `SimSIMD` |
+| :--- | ---: | ---: | ---: |
+| `-` | 19.82 ms | 5.003 ms (**3.96×**) | 5.561 ms (**3.56×**) |
+
+**`BM_BatchDotF32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `SIMD4x` | `SimSIMD` |
+| :--- | ---: | ---: | ---: | ---: |
+| `-` | 19.69 ms | 4.671 ms (**4.21×**) | 4.443 ms (**4.43×**) | 4.784 ms (**4.11×**) |
+
+**`BM_BatchL2SqF32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `SIMD4x` | `SimSIMD` |
+| :--- | ---: | ---: | ---: | ---: |
+| `-` | 19.96 ms | 4.984 ms (**4.00×**) | 4.745 ms (**4.21×**) | 5.109 ms (**3.91×**) |
+
+**`BM_VecCosineF32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `SimSIMD_Serial` | `SimSIMD` |
+| :--- | ---: | ---: | ---: | ---: |
+| `128` | 189.2 ns | 28.06 ns (**6.74×**) | 215.9 ns (**0.88×**) | 38.34 ns (**4.93×**) |
+| `384` | 581.7 ns | 60.06 ns (**9.69×**) | 648.7 ns (**0.90×**) | 93.70 ns (**6.21×**) |
+| `768` | 1,167.2 ns | 90.58 ns (**12.89×**) | 1,184.9 ns (**0.99×**) | 179.0 ns (**6.52×**) |
+| `1536` | 2,389.0 ns | 151.3 ns (**15.79×**) | 2,376.8 ns (**1.01×**) | 344.2 ns (**6.94×**) |
+
+**`BM_VecDotF32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `Faiss16` | `SIMD` | `SimSIMD_Serial` | `SimSIMD` |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `128` | 167.8 ns | 12.26 ns (**13.69×**) | 10.76 ns (**15.60×**) | 122.9 ns (**1.37×**) | 15.90 ns (**10.55×**) |
+| `384` | 567.9 ns | 36.49 ns (**15.56×**) | 28.87 ns (**19.67×**) | 519.1 ns (**1.09×**) | 51.74 ns (**10.98×**) |
+| `768` | 1,170.1 ns | 72.84 ns (**16.06×**) | 49.06 ns (**23.85×**) | 1,121.2 ns (**1.04×**) | 114.7 ns (**10.21×**) |
+| `1536` | 2,350.1 ns | 158.1 ns (**14.86×**) | 93.79 ns (**25.06×**) | 2,303.2 ns (**1.02×**) | 260.2 ns (**9.03×**) |
+
+**`BM_VecDotI8`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `SimSIMD_Serial` | `SimSIMD` |
+| :--- | ---: | ---: | ---: | ---: |
+| `768` | 463.0 ns | 42.74 ns (**10.83×**) | 222.4 ns (**2.08×**) | 58.09 ns (**7.97×**) |
+
+**`BM_VecL2SqF32`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `Faiss16` | `SIMD` | `SimSIMD_Serial` | `SimSIMD` |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| `128` | 179.2 ns | 14.27 ns (**12.56×**) | 13.38 ns (**13.39×**) | 128.2 ns (**1.40×**) | 19.87 ns (**9.02×**) |
+| `384` | 580.7 ns | 40.42 ns (**14.37×**) | 34.98 ns (**16.60×**) | 525.4 ns (**1.11×**) | 61.24 ns (**9.48×**) |
+| `768` | 1,196.2 ns | 76.68 ns (**15.60×**) | 61.11 ns (**19.58×**) | 1,120.3 ns (**1.07×**) | 135.3 ns (**8.84×**) |
+| `1536` | 2,348.0 ns | 164.9 ns (**14.24×**) | 114.2 ns (**20.56×**) | 2,321.4 ns (**1.01×**) | 303.1 ns (**7.75×**) |
+
+**`BM_VecL2SqI8`** (baseline: `Scalar`)
+
+| Args | `Scalar` (baseline) | `SIMD` | `SimSIMD_Serial` | `SimSIMD` |
+| :--- | ---: | ---: | ---: | ---: |
+| `768` | 609.7 ns | 50.64 ns (**12.04×**) | 59.09 ns (**10.32×**) | 58.63 ns (**10.40×**) |
+
+### 5.3 Unpaired Families / Cases
+
+- **`bench_text_parsing`** (4): `BM_CSV_Arrow_BlockParser`, `BM_CSV_Arrow_TableReader`, `BM_CSV_Scalar_Parse`, `BM_JSON_Nlohmann_ParseSum`
+- **`bench_hash_libs`** (8): `BM_BatchFixed_Arrow_Hashing64_Scalar`, `BM_BatchVarLen_Arrow_ComputeStringHash`, `BM_BatchVarLen_Arrow_Hashing64_Scalar`, `BM_HashLib_Arrow_ComputeStringHash`, `BM_HashLib_CRC32C_HW`, `BM_HashLib_SipHash24_Scalar`, `BM_HashLib_XXH32`, `BM_HashLib_XXH64`
+- **`bench_codec_string`** (10): `BM_ArrowCodec_LZ4Frame_Compress`, `BM_ArrowCodec_LZ4Frame_Decompress`, `BM_ArrowCodec_LZ4Raw_Compress`, `BM_ArrowCodec_LZ4Raw_Decompress`, `BM_ArrowCodec_Snappy_Compress`, `BM_ArrowCodec_Snappy_Decompress`, `BM_LZ4_Compress`, `BM_LZ4_Decompress`, `BM_Snappy_Compress`, `BM_Snappy_Decompress`
+- **`bench_hashtable_bloom`** (1): `BM_CtrlTagMatch32_AVX2DualGroup`
+
+## 6. Full Per-Suite Statistical Tables
 
 ### `bench_compute` (36 cases)
 
@@ -1104,66 +2094,6 @@
 | `BM_BitmapOps_BitsToIndexes_Bmi2/524288/50` | 115.2 ± 1.0 us | 115.1 us | 0.83% | 115.6 ± 1.0 us | 0.91% | 542.77 MiB/s | 4.55 G/s | 64KB_L2 density=50% |
 | `BM_BitmapOps_BitsToIndexes_Bmi2/8388608/10` | 1.953 ± 0.039 ms | 1.955 ms | 2.02% | 1.994 ± 0.075 ms | 3.74% | 512.32 MiB/s | 4.30 G/s | 1MB_L3_DRAM density=10% |
 
-### `bench_agg_arrow_none` (55 cases)
-
-| Benchmark | CPU Mean ± StdDev | CPU Median | CPU CV% | Real Mean ± StdDev | Real CV% | Bytes/s (mean) | Items/s (mean) | Label |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| `BM_AggNull_SumI64_Arrow/65536/0` | 29.68 ± 0.39 us | 29.77 us | 1.33% | 29.86 ± 0.55 us | 1.84% | 16.46 GiB/s | 2.21 G/s | null=0% |
-| `BM_AggNull_SumI64_Arrow/65536/10` | 169.1 ± 3.5 us | 169.1 us | 2.05% | 174.6 ± 9.9 us | 5.70% | 2.89 GiB/s | 387.80 M/s | null=10% |
-| `BM_AggNull_SumI64_Arrow/65536/50` | 312.3 ± 9.9 us | 312.4 us | 3.17% | 316.0 ± 15.3 us | 4.84% | 1.56 GiB/s | 210.03 M/s | null=50% |
-| `BM_AggNull_SumI64_Arrow/1048576/0` | 439.7 ± 5.4 us | 439.9 us | 1.23% | 444.3 ± 9.4 us | 2.12% | 17.77 GiB/s | 2.39 G/s | null=0% |
-| `BM_AggNull_SumI64_Arrow/1048576/10` | 2.845 ± 0.043 ms | 2.831 ms | 1.50% | 2.851 ± 0.048 ms | 1.67% | 2.75 GiB/s | 368.65 M/s | null=10% |
-| `BM_AggNull_SumI64_Arrow/1048576/50` | 4.942 ± 0.124 ms | 4.925 ms | 2.50% | 4.955 ± 0.124 ms | 2.50% | 1.58 GiB/s | 212.28 M/s | null=50% |
-| `BM_AggNull_SumF64_Arrow/65536/10` | 231.8 ± 3.6 us | 229.8 us | 1.55% | 232.9 ± 4.5 us | 1.94% | 2.11 GiB/s | 282.84 M/s | null=10% |
-| `BM_AggNull_SumF64_Arrow/1048576/0` | 606.2 ± 7.9 us | 607.7 us | 1.30% | 607.2 ± 8.5 us | 1.40% | 12.89 GiB/s | 1.73 G/s | null=0% |
-| `BM_AggNull_SumF64_Arrow/1048576/10` | 3.706 ± 0.024 ms | 3.697 ms | 0.65% | 3.722 ± 0.028 ms | 0.76% | 2.11 GiB/s | 282.92 M/s | null=10% |
-| `BM_AggNull_SumF64_Arrow/1048576/50` | 6.031 ± 0.071 ms | 6.002 ms | 1.18% | 6.038 ± 0.076 ms | 1.25% | 1.30 GiB/s | 173.87 M/s | null=50% |
-| `BM_AggNull_MinMaxI64_Arrow/65536/10` | 177.1 ± 1.4 us | 176.5 us | 0.81% | 177.8 ± 1.8 us | 1.02% | 2.76 GiB/s | 369.98 M/s | null=10% |
-| `BM_AggNull_MinMaxI64_Arrow/1048576/0` | 991.2 ± 10.5 us | 991.6 us | 1.06% | 994.4 ± 11.5 us | 1.16% | 7.88 GiB/s | 1.06 G/s | null=0% |
-| `BM_AggNull_MinMaxI64_Arrow/1048576/10` | 2.905 ± 0.050 ms | 2.885 ms | 1.72% | 2.917 ± 0.067 ms | 2.28% | 2.69 GiB/s | 361.06 M/s | null=10% |
-| `BM_AggNull_MinMaxI64_Arrow/1048576/50` | 6.613 ± 0.069 ms | 6.633 ms | 1.04% | 6.675 ± 0.134 ms | 2.01% | 1.18 GiB/s | 158.57 M/s | null=50% |
-| `BM_AggNull_MinMaxF64_Arrow/65536/10` | 535.1 ± 5.2 us | 536.0 us | 0.97% | 536.1 ± 6.1 us | 1.13% | 934.39 MiB/s | 122.47 M/s | null=10% |
-| `BM_AggNull_MinMaxF64_Arrow/1048576/0` | 6.741 ± 0.070 ms | 6.741 ms | 1.04% | 6.752 ± 0.070 ms | 1.03% | 1.16 GiB/s | 155.56 M/s | null=0% |
-| `BM_AggNull_MinMaxF64_Arrow/1048576/10` | 8.569 ± 0.106 ms | 8.528 ms | 1.24% | 8.579 ± 0.112 ms | 1.30% | 933.67 MiB/s | 122.38 M/s | null=10% |
-| `BM_AggNull_MinMaxF64_Arrow/1048576/50` | 11.29 ± 0.14 ms | 11.31 ms | 1.28% | 11.30 ± 0.16 ms | 1.38% | 708.96 MiB/s | 92.92 M/s | null=50% |
-| `BM_AggNull_Count_Arrow/65536/10` | 2,515.2 ± 6.0 ns | 2,517.4 ns | 0.24% | 2,530.6 ± 21.1 ns | 0.83% | - | 26.06 G/s | null=10% |
-| `BM_AggNull_Count_Arrow/1048576/0` | 2,136.8 ± 48.8 ns | 2,143.5 ns | 2.28% | 2,160.6 ± 84.7 ns | 3.92% | - | 490.92 G/s | null=0% |
-| `BM_AggNull_Count_Arrow/1048576/10` | 8,890.3 ± 359.3 ns | 8,773.7 ns | 4.04% | 8,998.1 ± 539.5 ns | 6.00% | - | 118.09 G/s | null=10% |
-| `BM_AggNull_Count_Arrow/1048576/50` | 8,826.8 ± 77.3 ns | 8,803.6 ns | 0.88% | 8,930.1 ± 113.9 ns | 1.28% | - | 118.80 G/s | null=50% |
-| `BM_AggNull_AvgI64_Arrow/1048576/0` | 1.102 ± 0.037 ms | 1.090 ms | 3.40% | 1.126 ± 0.088 ms | 7.86% | 7.09 GiB/s | 952.23 M/s | null=0% |
-| `BM_AggNull_AvgI64_Arrow/1048576/10` | 4.224 ± 0.064 ms | 4.199 ms | 1.52% | 4.288 ± 0.117 ms | 2.74% | 1.85 GiB/s | 248.28 M/s | null=10% |
-| `BM_AggNull_AvgI64_Arrow/1048576/50` | 7.298 ± 0.082 ms | 7.297 ms | 1.12% | 7.366 ± 0.160 ms | 2.18% | 1.07 GiB/s | 143.69 M/s | null=50% |
-| `BM_AggNull_AvgF64_Arrow/1048576/0` | 621.3 ± 7.5 us | 621.0 us | 1.20% | 631.7 ± 27.4 us | 4.34% | 12.58 GiB/s | 1.69 G/s | null=0% |
-| `BM_AggNull_AvgF64_Arrow/1048576/10` | 3.716 ± 0.021 ms | 3.723 ms | 0.56% | 3.729 ± 0.034 ms | 0.90% | 2.10 GiB/s | 282.18 M/s | null=10% |
-| `BM_AggNull_AvgF64_Arrow/1048576/50` | 5.947 ± 0.116 ms | 5.960 ms | 1.95% | 5.965 ± 0.132 ms | 2.22% | 1.31 GiB/s | 176.36 M/s | null=50% |
-| `BM_FilterPredI32_Arrow/65536/10` | 79.21 ± 0.96 us | 79.10 us | 1.22% | 80.52 ± 2.14 us | 2.66% | 3.08 GiB/s | 827.45 M/s | sel=10% |
-| `BM_FilterPredI32_Arrow/65536/50` | 265.9 ± 5.7 us | 266.7 us | 2.15% | 266.5 ± 6.5 us | 2.42% | 940.46 MiB/s | 246.54 M/s | sel=50% |
-| `BM_FilterPredI32_Arrow/1048576/1` | 267.7 ± 5.9 us | 265.6 us | 2.20% | 268.2 ± 6.5 us | 2.43% | 14.60 GiB/s | 3.92 G/s | sel=1% |
-| `BM_FilterPredI32_Arrow/1048576/10` | 1.280 ± 0.021 ms | 1.275 ms | 1.62% | 1.281 ± 0.020 ms | 1.59% | 3.05 GiB/s | 819.11 M/s | sel=10% |
-| `BM_FilterPredI32_Arrow/1048576/50` | 4.306 ± 0.048 ms | 4.292 ms | 1.12% | 4.312 ± 0.045 ms | 1.04% | 929.04 MiB/s | 243.54 M/s | sel=50% |
-| `BM_FilterPredI32_Arrow/1048576/90` | 2.384 ± 0.193 ms | 2.414 ms | 8.09% | 2.416 ± 0.222 ms | 9.18% | 1.65 GiB/s | 442.15 M/s | sel=90% |
-| `BM_TakeGatherI32_Arrow/65536/0` | 59.44 ± 4.04 us | 58.19 us | 6.79% | 59.80 ± 4.45 us | 7.43% | 12.37 GiB/s | 1.11 G/s | L2_L3_sequential |
-| `BM_TakeGatherI32_Arrow/65536/1` | 56.81 ± 1.26 us | 56.87 us | 2.22% | 56.93 ± 1.41 us | 2.47% | 12.90 GiB/s | 1.15 G/s | L2_L3_clustered |
-| `BM_TakeGatherI32_Arrow/65536/2` | 62.23 ± 0.41 us | 62.16 us | 0.66% | 62.26 ± 0.42 us | 0.67% | 11.77 GiB/s | 1.05 G/s | L2_L3_random |
-| `BM_TakeGatherI32_Arrow/4194304/0` | 57.14 ± 0.37 us | 57.24 us | 0.64% | 57.18 ± 0.39 us | 0.68% | 12.82 GiB/s | 1.15 G/s | DRAM_sequential |
-| `BM_TakeGatherI32_Arrow/4194304/1` | 71.64 ± 0.64 us | 71.37 us | 0.90% | 72.17 ± 1.44 us | 1.99% | 10.22 GiB/s | 914.87 M/s | DRAM_clustered |
-| `BM_TakeGatherI32_Arrow/4194304/2` | 452.4 ± 9.4 us | 453.5 us | 2.08% | 454.9 ± 11.1 us | 2.44% | 1.62 GiB/s | 144.91 M/s | DRAM_random |
-| `BM_TakeGatherI64_Arrow/65536/0` | 64.14 ± 1.66 us | 63.75 us | 2.59% | 66.12 ± 2.27 us | 3.43% | 19.04 GiB/s | 1.02 G/s | L2_L3_sequential |
-| `BM_TakeGatherI64_Arrow/65536/1` | 69.68 ± 0.55 us | 69.81 us | 0.79% | 70.58 ± 1.29 us | 1.82% | 17.52 GiB/s | 940.56 M/s | L2_L3_clustered |
-| `BM_TakeGatherI64_Arrow/65536/2` | 85.70 ± 0.47 us | 85.59 us | 0.55% | 85.97 ± 0.88 us | 1.02% | 14.24 GiB/s | 764.73 M/s | L2_L3_random |
-| `BM_TakeGatherI64_Arrow/4194304/0` | 69.58 ± 0.99 us | 69.76 us | 1.42% | 70.75 ± 2.13 us | 3.01% | 17.55 GiB/s | 942.02 M/s | DRAM_sequential |
-| `BM_TakeGatherI64_Arrow/4194304/1` | 106.7 ± 0.7 us | 107.1 us | 0.67% | 107.2 ± 1.1 us | 1.03% | 11.44 GiB/s | 614.23 M/s | DRAM_clustered |
-| `BM_TakeGatherI64_Arrow/4194304/2` | 620.0 ± 9.9 us | 615.7 us | 1.60% | 622.7 ± 14.1 us | 2.26% | 1.97 GiB/s | 105.73 M/s | DRAM_random |
-| `BM_BitmapOps_And_Arrow/65536` | 488.5 ± 1.3 ns | 488.9 ns | 0.27% | 489.3 ± 1.4 ns | 0.29% | 46.86 GiB/s | 134.16 G/s | 8KB_L1 |
-| `BM_BitmapOps_And_Arrow/524288` | 4,976.4 ± 16.9 ns | 4,970.6 ns | 0.34% | 4,979.9 ± 19.3 ns | 0.39% | 36.79 GiB/s | 105.35 G/s | 64KB_L2 |
-| `BM_BitmapOps_And_Arrow/8388608` | 134.0 ± 0.5 us | 134.2 us | 0.36% | 134.1 ± 0.5 us | 0.37% | 21.87 GiB/s | 62.61 G/s | 1MB_L3_DRAM |
-| `BM_BitmapOps_Or_Arrow/65536` | 475.5 ± 17.2 ns | 486.9 ns | 3.61% | 476.9 ± 15.9 ns | 3.33% | 48.18 GiB/s | 137.96 G/s | 8KB_L1 |
-| `BM_BitmapOps_Or_Arrow/524288` | 4,918.0 ± 20.1 ns | 4,916.1 ns | 0.41% | 4,921.3 ± 19.8 ns | 0.40% | 37.23 GiB/s | 106.61 G/s | 64KB_L2 |
-| `BM_BitmapOps_Or_Arrow/8388608` | 132.9 ± 1.5 us | 132.7 us | 1.14% | 133.8 ± 3.0 us | 2.24% | 22.04 GiB/s | 63.11 G/s | 1MB_L3_DRAM |
-| `BM_BitmapOps_Popcount_Arrow/65536` | 416.8 ± 1.1 ns | 417.4 ns | 0.27% | 417.9 ± 1.8 ns | 0.43% | 18.31 GiB/s | 157.24 G/s | 8KB_L1 |
-| `BM_BitmapOps_Popcount_Arrow/524288` | 3,203.1 ± 25.4 ns | 3,190.0 ns | 0.79% | 3,211.9 ± 33.1 ns | 1.03% | 19.06 GiB/s | 163.69 G/s | 64KB_L2 |
-| `BM_BitmapOps_Popcount_Arrow/8388608` | 54.32 ± 0.37 us | 54.26 us | 0.67% | 54.45 ± 0.50 us | 0.92% | 17.98 GiB/s | 154.43 G/s | 1MB_L3_DRAM |
-
 ### `bench_codec_string` (168 cases)
 
 | Benchmark | CPU Mean ± StdDev | CPU Median | CPU CV% | Real Mean ± StdDev | Real CV% | Bytes/s (mean) | Items/s (mean) | Label |
@@ -1336,44 +2266,6 @@
 | `BM_RegexMatch_RE2` | 509.1 ± 8.0 us | 507.3 us | 1.58% | 515.8 ± 20.6 us | 3.99% | 677.69 MiB/s | 8.05 M/s | hits=205 |
 | `BM_RegexMatch_SIMDPrefilter_RE2` | 132.2 ± 1.3 us | 132.3 us | 1.02% | 133.8 ± 2.5 us | 1.90% | 2.55 GiB/s | 30.99 M/s | hits=205 |
 | `BM_RegexMatch_Arrow` | 566.9 ± 10.0 us | 562.1 us | 1.77% | 596.5 ± 44.2 us | 7.41% | 608.67 MiB/s | 7.23 M/s | - |
-
-### `bench_codec_arrow_none` (33 cases)
-
-| Benchmark | CPU Mean ± StdDev | CPU Median | CPU CV% | Real Mean ± StdDev | Real CV% | Bytes/s (mean) | Items/s (mean) | Label |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| `BM_DictDecode_I64_ArrowTake/256` | 195.9 ± 4.9 us | 198.1 us | 2.49% | 197.2 ± 5.3 us | 2.68% | 9.98 GiB/s | 1.34 G/s | - |
-| `BM_DictDecode_I64_ArrowTake/16384` | 254.0 ± 6.5 us | 252.2 us | 2.56% | 255.9 ± 9.3 us | 3.62% | 7.69 GiB/s | 1.03 G/s | - |
-| `BM_DictDecode_F32_ArrowTake/256` | 222.9 ± 6.1 us | 220.6 us | 2.73% | 226.0 ± 8.1 us | 3.60% | 4.38 GiB/s | 1.18 G/s | - |
-| `BM_DictDecode_F32_ArrowTake/16384` | 221.9 ± 1.1 us | 221.4 us | 0.51% | 222.6 ± 1.0 us | 0.46% | 4.40 GiB/s | 1.18 G/s | - |
-| `BM_DictEncode_I64_Arrow/100` | 6.769 ± 0.315 ms | 6.623 ms | 4.66% | 6.851 ± 0.337 ms | 4.91% | 295.93 MiB/s | 38.79 M/s | - |
-| `BM_DictEncode_I64_Arrow/10000` | 5.637 ± 0.195 ms | 5.615 ms | 3.45% | 5.664 ± 0.229 ms | 4.04% | 355.17 MiB/s | 46.55 M/s | - |
-| `BM_ArrowCodec_LZ4Raw_Compress/65536` | 67.05 ± 0.71 us | 66.71 us | 1.07% | 67.29 ± 1.02 us | 1.52% | 932.22 MiB/s | - | ratio=4.13x |
-| `BM_ArrowCodec_LZ4Raw_Compress/1048576` | 1.540 ± 0.009 ms | 1.540 ms | 0.58% | 1.559 ± 0.019 ms | 1.19% | 649.49 MiB/s | - | ratio=4.59x |
-| `BM_ArrowCodec_LZ4Raw_Decompress/65536` | 20.52 ± 0.35 us | 20.44 us | 1.69% | 21.12 ± 1.04 us | 4.94% | 2.98 GiB/s | - | ratio=4.13x |
-| `BM_ArrowCodec_LZ4Raw_Decompress/1048576` | 318.9 ± 2.5 us | 319.4 us | 0.77% | 319.6 ± 2.8 us | 0.89% | 3.06 GiB/s | - | ratio=4.59x |
-| `BM_ArrowCodec_LZ4Frame_Compress/65536` | 73.10 ± 0.74 us | 72.70 us | 1.02% | 73.18 ± 0.84 us | 1.15% | 855.06 MiB/s | - | ratio=4.13x |
-| `BM_ArrowCodec_LZ4Frame_Compress/1048576` | 1.571 ± 0.016 ms | 1.572 ms | 0.99% | 1.581 ± 0.017 ms | 1.09% | 636.55 MiB/s | - | ratio=4.58x |
-| `BM_ArrowCodec_LZ4Frame_Decompress/65536` | 21.11 ± 0.42 us | 20.87 us | 1.98% | 21.32 ± 0.67 us | 3.13% | 2.89 GiB/s | - | ratio=4.13x |
-| `BM_ArrowCodec_LZ4Frame_Decompress/1048576` | 343.4 ± 9.6 us | 338.5 us | 2.80% | 370.6 ± 19.7 us | 5.30% | 2.85 GiB/s | - | ratio=4.58x |
-| `BM_ArrowCodec_Snappy_Compress/65536` | 67.06 ± 2.95 us | 65.96 us | 4.41% | 68.12 ± 4.03 us | 5.91% | 933.36 MiB/s | - | ratio=4.33x |
-| `BM_ArrowCodec_Snappy_Compress/1048576` | 1.305 ± 0.024 ms | 1.296 ms | 1.85% | 1.323 ± 0.050 ms | 3.79% | 766.68 MiB/s | - | ratio=4.30x |
-| `BM_ArrowCodec_Snappy_Decompress/65536` | 67.93 ± 0.49 us | 67.86 us | 0.73% | 68.25 ± 1.06 us | 1.55% | 920.07 MiB/s | - | ratio=4.33x |
-| `BM_ArrowCodec_Snappy_Decompress/1048576` | 1.126 ± 0.013 ms | 1.125 ms | 1.16% | 1.135 ± 0.023 ms | 1.99% | 888.39 MiB/s | - | ratio=4.30x |
-| `BM_Fixed16Eq_Arrow/65536` | 408.0 ± 5.1 us | 406.6 us | 1.26% | 409.0 ± 4.7 us | 1.14% | 4.79 GiB/s | 160.65 M/s | - |
-| `BM_VarlenStrEq_Arrow/65536` | 627.2 ± 2.4 us | 626.5 us | 0.38% | 628.5 ± 2.7 us | 0.43% | 5.48 GiB/s | 104.50 M/s | - |
-| `BM_SubstrSearch_Arrow/65536/4` | 237.9 ± 2.0 us | 238.5 us | 0.84% | 238.3 ± 2.5 us | 1.03% | 262.76 MiB/s | - | - |
-| `BM_SubstrSearch_Arrow/65536/8` | 219.9 ± 7.7 us | 217.7 us | 3.52% | 222.2 ± 8.0 us | 3.61% | 284.55 MiB/s | - | - |
-| `BM_SubstrSearch_Arrow/65536/16` | 240.3 ± 2.3 us | 239.3 us | 0.96% | 240.9 ± 2.7 us | 1.11% | 260.10 MiB/s | - | - |
-| `BM_SubstrSearch_Arrow/1048576/4` | 3.945 ± 0.204 ms | 3.834 ms | 5.18% | 3.982 ± 0.214 ms | 5.39% | 254.02 MiB/s | - | - |
-| `BM_SubstrSearch_Arrow/1048576/8` | 3.405 ± 0.027 ms | 3.402 ms | 0.78% | 3.435 ± 0.062 ms | 1.80% | 293.70 MiB/s | - | - |
-| `BM_SubstrSearch_Arrow/1048576/16` | 3.813 ± 0.018 ms | 3.815 ms | 0.47% | 3.822 ± 0.022 ms | 0.57% | 262.27 MiB/s | - | - |
-| `BM_StringSplit_Arrow/65536` | 285.3 ± 3.7 us | 284.4 us | 1.29% | 296.2 ± 16.4 us | 5.52% | 219.07 MiB/s | - | - |
-| `BM_StringSplit_Arrow/1048576` | 4.348 ± 0.069 ms | 4.316 ms | 1.58% | 4.389 ± 0.115 ms | 2.61% | 230.02 MiB/s | - | - |
-| `BM_LikeMatch_Arrow/0` | 2.766 ± 0.068 ms | 2.795 ms | 2.44% | 2.773 ± 0.055 ms | 1.98% | 271.58 MiB/s | 5.93 M/s | %needle% |
-| `BM_LikeMatch_Arrow/1` | 132.8 ± 5.0 us | 130.3 us | 3.80% | 135.8 ± 8.4 us | 6.16% | 5.53 GiB/s | 123.55 M/s | prefix% |
-| `BM_LikeMatch_Arrow/2` | 178.3 ± 4.8 us | 175.0 us | 2.70% | 180.6 ± 6.7 us | 3.70% | 4.11 GiB/s | 91.92 M/s | %suffix |
-| `BM_LikeMatch_Arrow/3` | 4.432 ± 0.079 ms | 4.446 ms | 1.79% | 4.606 ± 0.099 ms | 2.16% | 169.45 MiB/s | 3.70 M/s | %foo%bar% |
-| `BM_RegexMatch_Arrow` | 631.4 ± 42.1 us | 615.7 us | 6.68% | 661.4 ± 63.6 us | 9.61% | 548.18 MiB/s | 6.51 M/s | - |
 
 ### `bench_hashtable_bloom` (78 cases)
 
@@ -1622,6 +2514,36 @@
 | `BM_BatchCosineF32_SIMD` | 5.084 ± 0.133 ms | 5.003 ms | 2.62% | 5.097 ± 0.127 ms | 2.50% | 9.23 GiB/s | 3.22 M/s | 16384x768D_48MiB_simd |
 | `BM_BatchCosineF32_SimSIMD` | 5.551 ± 0.117 ms | 5.561 ms | 2.10% | 5.568 ± 0.125 ms | 2.24% | 8.45 GiB/s | 2.95 M/s | 16384x768D_48MiB_simsimd_haswell |
 
+### `bench_arrow_simd` (25 cases)
+
+| Benchmark | CPU Mean ± StdDev | CPU Median | CPU CV% | Real Mean ± StdDev | Real CV% | Bytes/s (mean) | Items/s (mean) | Label |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `BM_Arrow_SumInt64/65536` | 14.09 ± 1.06 us | 13.68 us | 7.54% | 14.21 ± 1.30 us | 9.12% | 34.80 GiB/s | - | - |
+| `BM_Arrow_SumInt64/1048576` | 377.1 ± 4.8 us | 378.4 us | 1.28% | 382.0 ± 13.0 us | 3.41% | 20.72 GiB/s | - | - |
+| `BM_Arrow_MinMaxInt32/65536` | 13.07 ± 0.18 us | 13.07 us | 1.38% | 13.17 ± 0.26 us | 2.01% | 18.68 GiB/s | - | - |
+| `BM_Arrow_MinMaxInt32/1048576` | 200.6 ± 5.7 us | 201.8 us | 2.85% | 203.6 ± 7.5 us | 3.69% | 19.49 GiB/s | - | - |
+| `BM_Arrow_AddFloat64/65536` | 69.32 ± 1.11 us | 69.72 us | 1.60% | 69.68 ± 1.28 us | 1.83% | 21.14 GiB/s | - | - |
+| `BM_Arrow_AddFloat64/1048576` | 13.87 ± 25.96 ms | 2.280 ms | 187.18% | 13.96 ± 26.15 ms | 187.40% | 8.39 GiB/s | - | - |
+| `BM_Arrow_CompareGtInt32/65536` | 37.37 ± 0.37 us | 37.27 us | 0.99% | 37.48 ± 0.50 us | 1.34% | 6.53 GiB/s | - | - |
+| `BM_Arrow_CompareGtInt32/1048576` | 565.3 ± 4.8 us | 564.5 us | 0.85% | 571.5 ± 7.6 us | 1.33% | 6.91 GiB/s | - | - |
+| `BM_Arrow_FilterInt32/1` | 60.09 ± 1.31 us | 59.76 us | 2.18% | 60.21 ± 1.34 us | 2.22% | - | 4.36 G/s | - |
+| `BM_Arrow_FilterInt32/50` | 1.074 ± 0.012 ms | 1.071 ms | 1.09% | 1.076 ± 0.014 ms | 1.29% | - | 244.07 M/s | - |
+| `BM_Arrow_FilterInt32/90` | 560.9 ± 36.7 us | 549.5 us | 6.54% | 566.4 ± 41.4 us | 7.31% | - | 468.92 M/s | - |
+| `BM_Arrow_DictionaryEncodeInt64/100` | 4.131 ± 0.346 ms | 4.092 ms | 8.37% | 4.217 ± 0.393 ms | 9.32% | - | 63.82 M/s | - |
+| `BM_Arrow_DictionaryEncodeInt64/10000` | 5.364 ± 0.274 ms | 5.384 ms | 5.10% | 5.506 ± 0.326 ms | 5.92% | - | 48.98 M/s | - |
+| `BM_Arrow_DictionaryEncodeInt64/100000` | 19.98 ± 2.37 ms | 18.86 ms | 11.86% | 20.33 ± 2.37 ms | 11.66% | - | 13.26 M/s | - |
+| `BM_Arrow_BitmapAndCount/65536` | 838.9 ± 20.8 ns | 828.2 ns | 2.48% | 844.6 ± 26.3 ns | 3.11% | 27.30 GiB/s | - | - |
+| `BM_Arrow_BitmapAndCount/1048576` | 15.07 ± 0.82 us | 15.02 us | 5.44% | 15.40 ± 1.11 us | 7.19% | 24.35 GiB/s | - | - |
+| `BM_Arrow_ValidateUTF8/4096` | 412.6 ± 6.1 ns | 411.0 ns | 1.48% | 417.8 ± 15.1 ns | 3.61% | 9.25 GiB/s | - | - |
+| `BM_Arrow_ValidateUTF8/262144` | 25.50 ± 0.15 us | 25.53 us | 0.58% | 25.68 ± 0.17 us | 0.67% | 9.57 GiB/s | - | - |
+| `BM_Arrow_Acero_HashAggregate/100` | 7.153 ± 0.096 ms | 7.108 ms | 1.34% | 7.244 ± 0.164 ms | 2.27% | - | 69.91 M/s | - |
+| `BM_Arrow_Acero_HashAggregate/10000` | 8.744 ± 0.255 ms | 8.675 ms | 2.91% | 8.878 ± 0.321 ms | 3.62% | - | 57.22 M/s | - |
+| `BM_Arrow_Acero_HashAggregate/100000` | 72.29 ± 50.92 ms | 53.16 ms | 70.43% | 77.32 ± 49.12 ms | 63.53% | - | 10.77 M/s | - |
+| `BM_Arrow_Acero_HashJoin/5/0` | 25.93 ± 0.55 ms | 25.84 ms | 2.13% | 26.45 ± 0.65 ms | 2.46% | - | 19.29 M/s | - |
+| `BM_Arrow_Acero_HashJoin/5/1` | 26.61 ± 1.59 ms | 26.07 ms | 5.99% | 26.90 ± 1.71 ms | 6.35% | - | 18.84 M/s | - |
+| `BM_Arrow_Acero_HashJoin/50/0` | 35.53 ± 1.47 ms | 34.91 ms | 4.12% | 35.94 ± 1.94 ms | 5.39% | - | 14.09 M/s | - |
+| `BM_Arrow_Acero_HashJoin/50/1` | 35.68 ± 1.01 ms | 35.75 ms | 2.82% | 37.93 ± 4.23 ms | 11.15% | - | 14.02 M/s | - |
+
 ### `bench_arrow_none` (25 cases)
 
 | Benchmark | CPU Mean ± StdDev | CPU Median | CPU CV% | Real Mean ± StdDev | Real CV% | Bytes/s (mean) | Items/s (mean) | Label |
@@ -1652,32 +2574,100 @@
 | `BM_Arrow_Acero_HashJoin/50/0` | 36.55 ± 1.28 ms | 36.26 ms | 3.51% | 36.66 ± 1.42 ms | 3.88% | - | 13.69 M/s | - |
 | `BM_Arrow_Acero_HashJoin/50/1` | 38.62 ± 2.97 ms | 38.11 ms | 7.70% | 38.89 ± 3.13 ms | 8.06% | - | 13.01 M/s | - |
 
-### `bench_arrow_simd` (25 cases)
+### `bench_agg_arrow_none` (55 cases)
 
 | Benchmark | CPU Mean ± StdDev | CPU Median | CPU CV% | Real Mean ± StdDev | Real CV% | Bytes/s (mean) | Items/s (mean) | Label |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| `BM_Arrow_SumInt64/65536` | 14.09 ± 1.06 us | 13.68 us | 7.54% | 14.21 ± 1.30 us | 9.12% | 34.80 GiB/s | - | - |
-| `BM_Arrow_SumInt64/1048576` | 377.1 ± 4.8 us | 378.4 us | 1.28% | 382.0 ± 13.0 us | 3.41% | 20.72 GiB/s | - | - |
-| `BM_Arrow_MinMaxInt32/65536` | 13.07 ± 0.18 us | 13.07 us | 1.38% | 13.17 ± 0.26 us | 2.01% | 18.68 GiB/s | - | - |
-| `BM_Arrow_MinMaxInt32/1048576` | 200.6 ± 5.7 us | 201.8 us | 2.85% | 203.6 ± 7.5 us | 3.69% | 19.49 GiB/s | - | - |
-| `BM_Arrow_AddFloat64/65536` | 69.32 ± 1.11 us | 69.72 us | 1.60% | 69.68 ± 1.28 us | 1.83% | 21.14 GiB/s | - | - |
-| `BM_Arrow_AddFloat64/1048576` | 13.87 ± 25.96 ms | 2.280 ms | 187.18% | 13.96 ± 26.15 ms | 187.40% | 8.39 GiB/s | - | - |
-| `BM_Arrow_CompareGtInt32/65536` | 37.37 ± 0.37 us | 37.27 us | 0.99% | 37.48 ± 0.50 us | 1.34% | 6.53 GiB/s | - | - |
-| `BM_Arrow_CompareGtInt32/1048576` | 565.3 ± 4.8 us | 564.5 us | 0.85% | 571.5 ± 7.6 us | 1.33% | 6.91 GiB/s | - | - |
-| `BM_Arrow_FilterInt32/1` | 60.09 ± 1.31 us | 59.76 us | 2.18% | 60.21 ± 1.34 us | 2.22% | - | 4.36 G/s | - |
-| `BM_Arrow_FilterInt32/50` | 1.074 ± 0.012 ms | 1.071 ms | 1.09% | 1.076 ± 0.014 ms | 1.29% | - | 244.07 M/s | - |
-| `BM_Arrow_FilterInt32/90` | 560.9 ± 36.7 us | 549.5 us | 6.54% | 566.4 ± 41.4 us | 7.31% | - | 468.92 M/s | - |
-| `BM_Arrow_DictionaryEncodeInt64/100` | 4.131 ± 0.346 ms | 4.092 ms | 8.37% | 4.217 ± 0.393 ms | 9.32% | - | 63.82 M/s | - |
-| `BM_Arrow_DictionaryEncodeInt64/10000` | 5.364 ± 0.274 ms | 5.384 ms | 5.10% | 5.506 ± 0.326 ms | 5.92% | - | 48.98 M/s | - |
-| `BM_Arrow_DictionaryEncodeInt64/100000` | 19.98 ± 2.37 ms | 18.86 ms | 11.86% | 20.33 ± 2.37 ms | 11.66% | - | 13.26 M/s | - |
-| `BM_Arrow_BitmapAndCount/65536` | 838.9 ± 20.8 ns | 828.2 ns | 2.48% | 844.6 ± 26.3 ns | 3.11% | 27.30 GiB/s | - | - |
-| `BM_Arrow_BitmapAndCount/1048576` | 15.07 ± 0.82 us | 15.02 us | 5.44% | 15.40 ± 1.11 us | 7.19% | 24.35 GiB/s | - | - |
-| `BM_Arrow_ValidateUTF8/4096` | 412.6 ± 6.1 ns | 411.0 ns | 1.48% | 417.8 ± 15.1 ns | 3.61% | 9.25 GiB/s | - | - |
-| `BM_Arrow_ValidateUTF8/262144` | 25.50 ± 0.15 us | 25.53 us | 0.58% | 25.68 ± 0.17 us | 0.67% | 9.57 GiB/s | - | - |
-| `BM_Arrow_Acero_HashAggregate/100` | 7.153 ± 0.096 ms | 7.108 ms | 1.34% | 7.244 ± 0.164 ms | 2.27% | - | 69.91 M/s | - |
-| `BM_Arrow_Acero_HashAggregate/10000` | 8.744 ± 0.255 ms | 8.675 ms | 2.91% | 8.878 ± 0.321 ms | 3.62% | - | 57.22 M/s | - |
-| `BM_Arrow_Acero_HashAggregate/100000` | 72.29 ± 50.92 ms | 53.16 ms | 70.43% | 77.32 ± 49.12 ms | 63.53% | - | 10.77 M/s | - |
-| `BM_Arrow_Acero_HashJoin/5/0` | 25.93 ± 0.55 ms | 25.84 ms | 2.13% | 26.45 ± 0.65 ms | 2.46% | - | 19.29 M/s | - |
-| `BM_Arrow_Acero_HashJoin/5/1` | 26.61 ± 1.59 ms | 26.07 ms | 5.99% | 26.90 ± 1.71 ms | 6.35% | - | 18.84 M/s | - |
-| `BM_Arrow_Acero_HashJoin/50/0` | 35.53 ± 1.47 ms | 34.91 ms | 4.12% | 35.94 ± 1.94 ms | 5.39% | - | 14.09 M/s | - |
-| `BM_Arrow_Acero_HashJoin/50/1` | 35.68 ± 1.01 ms | 35.75 ms | 2.82% | 37.93 ± 4.23 ms | 11.15% | - | 14.02 M/s | - |
+| `BM_AggNull_SumI64_Arrow/65536/0` | 29.68 ± 0.39 us | 29.77 us | 1.33% | 29.86 ± 0.55 us | 1.84% | 16.46 GiB/s | 2.21 G/s | null=0% |
+| `BM_AggNull_SumI64_Arrow/65536/10` | 169.1 ± 3.5 us | 169.1 us | 2.05% | 174.6 ± 9.9 us | 5.70% | 2.89 GiB/s | 387.80 M/s | null=10% |
+| `BM_AggNull_SumI64_Arrow/65536/50` | 312.3 ± 9.9 us | 312.4 us | 3.17% | 316.0 ± 15.3 us | 4.84% | 1.56 GiB/s | 210.03 M/s | null=50% |
+| `BM_AggNull_SumI64_Arrow/1048576/0` | 439.7 ± 5.4 us | 439.9 us | 1.23% | 444.3 ± 9.4 us | 2.12% | 17.77 GiB/s | 2.39 G/s | null=0% |
+| `BM_AggNull_SumI64_Arrow/1048576/10` | 2.845 ± 0.043 ms | 2.831 ms | 1.50% | 2.851 ± 0.048 ms | 1.67% | 2.75 GiB/s | 368.65 M/s | null=10% |
+| `BM_AggNull_SumI64_Arrow/1048576/50` | 4.942 ± 0.124 ms | 4.925 ms | 2.50% | 4.955 ± 0.124 ms | 2.50% | 1.58 GiB/s | 212.28 M/s | null=50% |
+| `BM_AggNull_SumF64_Arrow/65536/10` | 231.8 ± 3.6 us | 229.8 us | 1.55% | 232.9 ± 4.5 us | 1.94% | 2.11 GiB/s | 282.84 M/s | null=10% |
+| `BM_AggNull_SumF64_Arrow/1048576/0` | 606.2 ± 7.9 us | 607.7 us | 1.30% | 607.2 ± 8.5 us | 1.40% | 12.89 GiB/s | 1.73 G/s | null=0% |
+| `BM_AggNull_SumF64_Arrow/1048576/10` | 3.706 ± 0.024 ms | 3.697 ms | 0.65% | 3.722 ± 0.028 ms | 0.76% | 2.11 GiB/s | 282.92 M/s | null=10% |
+| `BM_AggNull_SumF64_Arrow/1048576/50` | 6.031 ± 0.071 ms | 6.002 ms | 1.18% | 6.038 ± 0.076 ms | 1.25% | 1.30 GiB/s | 173.87 M/s | null=50% |
+| `BM_AggNull_MinMaxI64_Arrow/65536/10` | 177.1 ± 1.4 us | 176.5 us | 0.81% | 177.8 ± 1.8 us | 1.02% | 2.76 GiB/s | 369.98 M/s | null=10% |
+| `BM_AggNull_MinMaxI64_Arrow/1048576/0` | 991.2 ± 10.5 us | 991.6 us | 1.06% | 994.4 ± 11.5 us | 1.16% | 7.88 GiB/s | 1.06 G/s | null=0% |
+| `BM_AggNull_MinMaxI64_Arrow/1048576/10` | 2.905 ± 0.050 ms | 2.885 ms | 1.72% | 2.917 ± 0.067 ms | 2.28% | 2.69 GiB/s | 361.06 M/s | null=10% |
+| `BM_AggNull_MinMaxI64_Arrow/1048576/50` | 6.613 ± 0.069 ms | 6.633 ms | 1.04% | 6.675 ± 0.134 ms | 2.01% | 1.18 GiB/s | 158.57 M/s | null=50% |
+| `BM_AggNull_MinMaxF64_Arrow/65536/10` | 535.1 ± 5.2 us | 536.0 us | 0.97% | 536.1 ± 6.1 us | 1.13% | 934.39 MiB/s | 122.47 M/s | null=10% |
+| `BM_AggNull_MinMaxF64_Arrow/1048576/0` | 6.741 ± 0.070 ms | 6.741 ms | 1.04% | 6.752 ± 0.070 ms | 1.03% | 1.16 GiB/s | 155.56 M/s | null=0% |
+| `BM_AggNull_MinMaxF64_Arrow/1048576/10` | 8.569 ± 0.106 ms | 8.528 ms | 1.24% | 8.579 ± 0.112 ms | 1.30% | 933.67 MiB/s | 122.38 M/s | null=10% |
+| `BM_AggNull_MinMaxF64_Arrow/1048576/50` | 11.29 ± 0.14 ms | 11.31 ms | 1.28% | 11.30 ± 0.16 ms | 1.38% | 708.96 MiB/s | 92.92 M/s | null=50% |
+| `BM_AggNull_Count_Arrow/65536/10` | 2,515.2 ± 6.0 ns | 2,517.4 ns | 0.24% | 2,530.6 ± 21.1 ns | 0.83% | - | 26.06 G/s | null=10% |
+| `BM_AggNull_Count_Arrow/1048576/0` | 2,136.8 ± 48.8 ns | 2,143.5 ns | 2.28% | 2,160.6 ± 84.7 ns | 3.92% | - | 490.92 G/s | null=0% |
+| `BM_AggNull_Count_Arrow/1048576/10` | 8,890.3 ± 359.3 ns | 8,773.7 ns | 4.04% | 8,998.1 ± 539.5 ns | 6.00% | - | 118.09 G/s | null=10% |
+| `BM_AggNull_Count_Arrow/1048576/50` | 8,826.8 ± 77.3 ns | 8,803.6 ns | 0.88% | 8,930.1 ± 113.9 ns | 1.28% | - | 118.80 G/s | null=50% |
+| `BM_AggNull_AvgI64_Arrow/1048576/0` | 1.102 ± 0.037 ms | 1.090 ms | 3.40% | 1.126 ± 0.088 ms | 7.86% | 7.09 GiB/s | 952.23 M/s | null=0% |
+| `BM_AggNull_AvgI64_Arrow/1048576/10` | 4.224 ± 0.064 ms | 4.199 ms | 1.52% | 4.288 ± 0.117 ms | 2.74% | 1.85 GiB/s | 248.28 M/s | null=10% |
+| `BM_AggNull_AvgI64_Arrow/1048576/50` | 7.298 ± 0.082 ms | 7.297 ms | 1.12% | 7.366 ± 0.160 ms | 2.18% | 1.07 GiB/s | 143.69 M/s | null=50% |
+| `BM_AggNull_AvgF64_Arrow/1048576/0` | 621.3 ± 7.5 us | 621.0 us | 1.20% | 631.7 ± 27.4 us | 4.34% | 12.58 GiB/s | 1.69 G/s | null=0% |
+| `BM_AggNull_AvgF64_Arrow/1048576/10` | 3.716 ± 0.021 ms | 3.723 ms | 0.56% | 3.729 ± 0.034 ms | 0.90% | 2.10 GiB/s | 282.18 M/s | null=10% |
+| `BM_AggNull_AvgF64_Arrow/1048576/50` | 5.947 ± 0.116 ms | 5.960 ms | 1.95% | 5.965 ± 0.132 ms | 2.22% | 1.31 GiB/s | 176.36 M/s | null=50% |
+| `BM_FilterPredI32_Arrow/65536/10` | 79.21 ± 0.96 us | 79.10 us | 1.22% | 80.52 ± 2.14 us | 2.66% | 3.08 GiB/s | 827.45 M/s | sel=10% |
+| `BM_FilterPredI32_Arrow/65536/50` | 265.9 ± 5.7 us | 266.7 us | 2.15% | 266.5 ± 6.5 us | 2.42% | 940.46 MiB/s | 246.54 M/s | sel=50% |
+| `BM_FilterPredI32_Arrow/1048576/1` | 267.7 ± 5.9 us | 265.6 us | 2.20% | 268.2 ± 6.5 us | 2.43% | 14.60 GiB/s | 3.92 G/s | sel=1% |
+| `BM_FilterPredI32_Arrow/1048576/10` | 1.280 ± 0.021 ms | 1.275 ms | 1.62% | 1.281 ± 0.020 ms | 1.59% | 3.05 GiB/s | 819.11 M/s | sel=10% |
+| `BM_FilterPredI32_Arrow/1048576/50` | 4.306 ± 0.048 ms | 4.292 ms | 1.12% | 4.312 ± 0.045 ms | 1.04% | 929.04 MiB/s | 243.54 M/s | sel=50% |
+| `BM_FilterPredI32_Arrow/1048576/90` | 2.384 ± 0.193 ms | 2.414 ms | 8.09% | 2.416 ± 0.222 ms | 9.18% | 1.65 GiB/s | 442.15 M/s | sel=90% |
+| `BM_TakeGatherI32_Arrow/65536/0` | 59.44 ± 4.04 us | 58.19 us | 6.79% | 59.80 ± 4.45 us | 7.43% | 12.37 GiB/s | 1.11 G/s | L2_L3_sequential |
+| `BM_TakeGatherI32_Arrow/65536/1` | 56.81 ± 1.26 us | 56.87 us | 2.22% | 56.93 ± 1.41 us | 2.47% | 12.90 GiB/s | 1.15 G/s | L2_L3_clustered |
+| `BM_TakeGatherI32_Arrow/65536/2` | 62.23 ± 0.41 us | 62.16 us | 0.66% | 62.26 ± 0.42 us | 0.67% | 11.77 GiB/s | 1.05 G/s | L2_L3_random |
+| `BM_TakeGatherI32_Arrow/4194304/0` | 57.14 ± 0.37 us | 57.24 us | 0.64% | 57.18 ± 0.39 us | 0.68% | 12.82 GiB/s | 1.15 G/s | DRAM_sequential |
+| `BM_TakeGatherI32_Arrow/4194304/1` | 71.64 ± 0.64 us | 71.37 us | 0.90% | 72.17 ± 1.44 us | 1.99% | 10.22 GiB/s | 914.87 M/s | DRAM_clustered |
+| `BM_TakeGatherI32_Arrow/4194304/2` | 452.4 ± 9.4 us | 453.5 us | 2.08% | 454.9 ± 11.1 us | 2.44% | 1.62 GiB/s | 144.91 M/s | DRAM_random |
+| `BM_TakeGatherI64_Arrow/65536/0` | 64.14 ± 1.66 us | 63.75 us | 2.59% | 66.12 ± 2.27 us | 3.43% | 19.04 GiB/s | 1.02 G/s | L2_L3_sequential |
+| `BM_TakeGatherI64_Arrow/65536/1` | 69.68 ± 0.55 us | 69.81 us | 0.79% | 70.58 ± 1.29 us | 1.82% | 17.52 GiB/s | 940.56 M/s | L2_L3_clustered |
+| `BM_TakeGatherI64_Arrow/65536/2` | 85.70 ± 0.47 us | 85.59 us | 0.55% | 85.97 ± 0.88 us | 1.02% | 14.24 GiB/s | 764.73 M/s | L2_L3_random |
+| `BM_TakeGatherI64_Arrow/4194304/0` | 69.58 ± 0.99 us | 69.76 us | 1.42% | 70.75 ± 2.13 us | 3.01% | 17.55 GiB/s | 942.02 M/s | DRAM_sequential |
+| `BM_TakeGatherI64_Arrow/4194304/1` | 106.7 ± 0.7 us | 107.1 us | 0.67% | 107.2 ± 1.1 us | 1.03% | 11.44 GiB/s | 614.23 M/s | DRAM_clustered |
+| `BM_TakeGatherI64_Arrow/4194304/2` | 620.0 ± 9.9 us | 615.7 us | 1.60% | 622.7 ± 14.1 us | 2.26% | 1.97 GiB/s | 105.73 M/s | DRAM_random |
+| `BM_BitmapOps_And_Arrow/65536` | 488.5 ± 1.3 ns | 488.9 ns | 0.27% | 489.3 ± 1.4 ns | 0.29% | 46.86 GiB/s | 134.16 G/s | 8KB_L1 |
+| `BM_BitmapOps_And_Arrow/524288` | 4,976.4 ± 16.9 ns | 4,970.6 ns | 0.34% | 4,979.9 ± 19.3 ns | 0.39% | 36.79 GiB/s | 105.35 G/s | 64KB_L2 |
+| `BM_BitmapOps_And_Arrow/8388608` | 134.0 ± 0.5 us | 134.2 us | 0.36% | 134.1 ± 0.5 us | 0.37% | 21.87 GiB/s | 62.61 G/s | 1MB_L3_DRAM |
+| `BM_BitmapOps_Or_Arrow/65536` | 475.5 ± 17.2 ns | 486.9 ns | 3.61% | 476.9 ± 15.9 ns | 3.33% | 48.18 GiB/s | 137.96 G/s | 8KB_L1 |
+| `BM_BitmapOps_Or_Arrow/524288` | 4,918.0 ± 20.1 ns | 4,916.1 ns | 0.41% | 4,921.3 ± 19.8 ns | 0.40% | 37.23 GiB/s | 106.61 G/s | 64KB_L2 |
+| `BM_BitmapOps_Or_Arrow/8388608` | 132.9 ± 1.5 us | 132.7 us | 1.14% | 133.8 ± 3.0 us | 2.24% | 22.04 GiB/s | 63.11 G/s | 1MB_L3_DRAM |
+| `BM_BitmapOps_Popcount_Arrow/65536` | 416.8 ± 1.1 ns | 417.4 ns | 0.27% | 417.9 ± 1.8 ns | 0.43% | 18.31 GiB/s | 157.24 G/s | 8KB_L1 |
+| `BM_BitmapOps_Popcount_Arrow/524288` | 3,203.1 ± 25.4 ns | 3,190.0 ns | 0.79% | 3,211.9 ± 33.1 ns | 1.03% | 19.06 GiB/s | 163.69 G/s | 64KB_L2 |
+| `BM_BitmapOps_Popcount_Arrow/8388608` | 54.32 ± 0.37 us | 54.26 us | 0.67% | 54.45 ± 0.50 us | 0.92% | 17.98 GiB/s | 154.43 G/s | 1MB_L3_DRAM |
+
+### `bench_codec_arrow_none` (33 cases)
+
+| Benchmark | CPU Mean ± StdDev | CPU Median | CPU CV% | Real Mean ± StdDev | Real CV% | Bytes/s (mean) | Items/s (mean) | Label |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `BM_DictDecode_I64_ArrowTake/256` | 195.9 ± 4.9 us | 198.1 us | 2.49% | 197.2 ± 5.3 us | 2.68% | 9.98 GiB/s | 1.34 G/s | - |
+| `BM_DictDecode_I64_ArrowTake/16384` | 254.0 ± 6.5 us | 252.2 us | 2.56% | 255.9 ± 9.3 us | 3.62% | 7.69 GiB/s | 1.03 G/s | - |
+| `BM_DictDecode_F32_ArrowTake/256` | 222.9 ± 6.1 us | 220.6 us | 2.73% | 226.0 ± 8.1 us | 3.60% | 4.38 GiB/s | 1.18 G/s | - |
+| `BM_DictDecode_F32_ArrowTake/16384` | 221.9 ± 1.1 us | 221.4 us | 0.51% | 222.6 ± 1.0 us | 0.46% | 4.40 GiB/s | 1.18 G/s | - |
+| `BM_DictEncode_I64_Arrow/100` | 6.769 ± 0.315 ms | 6.623 ms | 4.66% | 6.851 ± 0.337 ms | 4.91% | 295.93 MiB/s | 38.79 M/s | - |
+| `BM_DictEncode_I64_Arrow/10000` | 5.637 ± 0.195 ms | 5.615 ms | 3.45% | 5.664 ± 0.229 ms | 4.04% | 355.17 MiB/s | 46.55 M/s | - |
+| `BM_ArrowCodec_LZ4Raw_Compress/65536` | 67.05 ± 0.71 us | 66.71 us | 1.07% | 67.29 ± 1.02 us | 1.52% | 932.22 MiB/s | - | ratio=4.13x |
+| `BM_ArrowCodec_LZ4Raw_Compress/1048576` | 1.540 ± 0.009 ms | 1.540 ms | 0.58% | 1.559 ± 0.019 ms | 1.19% | 649.49 MiB/s | - | ratio=4.59x |
+| `BM_ArrowCodec_LZ4Raw_Decompress/65536` | 20.52 ± 0.35 us | 20.44 us | 1.69% | 21.12 ± 1.04 us | 4.94% | 2.98 GiB/s | - | ratio=4.13x |
+| `BM_ArrowCodec_LZ4Raw_Decompress/1048576` | 318.9 ± 2.5 us | 319.4 us | 0.77% | 319.6 ± 2.8 us | 0.89% | 3.06 GiB/s | - | ratio=4.59x |
+| `BM_ArrowCodec_LZ4Frame_Compress/65536` | 73.10 ± 0.74 us | 72.70 us | 1.02% | 73.18 ± 0.84 us | 1.15% | 855.06 MiB/s | - | ratio=4.13x |
+| `BM_ArrowCodec_LZ4Frame_Compress/1048576` | 1.571 ± 0.016 ms | 1.572 ms | 0.99% | 1.581 ± 0.017 ms | 1.09% | 636.55 MiB/s | - | ratio=4.58x |
+| `BM_ArrowCodec_LZ4Frame_Decompress/65536` | 21.11 ± 0.42 us | 20.87 us | 1.98% | 21.32 ± 0.67 us | 3.13% | 2.89 GiB/s | - | ratio=4.13x |
+| `BM_ArrowCodec_LZ4Frame_Decompress/1048576` | 343.4 ± 9.6 us | 338.5 us | 2.80% | 370.6 ± 19.7 us | 5.30% | 2.85 GiB/s | - | ratio=4.58x |
+| `BM_ArrowCodec_Snappy_Compress/65536` | 67.06 ± 2.95 us | 65.96 us | 4.41% | 68.12 ± 4.03 us | 5.91% | 933.36 MiB/s | - | ratio=4.33x |
+| `BM_ArrowCodec_Snappy_Compress/1048576` | 1.305 ± 0.024 ms | 1.296 ms | 1.85% | 1.323 ± 0.050 ms | 3.79% | 766.68 MiB/s | - | ratio=4.30x |
+| `BM_ArrowCodec_Snappy_Decompress/65536` | 67.93 ± 0.49 us | 67.86 us | 0.73% | 68.25 ± 1.06 us | 1.55% | 920.07 MiB/s | - | ratio=4.33x |
+| `BM_ArrowCodec_Snappy_Decompress/1048576` | 1.126 ± 0.013 ms | 1.125 ms | 1.16% | 1.135 ± 0.023 ms | 1.99% | 888.39 MiB/s | - | ratio=4.30x |
+| `BM_Fixed16Eq_Arrow/65536` | 408.0 ± 5.1 us | 406.6 us | 1.26% | 409.0 ± 4.7 us | 1.14% | 4.79 GiB/s | 160.65 M/s | - |
+| `BM_VarlenStrEq_Arrow/65536` | 627.2 ± 2.4 us | 626.5 us | 0.38% | 628.5 ± 2.7 us | 0.43% | 5.48 GiB/s | 104.50 M/s | - |
+| `BM_SubstrSearch_Arrow/65536/4` | 237.9 ± 2.0 us | 238.5 us | 0.84% | 238.3 ± 2.5 us | 1.03% | 262.76 MiB/s | - | - |
+| `BM_SubstrSearch_Arrow/65536/8` | 219.9 ± 7.7 us | 217.7 us | 3.52% | 222.2 ± 8.0 us | 3.61% | 284.55 MiB/s | - | - |
+| `BM_SubstrSearch_Arrow/65536/16` | 240.3 ± 2.3 us | 239.3 us | 0.96% | 240.9 ± 2.7 us | 1.11% | 260.10 MiB/s | - | - |
+| `BM_SubstrSearch_Arrow/1048576/4` | 3.945 ± 0.204 ms | 3.834 ms | 5.18% | 3.982 ± 0.214 ms | 5.39% | 254.02 MiB/s | - | - |
+| `BM_SubstrSearch_Arrow/1048576/8` | 3.405 ± 0.027 ms | 3.402 ms | 0.78% | 3.435 ± 0.062 ms | 1.80% | 293.70 MiB/s | - | - |
+| `BM_SubstrSearch_Arrow/1048576/16` | 3.813 ± 0.018 ms | 3.815 ms | 0.47% | 3.822 ± 0.022 ms | 0.57% | 262.27 MiB/s | - | - |
+| `BM_StringSplit_Arrow/65536` | 285.3 ± 3.7 us | 284.4 us | 1.29% | 296.2 ± 16.4 us | 5.52% | 219.07 MiB/s | - | - |
+| `BM_StringSplit_Arrow/1048576` | 4.348 ± 0.069 ms | 4.316 ms | 1.58% | 4.389 ± 0.115 ms | 2.61% | 230.02 MiB/s | - | - |
+| `BM_LikeMatch_Arrow/0` | 2.766 ± 0.068 ms | 2.795 ms | 2.44% | 2.773 ± 0.055 ms | 1.98% | 271.58 MiB/s | 5.93 M/s | %needle% |
+| `BM_LikeMatch_Arrow/1` | 132.8 ± 5.0 us | 130.3 us | 3.80% | 135.8 ± 8.4 us | 6.16% | 5.53 GiB/s | 123.55 M/s | prefix% |
+| `BM_LikeMatch_Arrow/2` | 178.3 ± 4.8 us | 175.0 us | 2.70% | 180.6 ± 6.7 us | 3.70% | 4.11 GiB/s | 91.92 M/s | %suffix |
+| `BM_LikeMatch_Arrow/3` | 4.432 ± 0.079 ms | 4.446 ms | 1.79% | 4.606 ± 0.099 ms | 2.16% | 169.45 MiB/s | 3.70 M/s | %foo%bar% |
+| `BM_RegexMatch_Arrow` | 631.4 ± 42.1 us | 615.7 us | 6.68% | 661.4 ± 63.6 us | 9.61% | 548.18 MiB/s | 6.51 M/s | - |
